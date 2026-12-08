@@ -44,8 +44,6 @@ button{font-family:var(--display);cursor:pointer}
 #load-fill{height:100%;width:0;background:linear-gradient(90deg,#ffcf5a,#ff9a3a);transition:width .25s}
 #load-text{font-size:14px;opacity:.8;letter-spacing:.12em}
 #loading.err #load-bar{display:none}#loading.err #load-text{max-width:min(580px,88vw);font:500 20px/1.55 var(--serif);letter-spacing:.02em;text-align:center;opacity:1;padding:16px 24px;border:2px solid var(--gold);border-radius:10px;background:rgba(25,14,32,.7)}
-#touchwarn{max-width:min(520px,88vw);padding:16px 24px;margin-bottom:20px;border:2px solid var(--gold);border-radius:10px;background:rgba(25,14,32,.82);font:500 19px/1.5 var(--serif);text-shadow:0 1px 3px #000}
-#touchwarn p{margin:0 0 12px}
 /* ---------- título ---------- */
 #title{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff4d4;
   background:radial-gradient(ellipse at 50% 55%,rgba(20,8,30,0) 25%,rgba(20,8,30,.55) 100%),linear-gradient(to bottom,rgba(20,8,30,.55),rgba(20,8,30,0) 30%,rgba(20,8,30,0) 62%,rgba(20,8,30,.7))}
@@ -275,10 +273,79 @@ button.forest-slot{cursor:pointer;background:#e9d29a}button.forest-slot:hover{ba
 #credits-roll .cr-skip{position:absolute;right:20px;bottom:14px;font-size:13px;opacity:.5}
 #endcard h1{font-family:'Cinzel Decorative',var(--display);font-size:clamp(36px,6vw,72px);margin:0;color:var(--gold-l);text-shadow:0 0 30px #ffb030}
 #endcard p{max-width:640px;font-size:22px}
-#touch{position:fixed;inset:0;z-index:11;pointer-events:none}
-#touch .stick{position:absolute;left:30px;bottom:90px;width:130px;height:130px;border-radius:50%;border:3px solid rgba(255,230,160,.5);background:rgba(20,10,30,.25);pointer-events:auto}
-#touch .knob{position:absolute;left:35px;top:35px;width:60px;height:60px;border-radius:50%;background:rgba(255,230,160,.5)}
-#touch .act{position:absolute;right:30px;bottom:110px;width:84px;height:84px;border-radius:50%;border:3px solid var(--gold);background:rgba(40,20,10,.55);color:var(--gold-l);font:700 28px var(--display);pointer-events:auto}
+
+/* ---------- modo toque (body.touch: celular/tablet sem mouse) ---------- */
+#touch{position:fixed;inset:0;z-index:9;pointer-events:none;touch-action:none}
+#touch .tz{position:absolute;top:0;bottom:0;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+#tz-move{left:0;width:46%}#tz-look{right:0;width:54%}
+#touch .stick{position:absolute;left:0;top:0;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;border:3px solid rgba(255,230,160,.55);background:rgba(20,10,30,.28);opacity:.3;pointer-events:none;transition:opacity .15s}
+#touch .stick.on{opacity:1}
+#touch .knob{position:absolute;left:34px;top:34px;width:60px;height:60px;border-radius:50%;background:rgba(255,230,160,.6);border:2px solid rgba(255,245,200,.85)}
+#tbtns{position:absolute;right:22px;bottom:46px;display:flex;align-items:flex-end;gap:14px;pointer-events:none}
+#tbtns .col{display:flex;flex-direction:column;gap:10px}
+#tbtns button{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:50%;border:3px solid var(--gold);background:rgba(40,20,10,.5);color:var(--gold-l);font:700 12px var(--display);letter-spacing:0;width:66px;height:66px;padding:0;cursor:pointer}
+#tbtns button.act{width:94px;height:94px;font-size:20px;opacity:.5}
+#tbtns button.act.hot{opacity:1;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c58c2a);color:#3a2108;box-shadow:0 0 22px 6px rgba(255,200,80,.7)}
+#tbtns button[aria-pressed=true]{background:rgba(226,178,60,.6);color:#3a2108}
+#rotate{display:none;position:fixed;inset:0;z-index:300;background:#140d18;color:var(--gold-l);align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:14px;font:600 24px var(--display);padding:30px}
+@media (orientation:portrait) and (max-width:700px){body.touch #rotate{display:flex}}
+body.touch #prompt{pointer-events:auto;min-height:48px}
+body.touch #prompt kbd,body.touch #micro small{display:none}
+body.touch #micro button{min-width:70px;height:50px;padding:0 10px;font-size:15px}
+body.touch .btn{min-height:46px}
+body.touch #dlg-close,body.touch .win .x{width:46px;height:46px;font-size:26px;line-height:36px}
+body.touch .tabs{overflow-x:auto;flex-wrap:nowrap}body.touch .tab{flex:none;min-height:46px;padding:8px 16px}
+body.touch .tutor-choices label{min-height:48px}body.touch .tutor-choices input{width:24px;height:24px}
+body.touch #pause input[type=range]{height:44px}
+body.touch .forest-slot{min-width:46px;height:46px}
+body.touch .reta-track{height:68px}
+body.touch #credits-roll .cr-skip{font-size:16px;opacity:.8}
+@media (max-height:520px){
+  body.touch #title .kicker{margin-bottom:0;font-size:11px;letter-spacing:.35em}
+  body.touch #title h1{font-size:clamp(34px,7vw,56px)}
+  body.touch #title h2{margin:.2em 0 .7em;font-size:15px}
+  body.touch #title .menu{gap:8px}body.touch .btn.big{font-size:18px;padding:8px 30px;min-height:46px}
+  body.touch #title .click{font-size:12px}body.touch #title .credit{font-size:10px;bottom:5px;line-height:1.25}
+  body.touch #creation{padding:8px 16px 10px;max-height:98vh;width:98vw}
+  body.touch #creation .sub{display:none}body.touch #creation .cards{gap:8px}
+  body.touch #creation h2{font-size:18px}
+  body.touch #creation .trait{min-height:1.3em;margin:5px 0 0;font-size:15px}
+  body.touch #creation .foot{margin-top:6px}body.touch #nick{font-size:18px;padding:5px 10px}
+  body.touch #creation label{font-size:11px}
+  body.touch #pf{top:8px;left:8px}body.touch #pf .frame{width:54px;height:54px;border-width:3px;box-shadow:0 0 0 2px var(--gold),0 4px 10px rgba(0,0,0,.6)}
+  body.touch #pf .plate{display:none}body.touch #pf .lvl{min-width:22px;height:22px;font-size:11px;border-width:2px}
+  body.touch #compass-wrap{width:40vw;height:32px;top:8px}
+  body.touch #micro{left:auto;right:10px;top:8px;bottom:auto;gap:6px}
+  body.touch #mm{top:66px;right:10px;width:100px}body.touch #mm .ring{width:100px;height:100px;border-width:4px}
+  body.touch #mm .zone{font-size:10px;margin-top:4px;letter-spacing:.04em}
+  body.touch #tracker{top:70px;left:10px;right:auto;width:min(240px,29vw);max-height:130px;overflow:hidden}
+  body.touch #tracker h4{font-size:11px}body.touch #tracker .qt{font-size:12px;margin:2px 0}body.touch #tracker .o{font-size:12.5px;padding-left:15px}body.touch #tracker .q{margin-bottom:4px}
+  body.touch #xplvl{display:none}body.touch #xpwrap{width:min(420px,38vw);height:16px;bottom:6px;border-width:2px}body.touch #xp-text{font:700 10px/16px var(--display)}
+  body.touch #toasts{top:50px}body.touch .toast{font-size:15px;padding:6px 16px}
+  body.touch #banner{top:12%}body.touch #banner .t{font-size:28px}body.touch #banner .s{font-size:12px}
+  body.touch .gcard .cap{display:none}
+  body.touch:has(#dialog:not([hidden])) #tracker{display:none}body.touch #prompt{bottom:30%;font-size:16px;padding:6px 18px}
+  body.touch #tbtns{bottom:34px}
+  body.touch #dialog,body.touch #dialog.npc{left:50%;right:auto;transform:translateX(-50%);width:min(900px,97vw);max-height:66vh;bottom:2vh;padding:10px 16px 10px 12px;grid-template-columns:72px 1fr;gap:12px}
+  body.touch #dialog:has(form){max-height:92vh}
+  body.touch #dialog #dlg-portrait-frame,body.touch #dialog.npc #dlg-portrait-frame{width:64px;height:64px;border-width:4px}
+  body.touch #dialog .main,body.touch #dialog.npc .main{max-height:calc(66vh - 22px)}body.touch #dialog:has(form) .main{max-height:calc(92vh - 22px)}
+  body.touch #dlg-name{font-size:11px;margin-top:6px}body.touch #dlg-sub{display:none}
+  body.touch #dialog h2{font-size:19px;margin:0}body.touch #dlg-text{font-size:18px;min-height:0}
+  body.touch .tutor-current{padding:6px 12px}body.touch #dialog.npc .tutor-current p,body.touch .tutor-current p{font-size:17px}
+  body.touch .tutor-bubble{font-size:15px;padding:5px 10px}body.touch #dialog.npc .tutor-log,body.touch .tutor-log{max-height:64px}
+  body.touch .tutor-choices{gap:6px}body.touch .tutor-choices label{font-size:16px;padding:4px 10px}
+  body.touch #dlg-actions{margin-top:8px;gap:8px}
+  body.touch .win{width:97vw;height:94vh;padding:10px 16px}body.touch #map{padding:10px 16px}
+  body.touch .win h2{font-size:20px;margin:0}body.touch .tabs{margin:4px 0 8px}body.touch .tab{font-size:12px;padding:6px 12px}
+  body.touch .q-card{padding:8px 12px;margin-bottom:8px}body.touch .q-card li{font-size:16px}
+  body.touch .seal-list li img{width:56px;height:56px}body.touch .heart-grid canvas{width:130px;height:130px}
+  body.touch #map .legend{font-size:11px;gap:10px;margin-top:4px}
+  body.touch #pause{padding:8px 18px;width:97vw}body.touch #pause h2{font-size:22px;margin:0 0 4px}
+  body.touch #pause .group{margin:6px 0 2px}body.touch #pause .group h4{margin-bottom:3px}body.touch #pause .stack{gap:6px;margin-top:6px}
+  body.touch #pause input[type=range]{height:30px}body.touch #pause .credit{display:none}body.touch #pause .slider{margin:0;font-size:14px}
+  body.touch #endcard{gap:8px;padding:12px}body.touch #endcard p{font-size:17px}
+}
 
 /* ---- motor de missões: reta numérica, oficina, recompensas ---- */
 .reta{margin:8px 0 4px}
@@ -300,6 +367,7 @@ button.forest-slot{cursor:pointer;background:#e9d29a}button.forest-slot:hover{ba
 </style>
 </head>
 <body>
+<script>(function(){var q=new URLSearchParams(location.search).get("touch"),m=matchMedia("(pointer: coarse)").matches&&!matchMedia("(any-pointer: fine)").matches;if(q==="1"||(q!=="0"&&m))document.body.classList.add("touch")})()</script>
 <canvas id="gl" tabindex="0"></canvas>
 
 <div id="loading"><h1>O Reino Fragmentado</h1><div id="load-bar"><div id="load-fill"></div></div><div id="load-text">Preparando Numerária…</div></div>
@@ -308,11 +376,10 @@ button.forest-slot{cursor:pointer;background:#e9d29a}button.forest-slot:hover{ba
   <div class="kicker">Numerária aguarda</div>
   <h1>O Reino Fragmentado</h1>
   <h2>A Jornada de Numerária</h2>
-  <div id="touchwarn" hidden><p>Este jogo precisa de <b>teclado e mouse</b> e funciona melhor em um computador. Em celulares e tablets não dá para andar pelo mundo.</p><button class="btn" id="btn-touch-ok">Tentar mesmo assim</button></div>
   <div class="menu" id="title-menu">
     <button class="btn big" id="btn-continue" hidden>Continuar</button>
     <button class="btn big" id="btn-new">Novo jogo</button>
-    <div class="click">Clique para começar</div>
+    <div class="click" id="title-click">Clique para começar</div>
   </div>
   <div class="credit">Recurso educacional de Lucas Ribeiro dos Santos, PPGECiMa/UCS, sob orientação do professor Agostinho Serrano de Andrade Neto.</div>
 </section>
@@ -349,7 +416,12 @@ button.forest-slot{cursor:pointer;background:#e9d29a}button.forest-slot:hover{ba
   <div id="xpwrap"><div id="xp-fill"></div><div id="xp-text">0 / 100</div></div>
   <div id="micro"><button data-act="journal" title="Diário (J)">Diário<small>J</small></button><button data-act="map" title="Mapa (M)">Mapa<small>M</small></button><button data-act="pause" title="Menu (Esc)">Menu<small>Esc</small></button></div>
 </div>
-<div id="touch" hidden><div class="stick"><div class="knob"></div></div><button class="act" id="touch-e">E</button></div>
+<div id="touch" hidden>
+  <div class="tz" id="tz-move"></div><div class="tz" id="tz-look"></div>
+  <div class="stick" id="stick"><div class="knob" id="knob"></div></div>
+  <div id="tbtns"><div class="col"><button id="touch-run" aria-pressed="false">Correr</button><button id="touch-jump">Pular</button></div><button class="act" id="touch-e">Falar</button></div>
+</div>
+<div id="rotate"><div style="font-size:54px">&#8635;</div><div>Gire o celular para o modo horizontal</div><div style="font:400 17px var(--serif);opacity:.8">O Reino Fragmentado é jogado com o aparelho deitado.</div></div>
 <div id="glow"></div><div id="lvlbanner"><div class="a">NÍVEL ALCANÇADO</div><div class="b" id="lvl-n">2</div></div>
 <div id="resume-hint" hidden>Clique para continuar</div>
 

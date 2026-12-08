@@ -38,11 +38,14 @@ import { ZoneManager } from './world/zones/index.js';
 import { ZONES } from './data/content.js';
 import { smoothstep, clamp, lerp } from './lib/noise.js';
 import { DistanceCuller } from './lib/cull.js';
+import { initTouch, enterFullscreen, keepAudioAlive, isTouch } from './touch.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const state = new GameState(), audio = new GameAudio(), ui = new UI(state, audio);
 const clock = { t: 0 };
+const touchMode = isTouch();   // celular/tablet sem mouse (classe body.touch, ver index.html)
+let touch = null;
 let mode = 'loading';           // loading | title | prologue | creation | play
 let suspended = false;           // cinemática assume o renderer
 // pré-carrega cartas e retratos dos Guardiões já na tela de abertura (a escolha não mostra cartas pretas)
@@ -57,7 +60,7 @@ const Q = {
 };
 const QNAME = { high: 'Alta', med: 'Média', low: 'Baixa' };
 // Qualidade: ?q= na URL > escolha manual salva (menu) > automática (heurística + medição de fps nos primeiros segundos de jogo).
-let quality = Q[params.get('q')] ? params.get('q') : Q[localStorage.getItem('reino3d-q')] ? localStorage.getItem('reino3d-q') : 'high';
+let quality = Q[params.get('q')] ? params.get('q') : Q[localStorage.getItem('reino3d-q')] ? localStorage.getItem('reino3d-q') : touchMode ? 'low' : 'high';
 const autoQ = { on: !Q[params.get('q')] && !Q[localStorage.getItem('reino3d-q')], t: 0, ms: 0, n: 0, fps: 0 };
 function guessQuality(gl) {
   const ext = gl.getExtension('WEBGL_debug_renderer_info'), gpu = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
@@ -126,7 +129,7 @@ async function build() {
   const canvas = $('gl');
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: params.has('shot') }); }
   catch (e) { console.warn('WebGL indisponível', e); throw Object.assign(new Error('sem WebGL'), { noGL: true }); }
-  if (autoQ.on) quality = guessQuality(renderer.getContext());
+  if (autoQ.on) quality = touchMode ? 'low' : guessQuality(renderer.getContext());   // toque: começa leve (memória/GPU de celular)
   dl.onProgress = () => {   // bytes dos .glb: barra anda entre 72% e 90% enquanto baixa
     if (mode !== 'loading') return; let l = 0, t = 0; for (const [k, v] of dl.loaded) { l += v; t += Math.max(v, dl.total.get(k) || 0); } if (!t) return;
     const f = Math.max(parseFloat($('load-fill').style.width) / 100, 0.72 + 0.18 * l / t); $('load-fill').style.width = (f * 100) + '%';
@@ -201,6 +204,7 @@ async function build() {
   const houses = port.houses.map(h => ({ colliders: h.colliders, roof: h.roof }));
   await mapView.bake({ houses });
   ctxInit();
+  if (touchMode) { touch = initTouch({ player, onInteract: doInteract, ui }); $('sens').previousElementSibling.textContent = 'Sensibilidade do toque'; }
   applyWorldState();
   culler = new DistanceCuller([port.group, forest.group, aldeia.group, ...(forja ? [forja.group] : []), ...(leste?.groups || []), ...scene.children.filter(c => c.name === 'collectibles')]);
   await progress(1, 'Pronto');
@@ -247,7 +251,7 @@ function applyWorldState() {
 
 // ---------- pointer lock & entrada ----------
 let locked = false, intentional = false;
-function requestLock() { if (mode !== 'play' || ui.isModal()) return; const c = $('gl'); try { const p = c.requestPointerLock?.(); p?.catch?.(() => {}); } catch { /* sem lock */ } }
+function requestLock() { if (touchMode || mode !== 'play' || ui.isModal()) return; const c = $('gl'); try { const p = c.requestPointerLock?.(); p?.catch?.(() => {}); } catch { /* sem lock */ } }
 function releaseLock() { intentional = true; if (document.pointerLockElement) document.exitPointerLock(); setTimeout(() => { intentional = false; }, 100); }
 document.addEventListener('pointerlockchange', () => {
   const was = locked; locked = document.pointerLockElement === $('gl');
@@ -284,7 +288,7 @@ function doInteract() {
   const it = interact.current(); if (!it) return;
   player.reachNow(); audio.click(); it.act();
 }
-$('touch-e').addEventListener('click', doInteract);
+keepAudioAlive(audio);
 
 // ---------- estados ----------
 async function startAudio() { await audio.init(); audio.setVolume('music', +$('vol-music').value / 100); audio.setVolume('amb', +$('vol-amb').value / 100); audio.setVolume('sfx', +$('vol-sfx').value / 100); }
@@ -339,8 +343,9 @@ async function playEnding(replay = false) {
   ui.endcard(replay ? 'Fim do filme. Você pode seguir explorando o reino.' : 'O Coração de Numerária está inteiro de novo, e cada região foi ouvida. O reino é seu para percorrer: reveja encontros, volte às ilhas e leia o Passaporte dos Guardiões.', { title: replay ? 'Final' : 'O Coração está recomposto' });
 }
 async function newGame() {
+  enterFullscreen(); const audioKick = startAudio();   // dentro do gesto (iOS): tela cheia, paisagem e AudioContext
   if (state.hasSave() && !confirm('Começar um novo jogo apaga o progresso salvo neste navegador. Deseja mesmo apagar e recomeçar?')) return;
-  await startAudio(); audio.click();
+  await audioKick; audio.click();
   if (state.hasSave()) state.reset();
   mode = 'prologue'; await runPrologue();
   gotoCreation();
@@ -348,14 +353,14 @@ async function newGame() {
 function gotoCreation() {
   mode = 'creation'; showOnly('creation'); $('nick').value = '';
   let chosen = null; const box = $('guardian-cards'), start = $('btn-start'); box.replaceChildren(); start.disabled = true;
-  const pick = g => { chosen = g; box.querySelectorAll('.gcard').forEach(b => { const on = b.dataset.id === g.id; b.classList.toggle('sel', on); b.setAttribute('aria-checked', on); }); start.disabled = false; audio.click(); };
+  const pick = g => { chosen = g; box.querySelectorAll('.gcard').forEach(b => { const on = b.dataset.id === g.id; b.classList.toggle('sel', on); b.setAttribute('aria-checked', on); }); start.disabled = false; audio.click(); $('guardian-trait').textContent = g.name + ': ' + g.trait; };
   for (const g of GUARDIANS) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'gcard'; b.dataset.id = g.id; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
     b.innerHTML = '<img alt="Carta de ' + g.name + '" src="' + cartaUrl(g.id) + '"><span class="cap"><strong>' + g.name + '</strong><em>' + g.role + '</em></span>';
     b.onclick = () => pick(g); b.onmouseenter = b.onfocus = () => { $('guardian-trait').textContent = g.name + ': ' + g.trait; }; box.append(b);
   }
-  box.onmouseleave = () => { $('guardian-trait').textContent = chosen ? chosen.name + ': ' + chosen.trait : 'Passe o mouse sobre uma carta.'; };
-  $('guardian-trait').textContent = 'Passe o mouse sobre uma carta.';
+  box.onmouseleave = () => { $('guardian-trait').textContent = chosen ? chosen.name + ': ' + chosen.trait : touchMode ? 'Toque em uma carta.' : 'Passe o mouse sobre uma carta.'; };
+  $('guardian-trait').textContent = touchMode ? 'Toque em uma carta.' : 'Passe o mouse sobre uma carta.';
   start.onclick = () => {
     if (!chosen) return;
     const nick = ($('nick').value.trim() || chosen.name).slice(0, 18);
@@ -378,16 +383,12 @@ function startPlay({ fresh = false } = {}) {
   else ui.banner('Bem-vindo de volta, ' + s.name, 'Continue sua jornada', 3600);
   requestLock();
 }
-let touchOk = false;
-$('btn-touch-ok').onclick = e => { e.stopPropagation(); touchOk = true; $('touchwarn').hidden = true; $('title-menu').hidden = false; };
 function gotoTitle() {
   mode = 'title'; showOnly('title'); ui.hud(false); handsPass.enabled = false; player.enabled = false; releaseLock();
-  const touchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
-  $('touchwarn').hidden = !touchOnly || touchOk; $('title-menu').hidden = !$('touchwarn').hidden;
   $('btn-continue').hidden = !state.hasSave(); $('btn-finale').hidden = !state.s.seenFinale;
 }
 $('btn-new').onclick = e => { e.stopPropagation(); newGame(); };
-$('btn-continue').onclick = async e => { e.stopPropagation(); await startAudio(); audio.click(); state.load(); fog = Object.assign(fog, new FogOfWar(state.s.fog)); applyWorldState(); startPlay(); };
+$('btn-continue').onclick = async e => { e.stopPropagation(); enterFullscreen(); await startAudio(); audio.click(); state.load(); fog = Object.assign(fog, new FogOfWar(state.s.fog)); applyWorldState(); startPlay(); };
 $('title').addEventListener('click', async () => { await startAudio(); });
 $('btn-resume').onclick = () => ui.closeModal();
 $('btn-finale').onclick = async () => { ui.closeModal(true); await startAudio(); await playEnding(true); };
@@ -490,6 +491,7 @@ function frame(now) {
     interact.animate(t, dt); interact.discover(dt, t);
     const it = ui.isModal() ? null : interact.current();
     if (it) ui.prompt(it.label(), it.sub?.() || ''); else ui.prompt(null);
+    touch?.update(!ui.isModal(), it);
     hudAcc += dt;
     if (hudAcc > 0.08) {
       hudAcc = 0;
@@ -505,7 +507,7 @@ function frame(now) {
     audio.setZone(1 - forestRaw, forestRaw, clamp(1 - dFount / 22, 0, 1), clamp(1 - Math.hypot(player.pos.x - L.LAGOON.x, player.pos.z - L.LAGOON.z) / 30, 0, 1));
     audio.tick();
     if (ui.modal === 'map' && Math.floor(t * 4) !== Math.floor((t - dt) * 4)) drawMap();
-  } else audio.tick?.();
+  } else { audio.tick?.(); touch?.update(false); }
   // sombras: atualiza a cada N quadros (alta: 2, média: 3)
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = (frameNo++ % (quality === 'high' ? 2 : 3)) === 0;

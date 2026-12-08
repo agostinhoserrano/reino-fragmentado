@@ -36,6 +36,13 @@ const CSS = `
 .cn-root.pt .cn-bar{height:3.5%}
 .cn-root.pt .cn-sub{height:15%;background:linear-gradient(0deg,rgba(5,3,9,.78),rgba(5,3,9,.45) 55%,transparent)}
 .cn-root.pt .cn-lt{bottom:17%}
+.cn-skip{display:none;position:absolute;right:14px;top:12px;min-width:96px;min-height:46px;padding:0 18px;border-radius:23px;border:2px solid rgba(226,178,60,.85);background:rgba(10,6,16,.62);color:#f3e3b8;font:700 17px/1 ${SERIF};letter-spacing:.06em;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:5}
+body.touch .cn-skip{display:block}
+body.touch .cn-root .cn-sub{height:21%;padding:0 6%;background:linear-gradient(0deg,rgba(5,3,9,.82),rgba(5,3,9,.5) 60%,transparent)}
+body.touch .cn-root .cn-sub span{font-size:clamp(16px,4.6vh,28px);line-height:1.2}
+body.touch .cn-root .cn-hint{font-size:13px;left:2%;bottom:1%;color:rgba(234,217,176,.8)}
+body.touch .cn-root .cn-lt{bottom:23%}
+body.touch .cn-root .cn-counter{top:15%;right:3%}
 .cn-hud{position:absolute;left:8px;top:8px;color:#9f9;font:12px monospace;background:rgba(0,0,0,.5);padding:4px 6px;white-space:pre}
 `;
 const SVG_HEART = (id, n = 0) => {
@@ -48,12 +55,13 @@ export class UI {
   constructor(parent) {
     this.style = document.createElement('style'); this.style.textContent = CSS; document.head.appendChild(this.style);
     const r = this.root = document.createElement('div'); r.className = 'cn-root';
-    r.innerHTML = `<div class="cn-bar t"></div><div class="cn-bar b"></div><div class="cn-sub"></div><div class="cn-card"></div><div class="cn-title"></div><div class="cn-lt"></div><div class="cn-counter"></div><div class="cn-flash"></div><div class="cn-fade"></div><div class="cn-hint"></div>`;
+    r.innerHTML = `<div class="cn-bar t"></div><div class="cn-bar b"></div><div class="cn-sub"></div><div class="cn-card"></div><div class="cn-title"></div><div class="cn-lt"></div><div class="cn-counter"></div><div class="cn-flash"></div><div class="cn-fade"></div><div class="cn-hint"></div><button type="button" class="cn-skip" data-cine-ignore>Pular ▸</button>`;
     (parent || document.body).appendChild(r);
     const q = s => r.querySelector(s);
-    this.barT = q('.cn-bar.t'); this.barB = q('.cn-bar.b'); this.subEl = q('.cn-sub'); this.cardEl = q('.cn-card'); this.titleEl = q('.cn-title'); this.ltEl = q('.cn-lt'); this.counterEl = q('.cn-counter'); this.flashEl = q('.cn-flash'); this.fadeEl = q('.cn-fade'); this.hintEl = q('.cn-hint');
+    this.barT = q('.cn-bar.t'); this.barB = q('.cn-bar.b'); this.subEl = q('.cn-sub'); this.cardEl = q('.cn-card'); this.titleEl = q('.cn-title'); this.ltEl = q('.cn-lt'); this.counterEl = q('.cn-counter'); this.flashEl = q('.cn-flash'); this.fadeEl = q('.cn-fade'); this.hintEl = q('.cn-hint'); this.skipEl = q('.cn-skip');
     this.fadeEl.style.opacity = 1; this.counterN = 0; this.timers = new Set(); this.anims = new Set();
   }
+  onSkip(fn) { this.skipEl.addEventListener('click', e => { e.stopPropagation(); fn(); }); }
   later(fn, ms) { const t = setTimeout(() => { this.timers.delete(t); fn(); }, ms); this.timers.add(t); return t; }
   anim(el, kf, opts) { const a = el.animate(kf, { fill: 'forwards', ...opts }); this.anims.add(a); return a; }
   fade(to, seconds = 0.4) { return new Promise(res => { this.fadeEl.style.transition = `opacity ${seconds}s linear`; void this.fadeEl.offsetWidth; this.fadeEl.style.opacity = to; this.later(res, seconds * 1000); }); }

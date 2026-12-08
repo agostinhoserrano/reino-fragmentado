@@ -49,12 +49,12 @@ function playFilm(renderer, opts = {}, SHOTS = PROLOGUE_SHOTS) {
       try {
         const fast = !!opts.fast || /[?&]cineFast=1/.test(location.search);
         renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = true; renderer.setClearColor('#000000', 1);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, document.body.classList.contains('touch') ? 1 : 1.5));
         const parent = renderer.domElement.parentElement || document.body;
         scene = new THREE.Scene(); const sz = renderer.getSize(new THREE.Vector2());
         camera = new THREE.PerspectiveCamera(40, sz.x / sz.y, 0.05, 3000); scene.add(camera);
         rig = new LightRig(scene); lights = makeLightPool(scene, 4);
-        ui = new UI(parent); ui.hint('Espaço / clique: próximo plano · Esc: pular', 7000);
+        ui = new UI(parent); const touch = document.body.classList.contains('touch'); ui.hint(touch ? 'Toque na tela: próximo plano · Pular ▸ no canto' : 'Espaço / clique: próximo plano · Esc: pular', 7000);
         const audioCtx = opts.audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') { try { await audioCtx.resume(); } catch (e) { /* */ } }
         const mute = opts.mute || {}; music = new Music(audioCtx, mute); voice = new Voice(audioCtx, music, ui, { mute: mute.voice, speechRate: opts.speechRate, fast }); await voice.init();
         vfx = new VFX(scene, {}); cast = new Cast();
@@ -70,7 +70,7 @@ function playFilm(renderer, opts = {}, SHOTS = PROLOGUE_SHOTS) {
         onResize = () => { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, true); camera.aspect = w / h; camera.updateProjectionMatrix(); post && post.setSize(w, h); director.viewH = h * renderer.getPixelRatio(); };
         window.addEventListener('resize', onResize);
         const hardSkip = () => { try { ui.hideNow(); director.noRender = true; director.skip(); } catch (e) { /* */ } };
-        onSkipEvt = () => hardSkip(); window.addEventListener('reino:skip-prologue', onSkipEvt); window.addEventListener('reino:skip-finale', onSkipEvt);
+        ui.onSkip(hardSkip); onSkipEvt = () => hardSkip(); window.addEventListener('reino:skip-prologue', onSkipEvt); window.addEventListener('reino:skip-finale', onSkipEvt);
         onKey = (e) => { if (e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); hardSkip(); } else if (e.code === 'Space') { e.preventDefault(); e.stopPropagation(); const n = performance.now(); if (n - lastNext > 250) { lastNext = n; director.next(); } } };
         onClick = (e) => { if (e.target && e.target.closest && e.target.closest('[data-cine-ignore]')) return; const n = performance.now(); if (n - lastNext > 250) { lastNext = n; director.next(); } };
         window.addEventListener('keydown', onKey, true); window.addEventListener('pointerdown', onClick, true);

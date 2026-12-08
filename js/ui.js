@@ -163,7 +163,7 @@ export class UI {
     } else if (this.tab === 'map') {
       // mapa do Lucas; as regiões já visitadas ficam no minimapa/mapa de exploração (tecla M)
       const im = document.createElement('img'); im.className = 'j-map'; im.src = 'assets/lucas/mapa/mapa.webp'; im.alt = 'Mapa de Numerária, arte do Lucas';
-      c.append(el('p', 'Numerária, como Aldren a desenhou. Pressione M para o mapa de exploração, com a sua posição.', 'j-note'), im);
+      c.append(el('p', 'Numerária, como Aldren a desenhou. ' + (document.body.classList.contains('touch') ? 'Toque em Mapa' : 'Pressione M') + ' para o mapa de exploração, com a sua posição.', 'j-note'), im);
     } else if (this.tab === 'passport') {
       const im = document.createElement('img'); im.className = 'j-passport'; im.src = 'assets/lucas/ui/passaporte.webp'; im.alt = 'Passaporte dos Guardiões';
       const ins = typeof insigniasLucas !== 'undefined' ? insigniasLucas : [], got = ins.filter(n => s.insignias?.[n.id]);
@@ -189,7 +189,7 @@ export class UI {
     return new Promise(res => {
       this.hud(false);
       const r = document.createElement('div'); r.id = 'credits-roll';
-      r.innerHTML = '<div class="cr-in" id="credits-text">' + html + '</div><div class="cr-skip">Esc ou clique para pular</div>';
+      r.innerHTML = '<div class="cr-in" id="credits-text">' + html + '</div><div class="cr-skip">' + (document.body.classList.contains('touch') ? 'Toque para pular' : 'Esc ou clique para pular') + '</div>';
       document.body.append(r);
       const inner = r.firstChild, anim = inner.animate([{ transform: 'translateY(100vh)' }, { transform: 'translateY(-100%)' }], { duration: ms, easing: 'linear', fill: 'forwards' });
       let done = false;
