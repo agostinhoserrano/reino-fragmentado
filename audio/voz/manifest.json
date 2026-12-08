@@ -1,0 +1,240 @@
+{
+ "c1_title": {
+  "key": "Narrador|Capítulo um. Antes da ruptura.",
+  "speaker": "Narrador",
+  "text": "Capítulo um. Antes da ruptura.",
+  "dur": 2.05,
+  "score": 1.1
+ },
+ "c1_p01": {
+  "key": "Narrador|Do Porto dos Ventos partiam barcos e mensageiros. A floresta guiava viajantes, a forja enviava ferramentas e as torres das Colinas alertavam sobre tempestades. Pontes e estradas faziam as notícias chegarem de um lado ao outro de Numerária.",
+  "speaker": "Narrador",
+  "text": "Do Porto dos Ventos partiam barcos e mensageiros. A floresta guiava viajantes, a forja enviava ferramentas e as torres das Colinas alertavam sobre tempestades. Pontes e estradas faziam as notícias chegarem de um lado ao outro de Numerária.",
+  "dur": 16.35,
+  "score": 1.3
+ },
+ "c1_p02": {
+  "key": "Narrador|No Castelo da Aurora, uma joia de núcleo violeta e seis pontas azuis mantinha unidos os caminhos do reino. Quem passava por uma ponte levava consigo alguma coisa de que outro lugar precisava.",
+  "speaker": "Narrador",
+  "text": "No Castelo da Aurora, uma joia de núcleo violeta e seis pontas azuis mantinha unidos os caminhos do reino. Quem passava por uma ponte levava consigo alguma coisa de que outro lugar precisava.",
+  "dur": 14.02,
+  "score": 1.3
+ },
+ "c1_p03": {
+  "key": "Narrador|Selena era feiticeira e conselheira. Aldren, seu companheiro de viagens, conhecia os caminhos e guardava seus registros. Juntos ouviram famílias que esperavam meses pelo reparo de uma ponte. Enquanto isso, as comunidades próximas ao castelo recebiam provisões e consertos mais depressa.",
+  "speaker": "Narrador",
+  "text": "Selena era feiticeira e conselheira. Aldren, seu companheiro de viagens, conhecia os caminhos e guardava seus registros. Juntos ouviram famílias que esperavam meses pelo reparo de uma ponte. Enquanto isso, as comunidades próximas ao castelo recebiam provisões e consertos mais depressa.",
+  "dur": 17.68,
+  "score": 1.25
+ },
+ "c1_p04": {
+  "key": "Narrador|Selena levou mapas, pedidos e propostas ao conselho. Queria repartir os recursos conforme a necessidade e dar voz às regiões afastadas. As promessas se acumularam. Quando ela voltou às aldeias, muitos pedidos continuavam sem resposta.",
+  "speaker": "Narrador",
+  "text": "Selena levou mapas, pedidos e propostas ao conselho. Queria repartir os recursos conforme a necessidade e dar voz às regiões afastadas. As promessas se acumularam. Quando ela voltou às aldeias, muitos pedidos continuavam sem resposta.",
+  "dur": 15.19,
+  "score": 1.3
+ },
+ "c1_p04_d": {
+  "key": "Selena|As aldeias também precisam decidir por onde a ajuda chega.",
+  "speaker": "Selena",
+  "text": "As aldeias também precisam decidir por onde a ajuda chega.",
+  "dur": 3.95,
+  "score": 1.3
+ },
+ "c2_title": {
+  "key": "Narrador|Capítulo dois. A noite da fragmentação.",
+  "speaker": "Narrador",
+  "text": "Capítulo dois. A noite da fragmentação.",
+  "dur": 2.53,
+  "score": 1.13
+ },
+ "c2_p01": {
+  "key": "Narrador|Selena decidiu usar o Coração para abrir passagens e repartir as reservas segundo um plano só seu. Aldren, seu antigo companheiro de viagens, pediu que ela construísse o plano com os moradores. Selena seguiu adiante.",
+  "speaker": "Narrador",
+  "text": "Selena decidiu usar o Coração para abrir passagens e repartir as reservas segundo um plano só seu. Aldren, seu antigo companheiro de viagens, pediu que ela construísse o plano com os moradores. Selena seguiu adiante.",
+  "dur": 14.99,
+  "score": 1.3
+ },
+ "c2_p01_d": {
+  "key": "Aldren|Se as rotas são de todos, vamos decidir com quem vive nelas.",
+  "speaker": "Aldren",
+  "text": "Se as rotas são de todos, vamos decidir com quem vive nelas.",
+  "dur": 5.02,
+  "score": 1.3
+ },
+ "c2_p02": {
+  "key": "Narrador|Numa noite de tempestade, Selena subiu à torre do Castelo da Aurora e lançou o encantamento. Tentou fazer todos os caminhos obedecerem à sua vontade. O núcleo violeta brilhou e a luz atravessou as seis pontas azuis.",
+  "speaker": "Narrador",
+  "text": "Numa noite de tempestade, Selena subiu à torre do Castelo da Aurora e lançou o encantamento. Tentou fazer todos os caminhos obedecerem à sua vontade. O núcleo violeta brilhou e a luz atravessou as seis pontas azuis.",
+  "dur": 15.87,
+  "score": 1.3
+ },
+ "c2_p03": {
+  "key": "Narrador|O Coração se rompeu. Pontes cederam, estradas acabaram diante de fendas e cinco pontas azuis caíram longe do castelo. Em poucas horas, famílias e comunidades que trocavam notícias e mercadorias perderam contato.",
+  "speaker": "Narrador",
+  "text": "O Coração se rompeu. Pontes cederam, estradas acabaram diante de fendas e cinco pontas azuis caíram longe do castelo. Em poucas horas, famílias e comunidades que trocavam notícias e mercadorias perderam contato.",
+  "dur": 13.75,
+  "score": 1.3
+ },
+ "c2_p04": {
+  "key": "Narrador|Os moradores precisaram improvisar. Sem as antigas passagens, uma carga de ferramentas, um remédio ou uma mensagem podia levar dias a mais para chegar. Ninguém sabia quais caminhos ainda seriam seguros na manhã seguinte.",
+  "speaker": "Narrador",
+  "text": "Os moradores precisaram improvisar. Sem as antigas passagens, uma carga de ferramentas, um remédio ou uma mensagem podia levar dias a mais para chegar. Ninguém sabia quais caminhos ainda seriam seguros na manhã seguinte.",
+  "dur": 14.59,
+  "score": 1.3
+ },
+ "c2_p05": {
+  "key": "Narrador|Selena levou o núcleo violeta para a Fortaleza do Eclipse. Convencida de que ainda podia restaurar as ligações sozinha, voltou aos mapas e procurou um modo de desfazer o que havia provocado.",
+  "speaker": "Narrador",
+  "text": "Selena levou o núcleo violeta para a Fortaleza do Eclipse. Convencida de que ainda podia restaurar as ligações sozinha, voltou aos mapas e procurou um modo de desfazer o que havia provocado.",
+  "dur": 13.71,
+  "score": 1.3
+ },
+ "c2_p06": {
+  "key": "Narrador|A sexta ponta azul ficou no Castelo da Aurora. O rei guardou a peça enquanto as outras permaneciam espalhadas pelo reino. Um dia ela serviria para completar o Coração, se os caminhos voltassem a se encontrar.",
+  "speaker": "Narrador",
+  "text": "A sexta ponta azul ficou no Castelo da Aurora. O rei guardou a peça enquanto as outras permaneciam espalhadas pelo reino. Um dia ela serviria para completar o Coração, se os caminhos voltassem a se encontrar.",
+  "dur": 14.47,
+  "score": 1.3
+ },
+ "c2_p06_d": {
+  "key": "Rei|Que esta ponta esteja aqui quando as outras voltarem.",
+  "speaker": "Rei",
+  "text": "Que esta ponta esteja aqui quando as outras voltarem.",
+  "dur": 3.84,
+  "score": 1.3
+ },
+ "c3_title": {
+  "key": "Narrador|Capítulo três. Vinte anos depois.",
+  "speaker": "Narrador",
+  "text": "Capítulo três. Vinte anos depois.",
+  "dur": 2.06,
+  "score": 0.9
+ },
+ "c3_p01": {
+  "key": "Narrador|Os moradores repartiram provisões, conservaram mapas e ensinaram aos mais novos os desvios que conheciam. Algumas travessias provisórias resistiram por anos. Quando novos bloqueios ameaçaram as trocas, ficou claro que o reino precisaria agir em conjunto.",
+  "speaker": "Narrador",
+  "text": "Os moradores repartiram provisões, conservaram mapas e ensinaram aos mais novos os desvios que conheciam. Algumas travessias provisórias resistiram por anos. Quando novos bloqueios ameaçaram as trocas, ficou claro que o reino precisaria agir em conjunto.",
+  "dur": 15.63,
+  "score": 1.3
+ },
+ "c3_p02": {
+  "key": "Narrador|Lia era cartógrafa. Em um mapa antigo, reconheceu a letra da mãe e quis descobrir por onde ela havia passado. Uma pista podia ajudá-la a escolher uma direção, mas seria preciso perguntar a quem ainda percorria aquele caminho.",
+  "speaker": "Narrador",
+  "text": "Lia era cartógrafa. Em um mapa antigo, reconheceu a letra da mãe e quis descobrir por onde ela havia passado. Uma pista podia ajudá-la a escolher uma direção, mas seria preciso perguntar a quem ainda percorria aquele caminho.",
+  "dur": 16.25,
+  "score": 1.3
+ },
+ "c3_p03": {
+  "key": "Narrador|Aldren abriu um mapa cheio de lacunas. Alguns registros descreviam a mesma rota de jeitos diferentes. Antes de mandar viajantes por uma ponte ou trilha, o grupo precisaria conferir medidas, ouvir os moradores e explicar o que tinha descoberto.",
+  "speaker": "Narrador",
+  "text": "Aldren abriu um mapa cheio de lacunas. Alguns registros descreviam a mesma rota de jeitos diferentes. Antes de mandar viajantes por uma ponte ou trilha, o grupo precisaria conferir medidas, ouvir os moradores e explicar o que tinha descoberto.",
+  "dur": 16.53,
+  "score": 1.27
+ },
+ "c3_p03_d": {
+  "key": "Lia|Reconheço esta letra. Minha mãe passou por aqui.",
+  "speaker": "Lia",
+  "text": "Reconheço esta letra. Minha mãe passou por aqui.",
+  "dur": 3.48,
+  "score": 1.3
+ },
+ "c3_p04": {
+  "key": "Narrador|Aldren convocou Lia, a cartógrafa, Nara, guardiã das trilhas, Borin, aprendiz da forja, Cael, observador das travessias, e Mira, estudiosa dos cristais. Juntos, seguiram para o Porto dos Ventos, onde os primeiros registros precisavam ser conferidos.",
+  "speaker": "Narrador",
+  "text": "Aldren convocou Lia, a cartógrafa, Nara, guardiã das trilhas, Borin, aprendiz da forja, Cael, observador das travessias, e Mira, estudiosa dos cristais. Juntos, seguiram para o Porto dos Ventos, onde os primeiros registros precisavam ser conferidos.",
+  "dur": 15.51,
+  "score": 1.24
+ },
+ "c4_title": {
+  "key": "Narrador|Capítulo quatro. O caminho dos Guardiões.",
+  "speaker": "Narrador",
+  "text": "Capítulo quatro. O caminho dos Guardiões.",
+  "dur": 2.52,
+  "score": 1.13
+ },
+ "c4_p01": {
+  "key": "Narrador|Lia e os Guardiões descobriram que duas metades podem ter tamanhos diferentes quando os inteiros são diferentes. Na padaria e na oficina, desenharam partilhas iguais e prepararam instruções para quem viesse depois. Ao organizar as provisões, encontraram a primeira ponta azul.",
+  "speaker": "Narrador",
+  "text": "Lia e os Guardiões descobriram que duas metades podem ter tamanhos diferentes quando os inteiros são diferentes. Na padaria e na oficina, desenharam partilhas iguais e prepararam instruções para quem viesse depois. Ao organizar as provisões, encontraram a primeira ponta azul.",
+  "dur": 17.47,
+  "score": 1.3
+ },
+ "c4_p02": {
+  "key": "Narrador|Na floresta, Nara precisava recolocar as placas da trilha. Dois mapas marcavam a nascente de formas diferentes. Ao comparar os intervalos do mesmo trajeto, os Guardiões descobriram que os dois registros levavam ao mesmo lugar. Ali perto estava a segunda ponta azul.",
+  "speaker": "Narrador",
+  "text": "Na floresta, Nara precisava recolocar as placas da trilha. Dois mapas marcavam a nascente de formas diferentes. Ao comparar os intervalos do mesmo trajeto, os Guardiões descobriram que os dois registros levavam ao mesmo lugar. Ali perto estava a segunda ponta azul.",
+  "dur": 17.94,
+  "score": 1.3
+ },
+ "c4_p03": {
+  "key": "Narrador|Na aldeia, os Guardiões compararam reservas em sacos do mesmo tamanho. Uma entrega passava de um saco inteiro, e a equipe redesenhou a etiqueta para que todos pudessem conferi-la. Entre as provisões destinadas às rotas da floresta apareceu a terceira ponta azul.",
+  "speaker": "Narrador",
+  "text": "Na aldeia, os Guardiões compararam reservas em sacos do mesmo tamanho. Uma entrega passava de um saco inteiro, e a equipe redesenhou a etiqueta para que todos pudessem conferi-la. Entre as provisões destinadas às rotas da floresta apareceu a terceira ponta azul.",
+  "dur": 17.88,
+  "score": 1.3
+ },
+ "c4_p04": {
+  "key": "Narrador|Na forja, registros diferentes descreviam barras de mesmo comprimento. Borin e os Guardiões alinharam as réguas, combinaram uma escala e refizeram o cálculo da passagem. Depois da inspeção dos ferreiros, a rota reabriu e o grupo recebeu a quarta ponta azul.",
+  "speaker": "Narrador",
+  "text": "Na forja, registros diferentes descreviam barras de mesmo comprimento. Borin e os Guardiões alinharam as réguas, combinaram uma escala e refizeram o cálculo da passagem. Depois da inspeção dos ferreiros, a rota reabriu e o grupo recebeu a quarta ponta azul.",
+  "dur": 17.7,
+  "score": 1.28
+ },
+ "c4_p05": {
+  "key": "Narrador|Nas Colinas, Cael e os Guardiões conferiram cordas, placas e a pintura da bandeira. Na oficina, trocaram instruções, resolveram os desafios dos colegas e revisaram as medidas. Com o desvio sinalizado, a quinta ponta azul voltou às mãos do grupo.",
+  "speaker": "Narrador",
+  "text": "Nas Colinas, Cael e os Guardiões conferiram cordas, placas e a pintura da bandeira. Na oficina, trocaram instruções, resolveram os desafios dos colegas e revisaram as medidas. Com o desvio sinalizado, a quinta ponta azul voltou às mãos do grupo.",
+  "dur": 17.24,
+  "score": 1.27
+ },
+ "c4_p06": {
+  "key": "Narrador|Na Fortaleza do Eclipse, Selena perguntou quem garantiria que as aldeias seriam ouvidas desta vez. Os Guardiões conferiram os registros dela e propuseram que as comunidades pudessem revisar as decisões. Selena entregou o núcleo e aceitou participar da reunião no castelo.",
+  "speaker": "Narrador",
+  "text": "Na Fortaleza do Eclipse, Selena perguntou quem garantiria que as aldeias seriam ouvidas desta vez. Os Guardiões conferiram os registros dela e propuseram que as comunidades pudessem revisar as decisões. Selena entregou o núcleo e aceitou participar da reunião no castelo.",
+  "dur": 17.38,
+  "score": 1.3
+ },
+ "c4_p06_d": {
+  "key": "Selena|Quem vai ouvir as aldeias quando as pontes voltarem?",
+  "speaker": "Selena",
+  "text": "Quem vai ouvir as aldeias quando as pontes voltarem?",
+  "dur": 3.1,
+  "score": 1.3
+ },
+ "c4_p07": {
+  "key": "Narrador|No Castelo da Aurora, representantes de todas as regiões conferiram juntos o plano de manutenção. O rei trouxe a ponta azul que guardara. Com o compromisso de publicar e rever as decisões com os moradores, as seis pontas e o núcleo voltaram a formar o Coração.",
+  "speaker": "Narrador",
+  "text": "No Castelo da Aurora, representantes de todas as regiões conferiram juntos o plano de manutenção. O rei trouxe a ponta azul que guardara. Com o compromisso de publicar e rever as decisões com os moradores, as seis pontas e o núcleo voltaram a formar o Coração.",
+  "dur": 19.16,
+  "score": 1.3
+ },
+ "c4_p07_d": {
+  "key": "Aldren|As regiões vão poder conferir este plano e pedir mudanças.",
+  "speaker": "Aldren",
+  "text": "As regiões vão poder conferir este plano e pedir mudanças.",
+  "dur": 4.21,
+  "score": 1.3
+ },
+ "c4_p08": {
+  "key": "Narrador|Com os caminhos ligados, chegaram novos pedidos. Nos dois últimos encontros, cada Guardião usou seus registros para explicar medidas, materiais e partilhas por conta própria. Manter Numerária ligada continuou sendo responsabilidade de quem vivia e viajava pelo reino.",
+  "speaker": "Narrador",
+  "text": "Com os caminhos ligados, chegaram novos pedidos. Nos dois últimos encontros, cada Guardião usou seus registros para explicar medidas, materiais e partilhas por conta própria. Manter Numerária ligada continuou sendo responsabilidade de quem vivia e viajava pelo reino.",
+  "dur": 16.51,
+  "score": 1.27
+ },
+ "c5_title": {
+  "key": "Narrador|Capítulo cinco. Regresso.",
+  "speaker": "Narrador",
+  "text": "Capítulo cinco. Regresso.",
+  "dur": 1.49,
+  "score": 0.97
+ },
+ "c5_p01": {
+  "key": "Narrador|Os caminhos estão abertos. Daqui em diante, você pode percorrer Numerária, conversar com os moradores e revisitar as missões que ajudaram a ligar o reino outra vez. A primeira parada é o Porto dos Ventos.",
+  "speaker": "Narrador",
+  "text": "Os caminhos estão abertos. Daqui em diante, você pode percorrer Numerária, conversar com os moradores e revisitar as missões que ajudaram a ligar o reino outra vez. A primeira parada é o Porto dos Ventos.",
+  "dur": 14.8,
+  "score": 1.3
+ }
+}

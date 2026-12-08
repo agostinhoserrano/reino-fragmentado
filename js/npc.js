@@ -1,0 +1,179 @@
+// NPCs: personagens estilizados com placa de nome, marcador de missão "!"/"?", olhar para o jogador e retratos.
+import * as THREE from 'three';
+import { buildCharacter, CHARACTER_PRESETS } from './lib/characters.js';
+import { buildNpcGLB, npcGLBReady, hasNpcLook } from './lib/npc-glb.js';
+import * as TX from './lib/textures.js';
+import { createSparkles } from './lib/fx.js';
+import { groundY } from './world/terrain.js';
+import { clamp, lerp } from './lib/noise.js';
+import { RESIDENT_LINES } from './data/falas.js';
+
+export const NPC_DEFS = [
+  { id: 'aldren', preset: 'aldren', role: 'stop', stop: 0 },
+  { id: 'ines', preset: 'ines', role: 'stop', stop: 1 },
+  { id: 'tome', preset: 'tome', role: 'stop', stop: 2 },
+  { id: 'mira', preset: 'mira', role: 'stop', stop: 3 },
+  { id: 'rui', preset: 'rui', role: 'resident', line: RESIDENT_LINES.rui },
+  { id: 'luzia', preset: 'luzia', role: 'resident', line: RESIDENT_LINES.luzia },
+  { id: 'teo', preset: 'teo', role: 'resident', line: RESIDENT_LINES.teo, patrol: true },
+  { id: 'bia', preset: 'bia', role: 'resident', line: RESIDENT_LINES.bia },
+  { id: 'rosa', preset: 'rosa', role: 'resident', line: RESIDENT_LINES.rosa },
+  { id: 'lia', preset: 'lia', role: 'gate' },
+  { id: 'nara', preset: 'nara', role: 'nara' },
+  { id: 'responsavel', preset: 'responsavel', role: 'quest' },
+  { id: 'trabalhador', preset: 'trabalhador', role: 'quest' },
+  { id: 'borin', preset: 'borin', role: 'quest' },
+  { id: 'aprendiz', preset: 'aprendiz', role: 'quest' },
+  { id: 'ferreiros', preset: 'ferreiros', role: 'quest' },
+  { id: 'cael', preset: 'cael', role: 'quest' },
+  { id: 'patrulheiro', preset: 'patrulheiro', role: 'quest' },
+  { id: 'selena', preset: 'selena', role: 'quest' },
+  { id: 'rei', preset: 'rei', role: 'quest' },
+  { id: 'aldrenCastelo', preset: 'aldrenCastelo', role: 'resident' },
+  { id: 'representantes', preset: 'representantes', role: 'resident', line: 'Viemos de cada região com mapas marcados. Cada região explica o plano do seu jeito, e o Castelo escuta todas.' },
+  { id: 'repA', preset: 'repA', role: 'resident', line: 'Na Forja chamamos de metro o que cabe na régua. Se o plano disser só "uma parte", eu pergunto: uma parte de quê?' },
+  { id: 'repB', preset: 'repB', role: 'resident', line: 'Na Aldeia cada saco tem um lugar. Quero ler o plano sem precisar que alguém o traduza para mim.' },
+  { id: 'ferreiro2', preset: 'ferreiro2', role: 'resident', line: 'Aqui medimos em sextos; os da outra bancada medem em quartos. Cada traço está certo para quem o fez, mas a barra é uma só.' },
+  { id: 'curandeira', preset: 'curandeira', role: 'resident', line: 'Cada curandeira mistura o verde do seu jeito. Quando duas receitas parecem iguais, eu confiro a medida, não só o nome.' },
+];
+
+function makeNameplate(name, sub) {
+  const t = TX.textSprite(name, { sub, font: 'bold 46px Cinzel, Georgia, serif' });
+  const mat = new THREE.SpriteMaterial({ map: t.texture, transparent: true, depthWrite: false, depthTest: true, fog: false });
+  const s = new THREE.Sprite(mat);
+  const h = 0.56;
+  s.scale.set(h * t.aspect * (sub ? 1 : 1), h, 1);
+  s.renderOrder = 20;
+  return s;
+}
+
+export class NPCManager {
+  constructor(scene) {
+    this.scene = scene; this.list = []; this.byId = {};
+    this.group = new THREE.Group(); scene.add(this.group);
+  }
+  add(def, pos, face, meta) {
+    const ch = npcGLBReady() ? buildNpcGLB(def.preset) : buildCharacter(CHARACTER_PRESETS[def.preset]);
+    const g = new THREE.Group(); g.add(ch.group);
+    const y = groundY(pos.x, pos.z);
+    g.position.set(pos.x, y, pos.z); g.rotation.y = face;
+    // sombra de contato
+    const blob = new THREE.Mesh(new THREE.CircleGeometry(0.6, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: TX.glowTexture('rgba(20,10,30,0.55)', 'rgba(20,10,30,0.3)'), transparent: true, depthWrite: false, opacity: 0.8 }));
+    blob.position.y = 0.04; g.add(blob);
+    const h = ch.group.userData.height;
+    const plate = makeNameplate(meta.name, meta.title);
+    plate.position.y = h + 0.55; g.add(plate);
+    const symbols = {
+      '!': new THREE.Sprite(new THREE.SpriteMaterial({ map: TX.questSymbol('!'), transparent: true, depthWrite: false, fog: false })),
+      '?': new THREE.Sprite(new THREE.SpriteMaterial({ map: TX.questSymbol('?', '#bfe6ff'), transparent: true, depthWrite: false, fog: false })),
+      '!s': new THREE.Sprite(new THREE.SpriteMaterial({ map: TX.questSymbol('!', '#d4dae6'), transparent: true, depthWrite: false, fog: false })),   // missão secundária: "!" prateado e menor
+    };
+    symbols['!s'].userData.k = 0.7;
+    for (const s of Object.values(symbols)) { s.scale.setScalar(1.15); s.position.y = h + 1.3; s.visible = false; s.renderOrder = 21; g.add(s); }
+    const spark = createSparkles({ count: 22, radius: 0.5, height: 1.8 }); spark.position.y = h + 0.5; spark.visible = false; g.add(spark);
+    this.group.add(g);
+    const npc = { def, id: def.id, group: g, ch, meta, plate, symbols, spark, home: new THREE.Vector3(pos.x, y, pos.z), face, height: h, marker: null, talking: false, walking: 0, yawTarget: face, patrolT: Math.random() * 6 };
+    this.list.push(npc); this.byId[def.id] = npc;
+    return npc;
+  }
+  setMarker(id, m) {
+    const n = this.byId[id]; if (!n || n.marker === m) return; n.marker = m;
+    n.symbols['!'].visible = m === '!'; n.symbols['?'].visible = m === '?'; n.symbols['!s'].visible = m === '!s'; n.spark.visible = Boolean(m);
+    n.spark.material.uniforms.uColor.value.setRGB(...(m === '?' ? [1.0, 2.0, 2.8] : m === '!s' ? [1.6, 1.7, 2.0] : [2.6, 1.9, 0.6]));
+  }
+  update(t, dt, camPos, playerPos) {
+    for (const n of this.list) {
+      const gp = n.group.position;
+      const d = Math.hypot(camPos.x - gp.x, camPos.z - gp.z);
+      n.group.visible = d < 50 || n.talking;
+      const wantShadow = d < 22;
+      if (n.shadowOn !== wantShadow) { n.shadowOn = wantShadow; n.group.traverse(o => { if (o.isMesh && o.userData.cs !== false) o.castShadow = wantShadow; }); }
+      if (!n.group.visible) continue;
+      // patrulha do Téo ao redor da fonte
+      let walking = 0;
+      if (n.def.route) { walking = n.talking ? 0 : n.walking; if (n.talking) n.yawTarget = Math.atan2(camPos.x - gp.x, camPos.z - gp.z); }
+      else if (n.def.patrol && !n.talking) {
+        n.patrolT += dt * 0.35;
+        const a = n.patrolT;
+        const px = n.home.x + Math.sin(a) * 11, pz = n.home.z + 8 + Math.sin(a * 2) * 1.5 - 8 + Math.cos(a) * 0;
+        const nx = n.home.x + Math.sin(a + 0.05) * 11, nz = n.home.z + Math.sin((a + 0.05) * 2) * 1.5;
+        const x = n.home.x + Math.sin(a) * 11, z = n.home.z + Math.sin(a * 2) * 1.5;
+        n.yawTarget = Math.atan2(nx - x, nz - z);
+        gp.x = x; gp.z = z; gp.y = groundY(x, z); walking = 0.55;
+      }
+      // olhar para o jogador
+      let look = null;
+      if (d < 9) {
+        look = new THREE.Vector3(camPos.x, camPos.y - 0.05, camPos.z);
+        const toYaw = Math.atan2(camPos.x - gp.x, camPos.z - gp.z);
+        if (!n.def.patrol && !n.def.route && d < 6.5) n.yawTarget = toYaw; else if (!n.def.patrol && !n.def.route) n.yawTarget = n.face;
+      } else if (!n.def.patrol && !n.def.route) n.yawTarget = n.face;
+      let dy = n.yawTarget - n.group.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+      n.group.rotation.y += dy * clamp(dt * 3.2, 0, 1);
+      n.ch.setLOD?.(d);
+      n.ch.update(t, dt, { walking, look, gesture: n.talking ? 1 : 0, speech: n.speech || null });
+      // placa e símbolo visíveis conforme distância
+      const showPlate = d < 30 && !n.talking;
+      n.plate.visible = showPlate; n.plate.material.opacity = clamp((30 - d) / 8, 0, 1);
+      for (const s of Object.values(n.symbols)) if (s.visible && !n.talking) { s.position.y = n.height + 1.3 + Math.sin(t * 2.2) * 0.1; s.material.opacity = 1; s.scale.setScalar((1.15 + Math.sin(t * 3) * 0.06 + clamp(d / 60, 0, 1) * 0.9) * (s.userData.k || 1)); }
+      n.spark.visible = Boolean(n.marker) && d < 70 && !n.talking; if (n.talking) for (const s of Object.values(n.symbols)) s.material.opacity = 0;
+    }
+  }
+}
+
+// -------------- Retratos --------------
+const portraitCache = new Map();
+const rtBySize = new Map();
+let bustScene = null;
+function bustSetup(w, h) {
+  if (!bustScene) {
+    const scene = new THREE.Scene();
+    scene.add(new THREE.HemisphereLight('#cfe0ff', '#d9a066', 1.6));
+    const key = new THREE.DirectionalLight('#ffd7a8', 3.2); key.position.set(-2, 2, 3); scene.add(key);
+    const rim = new THREE.DirectionalLight('#9fc4ff', 1.6); rim.position.set(3, 1, -2); scene.add(rim);
+    bustScene = { scene, cam: new THREE.PerspectiveCamera(24, 1, 0.1, 20) };
+  }
+  const k = w + 'x' + h;
+  if (!rtBySize.has(k)) rtBySize.set(k, new THREE.WebGLRenderTarget(w, h, { type: THREE.UnsignedByteType, samples: 4 }));
+  return { ...bustScene, rt: rtBySize.get(k) };
+}
+/** Renderiza um busto/corpo de personagem para um canvas 2D (fundo radial + render com tone mapping ACES-ish). */
+export function renderBust(renderer, cfg, w = 192, h = w, tint = '#c9a15a', full = false, glbKey = null) {
+  const { scene, cam, rt } = bustSetup(w, h);
+  const ch = glbKey ? buildNpcGLB(glbKey) : buildCharacter({ ...cfg, scale: 1 });
+  scene.add(ch.group);
+  if (glbKey) { ch.setLOD?.(0); ch.update(0.2, 0.2, {}); } else ch.update(0, 0.016, { walking: 0, look: new THREE.Vector3(0.0, 1.6, 6) });
+  ch.group.updateMatrixWorld(true);
+  const headPos = new THREE.Vector3();
+  if (glbKey) { let hb = null; ch.group.traverse(o => { if (o.isBone && o.name === 'Head') hb = o; }); hb.getWorldPosition(headPos); headPos.y += 0.04; } else ch.head.getWorldPosition(headPos);
+  cam.aspect = w / h; cam.updateProjectionMatrix();
+  if (full) { cam.fov = 30; cam.updateProjectionMatrix(); cam.position.set(headPos.x + 0.7, headPos.y - 0.35, headPos.z + 4.3); cam.lookAt(headPos.x, headPos.y - 0.55, headPos.z); }
+  else if (glbKey) { cam.fov = 24; cam.updateProjectionMatrix(); cam.position.set(headPos.x + 0.1, headPos.y + 0.07, headPos.z + 0.9); cam.lookAt(headPos.x, headPos.y - 0.03, headPos.z); }
+  else { cam.fov = 24; cam.updateProjectionMatrix(); cam.position.set(headPos.x + 0.25, headPos.y + 0.12, headPos.z + 2.2); cam.lookAt(headPos.x, headPos.y - 0.12, headPos.z); }
+  const prevTarget = renderer.getRenderTarget(), prevAlpha = renderer.getClearAlpha(), prevTM = renderer.toneMapping, prevShadow = renderer.shadowMap.enabled;
+  const prevClear = new THREE.Color(); renderer.getClearColor(prevClear);
+  renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = false;
+  renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, cam);
+  const px = new Uint8Array(w * h * 4); renderer.readRenderTargetPixels(rt, 0, 0, w, h, px);
+  renderer.setRenderTarget(prevTarget); renderer.setClearColor(prevClear, prevAlpha); renderer.toneMapping = prevTM; renderer.shadowMap.enabled = prevShadow;
+  scene.remove(ch.group);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d');
+  const bg = ctx.createRadialGradient(w * 0.5, h * 0.4, 6, w / 2, h / 2, Math.max(w, h) * 0.75);
+  bg.addColorStop(0, tint); bg.addColorStop(1, '#2b1c2e'); ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+  const img = ctx.createImageData(w, h);
+  const enc = v => { const l = v / 255, m = l * 1.1, t = (m * (2.51 * m + 0.03)) / (m * (2.43 * m + 0.59) + 0.14); return Math.round(255 * Math.pow(clamp(t, 0, 1), 1 / 2.2)); };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const si = ((h - 1 - y) * w + x) * 4, di = (y * w + x) * 4;
+    img.data[di] = enc(px[si]); img.data[di + 1] = enc(px[si + 1]); img.data[di + 2] = enc(px[si + 2]); img.data[di + 3] = px[si + 3];
+  }
+  const tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h; tmp.getContext('2d').putImageData(img, 0, 0);
+  ctx.drawImage(tmp, 0, 0);
+  return c;
+}
+export function renderPortrait(renderer, presetKey, size = 192, tint = '#c9a15a') {
+  if (portraitCache.has(presetKey)) return portraitCache.get(presetKey);
+  const glb = npcGLBReady() ? presetKey : null;   // retrato a partir da cabeça do modelo GLB (o mesmo que anda pelo mundo)
+  const url = renderBust(renderer, CHARACTER_PRESETS[presetKey], size, size, tint, false, glb).toDataURL('image/png');
+  portraitCache.set(presetKey, url);
+  return url;
+}

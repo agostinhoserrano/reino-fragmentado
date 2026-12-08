@@ -1,0 +1,6536 @@
+[
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Anvil.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "anvil"
+  ],
+  "animations": [],
+  "tris": 750,
+  "size": [
+   1.08,
+   0.56,
+   0.4
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Anvil_Log.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "log",
+   "anvil"
+  ],
+  "animations": [],
+  "tris": 3808,
+  "size": [
+   0.93,
+   1.07,
+   0.82
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Axe_Bronze.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "axe"
+  ],
+  "animations": [],
+  "tris": 826,
+  "size": [
+   0.98,
+   0.35,
+   0.05
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Bag.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "bag"
+  ],
+  "animations": [],
+  "tris": 858,
+  "size": [
+   0.66,
+   0.8,
+   0.54
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Banner_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "banner"
+  ],
+  "animations": [],
+  "tris": 448,
+  "size": [
+   1.61,
+   2.39,
+   0.19
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Banner_1_Cloth.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "banner"
+  ],
+  "animations": [],
+  "tris": 138,
+  "size": [
+   0.81,
+   2.25,
+   0.06
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Banner_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "banner"
+  ],
+  "animations": [],
+  "tris": 429,
+  "size": [
+   1.61,
+   2.08,
+   0.19
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Banner_2_Cloth.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "banner"
+  ],
+  "animations": [],
+  "tris": 119,
+  "size": [
+   0.81,
+   1.93,
+   0.06
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Barrel.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "barrel"
+  ],
+  "animations": [],
+  "tris": 824,
+  "size": [
+   0.7,
+   0.9,
+   0.7
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Barrel_Apples.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "barrel"
+  ],
+  "animations": [],
+  "tris": 2480,
+  "size": [
+   0.7,
+   0.9,
+   0.7
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Barrel_Holder.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "barrel"
+  ],
+  "animations": [],
+  "tris": 2676,
+  "size": [
+   1.36,
+   1.26,
+   0.74
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Bed_Twin1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "bed"
+  ],
+  "animations": [],
+  "tris": 1600,
+  "size": [
+   1.88,
+   0.81,
+   2.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Bed_Twin2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "bed"
+  ],
+  "animations": [],
+  "tris": 1584,
+  "size": [
+   1.88,
+   0.76,
+   2.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Bench.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "bench"
+  ],
+  "animations": [],
+  "tris": 404,
+  "size": [
+   2.78,
+   0.53,
+   0.53
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/BookGroup_Medium_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 416,
+  "size": [
+   1.06,
+   0.3,
+   0.25
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/BookGroup_Medium_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 468,
+  "size": [
+   1.1,
+   0.29,
+   0.25
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/BookGroup_Medium_3.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 468,
+  "size": [
+   1.04,
+   0.29,
+   0.25
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/BookGroup_Small_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 104,
+  "size": [
+   0.29,
+   0.3,
+   0.23
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/BookGroup_Small_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 104,
+  "size": [
+   0.23,
+   0.28,
+   0.24
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/BookGroup_Small_3.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 130,
+  "size": [
+   0.24,
+   0.28,
+   0.24
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/BookStand.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 1526,
+  "size": [
+   0.51,
+   1.45,
+   0.51
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Book_5.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 96,
+  "size": [
+   0.21,
+   0.06,
+   0.29
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Book_7.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 724,
+  "size": [
+   0.25,
+   0.07,
+   0.33
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Book_Simplified_Single.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 52,
+  "size": [
+   0.06,
+   0.27,
+   0.21
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Book_Stack_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 208,
+  "size": [
+   0.28,
+   0.21,
+   0.23
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Book_Stack_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 446,
+  "size": [
+   0.27,
+   0.2,
+   0.23
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Bookcase_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "book"
+  ],
+  "animations": [],
+  "tris": 2148,
+  "size": [
+   1.46,
+   2.54,
+   0.43
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Bottle_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 312,
+  "size": [
+   0.11,
+   0.36,
+   0.11
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Bucket_Metal.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "bucket"
+  ],
+  "animations": [],
+  "tris": 540,
+  "size": [
+   0.49,
+   0.37,
+   0.45
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Bucket_Wooden_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "bucket"
+  ],
+  "animations": [],
+  "tris": 976,
+  "size": [
+   0.43,
+   0.29,
+   0.38
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Cabinet.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 2388,
+  "size": [
+   1.36,
+   1,
+   0.36
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Cage_Small.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 4588,
+  "size": [
+   0.85,
+   0.81,
+   0.88
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/CandleStick.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "candle"
+  ],
+  "animations": [],
+  "tris": 730,
+  "size": [
+   0.26,
+   0.16,
+   0.18
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/CandleStick_Stand.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "candle"
+  ],
+  "animations": [],
+  "tris": 5738,
+  "size": [
+   0.73,
+   1.31,
+   0.73
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/CandleStick_Triple.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "candle"
+  ],
+  "animations": [],
+  "tris": 2528,
+  "size": [
+   0.44,
+   0.46,
+   0.14
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Candle_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "candle"
+  ],
+  "animations": [],
+  "tris": 212,
+  "size": [
+   0.09,
+   0.13,
+   0.11
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Candle_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "candle"
+  ],
+  "animations": [],
+  "tris": 210,
+  "size": [
+   0.09,
+   0.25,
+   0.1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Carrot.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 634,
+  "size": [
+   0.18,
+   0.57,
+   0.22
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Cauldron.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 2020,
+  "size": [
+   0.99,
+   0.82,
+   0.94
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Chain_Coil.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 3744,
+  "size": [
+   1.07,
+   0.09,
+   0.91
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Chair_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "chair"
+  ],
+  "animations": [],
+  "tris": 496,
+  "size": [
+   0.58,
+   1.12,
+   0.55
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Chalice.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 458,
+  "size": [
+   0.12,
+   0.26,
+   0.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Chandelier.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 5680,
+  "size": [
+   1.3,
+   1.46,
+   1.3
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Chest_Wood.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "chest"
+  ],
+  "animations": [
+   "Chest_Close",
+   "Chest_Closed",
+   "Chest_Open",
+   "Chest_Opened"
+  ],
+  "tris": 2546,
+  "size": [
+   1.28,
+   0.72,
+   0.76
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Coin.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "coin"
+  ],
+  "animations": [],
+  "tris": 304,
+  "size": [
+   0.07,
+   0.07,
+   0.01
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Coin_Pile.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "coin"
+  ],
+  "animations": [],
+  "tris": 960,
+  "size": [
+   0.2,
+   0.07,
+   0.15
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Coin_Pile_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "coin"
+  ],
+  "animations": [],
+  "tris": 1062,
+  "size": [
+   0.28,
+   0.06,
+   0.2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Crate_Metal.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "crate"
+  ],
+  "animations": [],
+  "tris": 2738,
+  "size": [
+   0.86,
+   0.87,
+   0.87
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Crate_Wooden.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "crate"
+  ],
+  "animations": [],
+  "tris": 1576,
+  "size": [
+   1.08,
+   1.19,
+   1.16
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Dummy.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 2858,
+  "size": [
+   0.81,
+   1.86,
+   0.58
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/FarmCrate_Apple.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "crate"
+  ],
+  "animations": [],
+  "tris": 4028,
+  "size": [
+   0.71,
+   0.24,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/FarmCrate_Carrot.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "crate"
+  ],
+  "animations": [],
+  "tris": 5262,
+  "size": [
+   0.71,
+   0.41,
+   0.57
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/FarmCrate_Empty.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "crate"
+  ],
+  "animations": [],
+  "tris": 1928,
+  "size": [
+   0.71,
+   0.24,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Key_Gold.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "key"
+  ],
+  "animations": [],
+  "tris": 1366,
+  "size": [
+   0.06,
+   0.01,
+   0.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Key_Metal.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "key"
+  ],
+  "animations": [],
+  "tris": 546,
+  "size": [
+   0.05,
+   0.01,
+   0.11
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Lantern_Wall.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "wall",
+   "lantern"
+  ],
+  "animations": [],
+  "tris": 2822,
+  "size": [
+   0.36,
+   1.34,
+   1.3
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Mug.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 268,
+  "size": [
+   0.19,
+   0.18,
+   0.15
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Nightstand_Shelf.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 262,
+  "size": [
+   0.69,
+   1.22,
+   0.39
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Peg_Rack.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 712,
+  "size": [
+   1.18,
+   0.35,
+   0.1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Pickaxe_Bronze.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "axe"
+  ],
+  "animations": [],
+  "tris": 776,
+  "size": [
+   0.81,
+   1.2,
+   0.14
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Pot_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "pot"
+  ],
+  "animations": [],
+  "tris": 1068,
+  "size": [
+   0.54,
+   0.22,
+   0.49
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Pot_1_Lid.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "pot"
+  ],
+  "animations": [],
+  "tris": 1292,
+  "size": [
+   0.54,
+   0.28,
+   0.49
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Potion_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "potion",
+   "pot"
+  ],
+  "animations": [],
+  "tris": 440,
+  "size": [
+   0.11,
+   0.14,
+   0.11
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Potion_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "potion",
+   "pot"
+  ],
+  "animations": [],
+  "tris": 472,
+  "size": [
+   0.13,
+   0.26,
+   0.13
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Potion_4.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "potion",
+   "pot"
+  ],
+  "animations": [],
+  "tris": 536,
+  "size": [
+   0.15,
+   0.2,
+   0.15
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Pouch_Large.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 730,
+  "size": [
+   0.23,
+   0.16,
+   0.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Rope_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 1748,
+  "size": [
+   0.56,
+   0.1,
+   0.61
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Rope_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 1460,
+  "size": [
+   0.81,
+   0.12,
+   0.85
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Rope_3.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 1748,
+  "size": [
+   1.23,
+   0.1,
+   0.95
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Scroll_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 512,
+  "size": [
+   0.24,
+   0.06,
+   0.06
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Scroll_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 672,
+  "size": [
+   0.23,
+   0.06,
+   0.06
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Shelf_Arch.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 1286,
+  "size": [
+   1.25,
+   1.59,
+   0.31
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Shelf_Simple.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 480,
+  "size": [
+   1.18,
+   0.31,
+   0.29
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Shelf_Small_Bottles.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 5234,
+  "size": [
+   1.14,
+   0.65,
+   0.28
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Shield_Wooden.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "shield"
+  ],
+  "animations": [],
+  "tris": 1404,
+  "size": [
+   0.61,
+   0.62,
+   0.18
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/SmallBottle.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 130,
+  "size": [
+   0.06,
+   0.12,
+   0.05
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/SmallBottles_1.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 486,
+  "size": [
+   0.22,
+   0.15,
+   0.06
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Stall_Cart_Empty.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "cart"
+  ],
+  "animations": [],
+  "tris": 3936,
+  "size": [
+   3.02,
+   2.63,
+   1.06
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Stall_Empty.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 1496,
+  "size": [
+   1.84,
+   2.63,
+   0.93
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Stool.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 152,
+  "size": [
+   0.47,
+   0.59,
+   0.47
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Sword_Bronze.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "sword"
+  ],
+  "animations": [],
+  "tris": 1540,
+  "size": [
+   0.27,
+   1.13,
+   0.07
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Table_Fork.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "table"
+  ],
+  "animations": [],
+  "tris": 108,
+  "size": [
+   0.05,
+   0.01,
+   0.26
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Table_Knife.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "table"
+  ],
+  "animations": [],
+  "tris": 54,
+  "size": [
+   0.04,
+   0.01,
+   0.29
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Table_Large.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "table"
+  ],
+  "animations": [],
+  "tris": 986,
+  "size": [
+   2.85,
+   0.81,
+   1.1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Table_Plate.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "table"
+  ],
+  "animations": [],
+  "tris": 172,
+  "size": [
+   0.33,
+   0.02,
+   0.34
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Table_Spoon.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "table"
+  ],
+  "animations": [],
+  "tris": 164,
+  "size": [
+   0.05,
+   0.02,
+   0.27
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Torch_Metal.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "torch"
+  ],
+  "animations": [],
+  "tris": 970,
+  "size": [
+   0.22,
+   0.65,
+   0.39
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Vase_2.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 598,
+  "size": [
+   0.69,
+   0.52,
+   0.69
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Vase_4.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 598,
+  "size": [
+   0.36,
+   0.49,
+   0.36
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Vase_Rubble_Medium.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 1113,
+  "size": [
+   0.8,
+   0.17,
+   0.6
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/WeaponStand.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 2084,
+  "size": [
+   1.39,
+   1.11,
+   0.98
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Whetstone.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy"
+  ],
+  "animations": [],
+  "tris": 1100,
+  "size": [
+   1.14,
+   1.17,
+   0.9
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Workbench.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "bench"
+  ],
+  "animations": [],
+  "tris": 1368,
+  "size": [
+   2.02,
+   0.89,
+   1.02
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-fantasy-props-megakit/Workbench_Drawers.glb",
+  "pack": "quaternius-fantasy-props-megakit",
+  "kind": "prop",
+  "tags": [
+   "prop",
+   "fantasy",
+   "bench"
+  ],
+  "animations": [],
+  "tris": 364,
+  "size": [
+   0.42,
+   0.24,
+   0.3
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Balcony_Cross_Corner.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner",
+   "balcony"
+  ],
+  "animations": [],
+  "tris": 264,
+  "size": [
+   2.1,
+   1.23,
+   2.1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Balcony_Cross_Straight.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "balcony"
+  ],
+  "animations": [],
+  "tris": 132,
+  "size": [
+   2,
+   1.23,
+   0.21
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Balcony_Simple_Corner.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner",
+   "balcony"
+  ],
+  "animations": [],
+  "tris": 2240,
+  "size": [
+   2.1,
+   1.23,
+   2.1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Balcony_Simple_Straight.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "balcony"
+  ],
+  "animations": [],
+  "tris": 1120,
+  "size": [
+   2,
+   1.23,
+   0.21
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Corner_ExteriorWide_Brick.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 2882,
+  "size": [
+   0.71,
+   3.04,
+   0.76
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Corner_ExteriorWide_Wood.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 36,
+  "size": [
+   0.29,
+   3,
+   0.33
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Corner_Exterior_Brick.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 3102,
+  "size": [
+   0.53,
+   3.02,
+   0.58
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Corner_Exterior_TopDown.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 16,
+  "size": [
+   0.09,
+   2.47,
+   0.09
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Corner_Exterior_TopOnly.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 8,
+  "size": [
+   0.09,
+   0.23,
+   0.09
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Corner_Exterior_Wood.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 12,
+  "size": [
+   0.21,
+   3,
+   0.24
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Corner_Interior_Big.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 24,
+  "size": [
+   0.33,
+   3,
+   0.37
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Corner_Interior_Small.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 12,
+  "size": [
+   0.21,
+   3,
+   0.24
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/DoorFrame_Flat_Brick.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 1880,
+  "size": [
+   1.57,
+   2.38,
+   0.49
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/DoorFrame_Flat_WoodDark.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 56,
+  "size": [
+   1.57,
+   2.31,
+   0.39
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/DoorFrame_Round_Brick.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 2046,
+  "size": [
+   1.6,
+   2.59,
+   0.48
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/DoorFrame_Round_WoodDark.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 320,
+  "size": [
+   1.41,
+   2.56,
+   0.54
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Door_1_Flat.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 314,
+  "size": [
+   1.12,
+   2.1,
+   0.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Door_1_Round.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 470,
+  "size": [
+   1.12,
+   2.32,
+   0.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Door_2_Flat.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 6032,
+  "size": [
+   1.11,
+   2.1,
+   0.26
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Door_2_Round.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 6188,
+  "size": [
+   1.12,
+   2.33,
+   0.26
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Door_4_Flat.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 1044,
+  "size": [
+   1.12,
+   2.09,
+   0.21
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Door_4_Round.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 1228,
+  "size": [
+   1.11,
+   2.32,
+   0.21
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Door_8_Flat.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 986,
+  "size": [
+   1.12,
+   2.1,
+   0.2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Door_8_Round.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "door"
+  ],
+  "animations": [],
+  "tris": 1142,
+  "size": [
+   1.15,
+   2.32,
+   0.2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_Brick.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor"
+  ],
+  "animations": [],
+  "tris": 4,
+  "size": [
+   2,
+   0.02,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_RedBrick.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor"
+  ],
+  "animations": [],
+  "tris": 4,
+  "size": [
+   2,
+   0.02,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_UnevenBrick.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor"
+  ],
+  "animations": [],
+  "tris": 4,
+  "size": [
+   2,
+   0.02,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_WoodDark.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor"
+  ],
+  "animations": [],
+  "tris": 32,
+  "size": [
+   2,
+   0.02,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_WoodDark_Half1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor"
+  ],
+  "animations": [],
+  "tris": 32,
+  "size": [
+   1,
+   0.02,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_WoodDark_Half2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor"
+  ],
+  "animations": [],
+  "tris": 32,
+  "size": [
+   1,
+   0.02,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_WoodDark_Half3.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor"
+  ],
+  "animations": [],
+  "tris": 16,
+  "size": [
+   2,
+   0.02,
+   1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_WoodDark_OverhangCorner.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 16,
+  "size": [
+   1,
+   0.02,
+   1.76
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_WoodDark_OverhangCorner2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 26,
+  "size": [
+   0.96,
+   0.02,
+   1.75
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_WoodLight.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor"
+  ],
+  "animations": [],
+  "tris": 32,
+  "size": [
+   2,
+   0.02,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_WoodLight_OverhangCorner.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 16,
+  "size": [
+   1,
+   0.02,
+   1.76
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Floor_WoodLight_OverhangCorner2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "floor",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 26,
+  "size": [
+   0.96,
+   0.02,
+   1.75
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/HoleCover_90Angle.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 20,
+  "size": [
+   2.12,
+   0.21,
+   2.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/HoleCover_90Half.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 16,
+  "size": [
+   1.12,
+   0.21,
+   1.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/HoleCover_90Stairs.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 18,
+  "size": [
+   0.32,
+   0.21,
+   2.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/HoleCover_Straight.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 12,
+  "size": [
+   2,
+   0.21,
+   0.24
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/HoleCover_StraightHalf.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 10,
+  "size": [
+   1,
+   0.21,
+   0.24
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Plaster_Corner.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 440,
+  "size": [
+   3.1,
+   3.12,
+   3.1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Plaster_Corner_Front.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 142,
+  "size": [
+   3.12,
+   3.14,
+   3.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Plaster_Long.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 204,
+  "size": [
+   2,
+   3.03,
+   2.2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Plaster_Short.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 222,
+  "size": [
+   2,
+   3.12,
+   1.32
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_RoofIncline_Plaster.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 36,
+  "size": [
+   2,
+   0.27,
+   1.43
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_RoofIncline_UnevenBricks.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 36,
+  "size": [
+   2,
+   0.27,
+   1.43
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Roof_Plaster.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 38,
+  "size": [
+   2,
+   0.27,
+   2.02
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Roof_UnevenBricks.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 38,
+  "size": [
+   2,
+   0.27,
+   2.02
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Side_Plaster_Long_L.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 314,
+  "size": [
+   0.48,
+   6.12,
+   2.31
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Side_Plaster_Long_R.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 314,
+  "size": [
+   0.48,
+   6.12,
+   2.31
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Side_Plaster_Short_L.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 302,
+  "size": [
+   0.48,
+   6.12,
+   1.44
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Side_Plaster_Short_R.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 302,
+  "size": [
+   0.48,
+   6.12,
+   1.44
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Side_UnevenBrick_Long_L.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 292,
+  "size": [
+   0.48,
+   6.12,
+   2.31
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Side_UnevenBrick_Long_R.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 292,
+  "size": [
+   0.48,
+   6.12,
+   2.31
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Side_UnevenBrick_Short_L.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 294,
+  "size": [
+   0.48,
+   6.12,
+   1.44
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_Side_UnevenBrick_Short_R.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 294,
+  "size": [
+   0.48,
+   6.12,
+   1.44
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_UnevenBrick_Corner.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 420,
+  "size": [
+   3.1,
+   3.12,
+   3.1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_UnevenBrick_Corner_Front.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 60,
+  "size": [
+   3.12,
+   3.12,
+   3.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_UnevenBrick_Long.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 196,
+  "size": [
+   2,
+   3.03,
+   2.2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Overhang_UnevenBrick_Short.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 214,
+  "size": [
+   2,
+   3.12,
+   1.32
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Brick1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 108,
+  "size": [
+   0.35,
+   0.21,
+   0.25
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Brick2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 94,
+  "size": [
+   0.4,
+   0.24,
+   0.22
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Brick3.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 126,
+  "size": [
+   0.38,
+   0.25,
+   0.22
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Brick4.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 126,
+  "size": [
+   0.26,
+   0.25,
+   0.22
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Chimney.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "chimney"
+  ],
+  "animations": [],
+  "tris": 618,
+  "size": [
+   0.95,
+   3.18,
+   1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Chimney2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "chimney"
+  ],
+  "animations": [],
+  "tris": 130,
+  "size": [
+   0.95,
+   3,
+   0.99
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Crate.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "crate"
+  ],
+  "animations": [],
+  "tris": 230,
+  "size": [
+   1.08,
+   1.06,
+   1.08
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_ExteriorBorder_Corner.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 18,
+  "size": [
+   0.7,
+   0.13,
+   0.7
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_ExteriorBorder_Straight1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 16,
+  "size": [
+   2,
+   0.13,
+   0.7
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_ExteriorBorder_Straight2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 16,
+  "size": [
+   2,
+   0.13,
+   0.7
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_MetalFence_Ornament.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "fence"
+  ],
+  "animations": [],
+  "tris": 3988,
+  "size": [
+   1.95,
+   2.85,
+   0.16
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_MetalFence_Simple.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "fence"
+  ],
+  "animations": [],
+  "tris": 2744,
+  "size": [
+   1.95,
+   2.87,
+   0.16
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Support.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 16,
+  "size": [
+   0.2,
+   1.71,
+   2.04
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Vine1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 82,
+  "size": [
+   1.54,
+   2.6,
+   0.22
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Vine2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 45,
+  "size": [
+   1.39,
+   2.6,
+   0.21
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Vine4.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 31,
+  "size": [
+   1.02,
+   1.59,
+   0.15
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Vine5.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 117,
+  "size": [
+   2.3,
+   2.99,
+   1.13
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Vine6.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 114,
+  "size": [
+   4.14,
+   2.47,
+   1.47
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Vine9.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 44,
+  "size": [
+   4.14,
+   1.47,
+   1.47
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_Wagon.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 1672,
+  "size": [
+   1.95,
+   1.53,
+   4.02
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_WoodenFence_Extension1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "fence"
+  ],
+  "animations": [],
+  "tris": 32,
+  "size": [
+   2.05,
+   0.84,
+   0.11
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_WoodenFence_Extension2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "fence"
+  ],
+  "animations": [],
+  "tris": 28,
+  "size": [
+   2.03,
+   0.84,
+   0.11
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Prop_WoodenFence_Single.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "fence"
+  ],
+  "animations": [],
+  "tris": 40,
+  "size": [
+   2.06,
+   0.84,
+   0.12
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_2x4_RoundTile.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 1112,
+  "size": [
+   3.29,
+   2.67,
+   4.23
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Dormer_RoundTile.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 904,
+  "size": [
+   1.97,
+   2.67,
+   2.44
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_FrontSupports.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 60,
+  "size": [
+   5.49,
+   0.23,
+   0.65
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Front_Brick2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 78,
+  "size": [
+   2.61,
+   1.77,
+   0.75
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Front_Brick4.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 252,
+  "size": [
+   4.4,
+   3.07,
+   1.13
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Front_Brick4_Half_L.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 140,
+  "size": [
+   2.41,
+   3.2,
+   0.49
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Front_Brick4_Half_R.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 146,
+  "size": [
+   2.42,
+   3.2,
+   0.49
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Front_Brick6.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 328,
+  "size": [
+   6.69,
+   4.52,
+   1.13
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Front_Brick6_Half_L.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 186,
+  "size": [
+   3.41,
+   4.52,
+   0.49
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Front_Brick6_Half_R.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 186,
+  "size": [
+   3.4,
+   4.52,
+   0.49
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Front_Brick8.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 364,
+  "size": [
+   8.51,
+   5.45,
+   1.13
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Front_Brick8_Half_L.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 204,
+  "size": [
+   4.33,
+   5.45,
+   0.49
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Front_Brick8_Half_R.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 204,
+  "size": [
+   4.35,
+   5.45,
+   0.49
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Log.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof",
+   "log"
+  ],
+  "animations": [],
+  "tris": 164,
+  "size": [
+   1.15,
+   1.39,
+   10.7
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Modular_RoundTiles.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 136,
+  "size": [
+   0.66,
+   0.51,
+   2.25
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTile_2x1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 612,
+  "size": [
+   3.3,
+   2.66,
+   1.95
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTile_2x1_Long.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 628,
+  "size": [
+   4.35,
+   3.33,
+   1.95
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_4x4.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 1996,
+  "size": [
+   5.51,
+   4.25,
+   5.56
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_4x6.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 2520,
+  "size": [
+   5.51,
+   4.23,
+   7.57
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_4x8.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 3116,
+  "size": [
+   5.51,
+   4.23,
+   9.68
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_6x10.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 4300,
+  "size": [
+   8.25,
+   5.67,
+   11.85
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_6x12.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 4752,
+  "size": [
+   8.25,
+   5.67,
+   13.66
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_6x14.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 5372,
+  "size": [
+   8.25,
+   5.67,
+   15.71
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_6x4.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 2192,
+  "size": [
+   8.25,
+   5.67,
+   4.99
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_6x6.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 3244,
+  "size": [
+   8.25,
+   5.67,
+   8.03
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_6x8.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 3796,
+  "size": [
+   8.25,
+   5.67,
+   9.68
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_8x10.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 4480,
+  "size": [
+   9.95,
+   6.78,
+   11.86
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_8x12.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 6356,
+  "size": [
+   9.95,
+   6.78,
+   14.13
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_8x14.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 5484,
+  "size": [
+   9.95,
+   6.78,
+   15.71
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_RoundTiles_8x8.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 3888,
+  "size": [
+   9.95,
+   6.78,
+   10.33
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Support2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 84,
+  "size": [
+   0.2,
+   0.74,
+   0.77
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Tower_RoundTiles.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof",
+   "tower"
+  ],
+  "animations": [],
+  "tris": 4024,
+  "size": [
+   5.65,
+   7.36,
+   5.43
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Wooden_2x1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 224,
+  "size": [
+   2.26,
+   1.25,
+   1.56
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Wooden_2x1_Center.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 52,
+  "size": [
+   2,
+   1.21,
+   1.5
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Wooden_2x1_Center_Mirror.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 52,
+  "size": [
+   2,
+   1.21,
+   1.5
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Wooden_2x1_Corner.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof",
+   "corner"
+  ],
+  "animations": [],
+  "tris": 82,
+  "size": [
+   1.54,
+   1.18,
+   1.56
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Wooden_2x1_L.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 158,
+  "size": [
+   2.13,
+   1.25,
+   1.56
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Wooden_2x1_Middle.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 24,
+  "size": [
+   2,
+   0.14,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Roof_Wooden_2x1_R.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof"
+  ],
+  "animations": [],
+  "tris": 158,
+  "size": [
+   2.13,
+   1.25,
+   1.56
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stair_Interior_Rails.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 3144,
+  "size": [
+   1.72,
+   3.93,
+   4.56
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stair_Interior_Simple.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 208,
+  "size": [
+   1.68,
+   3.03,
+   4.62
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stair_Interior_Solid.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 306,
+  "size": [
+   1.77,
+   3.05,
+   4.71
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stair_Interior_SolidExtended.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village"
+  ],
+  "animations": [],
+  "tris": 376,
+  "size": [
+   1.77,
+   3.05,
+   6.16
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_NoFirstStep.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 52,
+  "size": [
+   2,
+   1,
+   2.08
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_Platform.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 32,
+  "size": [
+   2,
+   1,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_Platform45.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 55,
+  "size": [
+   2,
+   1,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_Platform45Clean.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 45,
+  "size": [
+   2,
+   1,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_PlatformU.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 68,
+  "size": [
+   2,
+   1,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_SidePlatform.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 30,
+  "size": [
+   2,
+   1,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_Sides.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 16,
+  "size": [
+   2,
+   1,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_Sides45.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 28,
+  "size": [
+   2,
+   1,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_SidesU.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 56,
+  "size": [
+   2,
+   1,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_SingleSide.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 12,
+  "size": [
+   0.2,
+   1,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_SingleSideThick.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 12,
+  "size": [
+   0.4,
+   1,
+   2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_Straight.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 62,
+  "size": [
+   2,
+   1.2,
+   2.08
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_Straight_Center.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 50,
+  "size": [
+   2,
+   1.02,
+   2.08
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_Straight_L.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 56,
+  "size": [
+   2,
+   1.2,
+   2.08
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Stairs_Exterior_Straight_R.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "stairs"
+  ],
+  "animations": [],
+  "tris": 56,
+  "size": [
+   2,
+   1.2,
+   2.08
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Arch.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall"
+  ],
+  "animations": [],
+  "tris": 196,
+  "size": [
+   2,
+   3,
+   0.06
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_BottomCover.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall"
+  ],
+  "animations": [],
+  "tris": 36,
+  "size": [
+   2,
+   0.24,
+   0.43
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Door_Flat.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "door"
+  ],
+  "animations": [],
+  "tris": 92,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Door_Round.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "door"
+  ],
+  "animations": [],
+  "tris": 137,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Door_RoundInset.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "door"
+  ],
+  "animations": [],
+  "tris": 180,
+  "size": [
+   2,
+   3.12,
+   1.09
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Straight.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall"
+  ],
+  "animations": [],
+  "tris": 86,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Straight_Base.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall"
+  ],
+  "animations": [],
+  "tris": 64,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Straight_L.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall"
+  ],
+  "animations": [],
+  "tris": 72,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Straight_R.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall"
+  ],
+  "animations": [],
+  "tris": 72,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Window_Thin_Round.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "window"
+  ],
+  "animations": [],
+  "tris": 166,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Window_Wide_Flat.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "window"
+  ],
+  "animations": [],
+  "tris": 96,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Window_Wide_Flat2.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "window"
+  ],
+  "animations": [],
+  "tris": 122,
+  "size": [
+   2,
+   3.15,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_Window_Wide_Round.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "window"
+  ],
+  "animations": [],
+  "tris": 124,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_Plaster_WoodGrid.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall"
+  ],
+  "animations": [],
+  "tris": 248,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_UnevenBrick_Door_Flat.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "door"
+  ],
+  "animations": [],
+  "tris": 74,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_UnevenBrick_Door_Round.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "door"
+  ],
+  "animations": [],
+  "tris": 136,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_UnevenBrick_Straight.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall"
+  ],
+  "animations": [],
+  "tris": 56,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_UnevenBrick_Window_Thin_Round.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "window"
+  ],
+  "animations": [],
+  "tris": 158,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_UnevenBrick_Window_Wide_Flat.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "window"
+  ],
+  "animations": [],
+  "tris": 88,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Wall_UnevenBrick_Window_Wide_Round.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "wall",
+   "window"
+  ],
+  "animations": [],
+  "tris": 116,
+  "size": [
+   2,
+   3.12,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/WindowShutters_Thin_Flat_Closed.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 96,
+  "size": [
+   0.85,
+   1.42,
+   0.14
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/WindowShutters_Thin_Flat_Open.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 96,
+  "size": [
+   1.35,
+   1.42,
+   0.38
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/WindowShutters_Thin_Round_Closed.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 112,
+  "size": [
+   0.87,
+   1.52,
+   0.14
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/WindowShutters_Thin_Round_Open.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 112,
+  "size": [
+   1.61,
+   1.52,
+   0.38
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/WindowShutters_Wide_Flat_Closed.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 120,
+  "size": [
+   1.35,
+   1.42,
+   0.14
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/WindowShutters_Wide_Flat_Open.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 120,
+  "size": [
+   2.48,
+   1.42,
+   0.46
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/WindowShutters_Wide_Round_Closed.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 136,
+  "size": [
+   1.35,
+   1.65,
+   0.14
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/WindowShutters_Wide_Round_Open.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 136,
+  "size": [
+   2.3,
+   1.65,
+   0.47
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Window_Roof_Thin.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof",
+   "window"
+  ],
+  "animations": [],
+  "tris": 46,
+  "size": [
+   0.85,
+   1.18,
+   1.18
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Window_Roof_Wide.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "roof",
+   "window"
+  ],
+  "animations": [],
+  "tris": 66,
+  "size": [
+   1.42,
+   1.18,
+   1.18
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Window_Thin_Flat1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 112,
+  "size": [
+   0.79,
+   1.56,
+   0.44
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Window_Thin_Round1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 418,
+  "size": [
+   0.89,
+   1.6,
+   0.34
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Window_Wide_Flat1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 160,
+  "size": [
+   1.61,
+   1.58,
+   0.68
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-medieval-village-megakit/Window_Wide_Round1.glb",
+  "pack": "quaternius-medieval-village-megakit",
+  "kind": "building-piece",
+  "tags": [
+   "building",
+   "medieval",
+   "village",
+   "window"
+  ],
+  "animations": [],
+  "tris": 354,
+  "size": [
+   1.36,
+   1.73,
+   0.53
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/Female_Peasant.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged"
+  ],
+  "animations": [],
+  "tris": 13568,
+  "size": [
+   1.66,
+   1.53,
+   0.33
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/Female_Ranger.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged"
+  ],
+  "animations": [],
+  "tris": 26966,
+  "size": [
+   1.66,
+   1.8,
+   0.38
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/Male_Peasant.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged"
+  ],
+  "animations": [],
+  "tris": 12894,
+  "size": [
+   1.8,
+   1.56,
+   0.35
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/Male_Ranger.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged"
+  ],
+  "animations": [],
+  "tris": 26982,
+  "size": [
+   1.8,
+   1.87,
+   0.37
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Female_Peasant_Arms.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 6848,
+  "size": [
+   1.66,
+   0.12,
+   0.13
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Female_Peasant_Body.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [
+   "Jog_Fwd_Loop"
+  ],
+  "tris": 2188,
+  "size": [
+   0.34,
+   0.53,
+   0.28
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Female_Peasant_Feet.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 2588,
+  "size": [
+   0.4,
+   0.47,
+   0.33
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Female_Peasant_Legs.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 1944,
+  "size": [
+   0.38,
+   0.65,
+   0.23
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Female_Ranger_Acc_Pauldrons.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 1376,
+  "size": [
+   0.21,
+   0.12,
+   0.19
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Female_Ranger_Arms.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 8508,
+  "size": [
+   1.66,
+   0.14,
+   0.14
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Female_Ranger_Body.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 4570,
+  "size": [
+   0.38,
+   0.62,
+   0.35
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Female_Ranger_Feet.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 9172,
+  "size": [
+   0.4,
+   0.56,
+   0.34
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Female_Ranger_Head_Hood.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 2136,
+  "size": [
+   0.33,
+   0.32,
+   0.34
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Female_Ranger_Legs.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 1204,
+  "size": [
+   0.41,
+   0.65,
+   0.24
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Male_Peasant_Arms.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 5338,
+  "size": [
+   1.8,
+   0.16,
+   0.17
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Male_Peasant_Body.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 3856,
+  "size": [
+   0.75,
+   0.64,
+   0.31
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Male_Peasant_Feet.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 2588,
+  "size": [
+   0.35,
+   0.45,
+   0.33
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Male_Peasant_Legs.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 1112,
+  "size": [
+   0.42,
+   0.65,
+   0.23
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Male_Ranger_Acc_Pauldron.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 1376,
+  "size": [
+   0.23,
+   0.14,
+   0.21
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Male_Ranger_Arms.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 4928,
+  "size": [
+   1.8,
+   0.16,
+   0.16
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Male_Ranger_Body.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 4606,
+  "size": [
+   0.43,
+   0.69,
+   0.34
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Male_Ranger_Feet_Boots.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 9172,
+  "size": [
+   0.36,
+   0.56,
+   0.34
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Male_Ranger_Head_Hood.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 2136,
+  "size": [
+   0.3,
+   0.34,
+   0.33
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-modular-outfits-fantasy/parts/Male_Ranger_Legs.glb",
+  "pack": "quaternius-modular-outfits-fantasy",
+  "kind": "rigged-outfit-part",
+  "tags": [
+   "character",
+   "outfit",
+   "rigged",
+   "part"
+  ],
+  "animations": [],
+  "tris": 1128,
+  "size": [
+   0.36,
+   0.63,
+   0.23
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Bush_Common.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "bush"
+  ],
+  "animations": [],
+  "tris": 900,
+  "size": [
+   1.91,
+   1.58,
+   1.97
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Bush_Common_Flowers.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "bush",
+   "flower"
+  ],
+  "animations": [],
+  "tris": 1368,
+  "size": [
+   1.91,
+   1.58,
+   1.97
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Clover_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 379,
+  "size": [
+   0.8,
+   1.14,
+   0.76
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Clover_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 615,
+  "size": [
+   0.85,
+   1.26,
+   0.84
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/CommonTree_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 6265,
+  "size": [
+   4.31,
+   7.26,
+   4.58
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/CommonTree_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 5648,
+  "size": [
+   4.46,
+   7.64,
+   4.28
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/CommonTree_3.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 3505,
+  "size": [
+   4.06,
+   9.43,
+   4.24
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/CommonTree_4.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 4066,
+  "size": [
+   3.83,
+   9.44,
+   3.76
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/CommonTree_5.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 3182,
+  "size": [
+   3.67,
+   7.01,
+   4.22
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/DeadTree_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 6169,
+  "size": [
+   6.15,
+   9.5,
+   5.75
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/DeadTree_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 6557,
+  "size": [
+   6.73,
+   11.49,
+   6.38
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/DeadTree_3.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 5802,
+  "size": [
+   6.39,
+   13.28,
+   6.43
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/DeadTree_4.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 5702,
+  "size": [
+   7.96,
+   12.77,
+   7.73
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/DeadTree_5.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 5648,
+  "size": [
+   8.36,
+   16.44,
+   8.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Fern_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "fern"
+  ],
+  "animations": [],
+  "tris": 288,
+  "size": [
+   2.83,
+   0.84,
+   2.65
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Flower_3_Group.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "flower"
+  ],
+  "animations": [],
+  "tris": 755,
+  "size": [
+   1.49,
+   2.05,
+   1.59
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Flower_3_Single.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "flower"
+  ],
+  "animations": [],
+  "tris": 285,
+  "size": [
+   0.91,
+   2.07,
+   0.88
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Flower_4_Group.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "flower"
+  ],
+  "animations": [],
+  "tris": 1690,
+  "size": [
+   1.78,
+   2.49,
+   1.37
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Flower_4_Single.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "flower"
+  ],
+  "animations": [],
+  "tris": 642,
+  "size": [
+   1.07,
+   2.42,
+   0.77
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Grass_Common_Short.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "grass"
+  ],
+  "animations": [],
+  "tris": 155,
+  "size": [
+   0.64,
+   1.33,
+   0.74
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Grass_Common_Tall.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "grass"
+  ],
+  "animations": [],
+  "tris": 326,
+  "size": [
+   0.9,
+   1.87,
+   0.99
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Grass_Wispy_Short.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "grass"
+  ],
+  "animations": [],
+  "tris": 494,
+  "size": [
+   1.32,
+   1.07,
+   1.21
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Grass_Wispy_Tall.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "grass"
+  ],
+  "animations": [],
+  "tris": 622,
+  "size": [
+   1.54,
+   1.67,
+   1.59
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Mushroom_Common.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "mushroom"
+  ],
+  "animations": [],
+  "tris": 880,
+  "size": [
+   0.56,
+   0.46,
+   0.78
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Mushroom_Laetiporus.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "mushroom"
+  ],
+  "animations": [],
+  "tris": 3216,
+  "size": [
+   1.37,
+   0.77,
+   1.1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Round_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 136,
+  "size": [
+   0.5,
+   0.1,
+   0.37
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Round_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 114,
+  "size": [
+   0.45,
+   0.09,
+   0.41
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Round_3.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 128,
+  "size": [
+   0.45,
+   0.1,
+   0.48
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Round_4.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 126,
+  "size": [
+   0.41,
+   0.1,
+   0.45
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Round_5.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 124,
+  "size": [
+   0.42,
+   0.1,
+   0.35
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Square_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 104,
+  "size": [
+   0.43,
+   0.13,
+   0.44
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Square_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 78,
+  "size": [
+   0.39,
+   0.14,
+   0.28
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Square_3.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 52,
+  "size": [
+   0.37,
+   0.16,
+   0.32
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Square_4.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 48,
+  "size": [
+   0.34,
+   0.17,
+   0.29
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Square_5.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 72,
+  "size": [
+   0.35,
+   0.15,
+   0.45
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pebble_Square_6.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 65,
+  "size": [
+   0.46,
+   0.14,
+   0.26
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Petal_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 13,
+  "size": [
+   0.46,
+   0.24,
+   0.45
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Petal_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 15,
+  "size": [
+   0.67,
+   0.24,
+   0.63
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Petal_3.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 15,
+  "size": [
+   0.62,
+   0.19,
+   0.61
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Petal_4.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 30,
+  "size": [
+   0.33,
+   0.25,
+   0.24
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Petal_5.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 15,
+  "size": [
+   0.83,
+   0.29,
+   0.8
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pine_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 3947,
+  "size": [
+   4.94,
+   7.32,
+   4.54
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pine_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 3648,
+  "size": [
+   5.73,
+   7.38,
+   5.22
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pine_3.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 4964,
+  "size": [
+   3.61,
+   7.39,
+   4
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pine_4.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 3370,
+  "size": [
+   5.8,
+   10.24,
+   5.37
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Pine_5.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 1646,
+  "size": [
+   6.42,
+   8.72,
+   6.22
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Plant_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 120,
+  "size": [
+   1.27,
+   1.01,
+   1.39
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Plant_1_Big.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 360,
+  "size": [
+   1.81,
+   2.35,
+   1.95
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Plant_7.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 48,
+  "size": [
+   1.05,
+   0.25,
+   0.96
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Plant_7_Big.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature"
+  ],
+  "animations": [],
+  "tris": 112,
+  "size": [
+   1.31,
+   0.25,
+   1.36
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/RockPath_Round_Small_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 998,
+  "size": [
+   1.06,
+   0.11,
+   1.48
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/RockPath_Round_Small_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 1126,
+  "size": [
+   1.14,
+   0.1,
+   1.35
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/RockPath_Round_Small_3.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 1002,
+  "size": [
+   1.18,
+   0.11,
+   1.29
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/RockPath_Round_Thin.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 2254,
+  "size": [
+   1.46,
+   0.11,
+   2.09
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/RockPath_Round_Wide.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 3500,
+  "size": [
+   2.11,
+   0.11,
+   2.13
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/RockPath_Square_Small_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 783,
+  "size": [
+   1.02,
+   0.15,
+   0.97
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/RockPath_Square_Small_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 559,
+  "size": [
+   0.99,
+   0.15,
+   0.97
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/RockPath_Square_Small_3.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 568,
+  "size": [
+   0.84,
+   0.17,
+   1.08
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/RockPath_Square_Thin.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 1793,
+  "size": [
+   1.56,
+   0.18,
+   1.99
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/RockPath_Square_Wide.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 2256,
+  "size": [
+   2.05,
+   0.18,
+   1.99
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Rock_Medium_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 342,
+  "size": [
+   3.23,
+   2.26,
+   2.99
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Rock_Medium_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 244,
+  "size": [
+   3.05,
+   1.9,
+   2.48
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/Rock_Medium_3.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "rock"
+  ],
+  "animations": [],
+  "tris": 522,
+  "size": [
+   3.42,
+   2.32,
+   3.48
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/TwistedTree_1.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 9564,
+  "size": [
+   13.52,
+   16.73,
+   11.55
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/TwistedTree_2.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 9134,
+  "size": [
+   10.56,
+   18.95,
+   9.2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/TwistedTree_3.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 10089,
+  "size": [
+   11.36,
+   16.07,
+   11.51
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/TwistedTree_4.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 9600,
+  "size": [
+   10.38,
+   18.74,
+   11.29
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-stylized-nature-megakit/TwistedTree_5.glb",
+  "pack": "quaternius-stylized-nature-megakit",
+  "kind": "nature-prop",
+  "tags": [
+   "nature",
+   "tree"
+  ],
+  "animations": [],
+  "tris": 10104,
+  "size": [
+   9.49,
+   15.66,
+   9.39
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-animation-library-2/Mannequin_F.glb",
+  "pack": "quaternius-universal-animation-library-2",
+  "kind": "rigged-character-or-part",
+  "tags": [
+   "animation",
+   "character",
+   "rigged"
+  ],
+  "animations": [],
+  "tris": 14612,
+  "size": [
+   1.76,
+   1.81,
+   0.31
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-animation-library-2/UAL2_Standard.glb",
+  "pack": "quaternius-universal-animation-library-2",
+  "kind": "animated-character",
+  "tags": [
+   "animation",
+   "character",
+   "rigged"
+  ],
+  "animations": [
+   "A_TPose",
+   "Chest_Open",
+   "ClimbUp_1m",
+   "Consume",
+   "Farm_Harvest",
+   "Farm_PlantSeed",
+   "Farm_Watering",
+   "Hit_Knockback",
+   "Idle_FoldArms_Loop",
+   "Idle_Lantern_Loop",
+   "Idle_No_Loop",
+   "Idle_Rail_Call",
+   "Idle_Rail_Loop",
+   "Idle_Shield_Break",
+   "Idle_Shield_Loop",
+   "Idle_TalkingPhone_Loop",
+   "LayToIdle",
+   "Melee_Hook",
+   "Melee_Hook_Rec",
+   "NinjaJump_Idle_Loop",
+   "NinjaJump_Land",
+   "NinjaJump_Start",
+   "OverhandThrow",
+   "Shield_Dash",
+   "Shield_OneShot",
+   "Slide_Exit",
+   "Slide_Loop",
+   "Slide_Start",
+   "Sword_Block",
+   "Sword_Dash",
+   "Sword_Heavy_Combo",
+   "Sword_Regular_A",
+   "Sword_Regular_A_Rec",
+   "Sword_Regular_B",
+   "Sword_Regular_B_Rec",
+   "Sword_Regular_C",
+   "Sword_Regular_Combo",
+   "TreeChopping_Loop",
+   "Walk_Carry_Loop",
+   "Yes",
+   "Zombie_Idle_Loop",
+   "Zombie_Scratch",
+   "Zombie_Walk_Fwd_Loop"
+  ],
+  "tris": 13744,
+  "size": [
+   1.94,
+   1.83,
+   0.37
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-animation-library/UAL1_Standard.glb",
+  "pack": "quaternius-universal-animation-library",
+  "kind": "animated-character",
+  "tags": [
+   "animation",
+   "character",
+   "rigged"
+  ],
+  "animations": [
+   "A_TPose",
+   "Crouch_Fwd_Loop",
+   "Crouch_Idle_Loop",
+   "Dance_Loop",
+   "Death01",
+   "Driving_Loop",
+   "Fixing_Kneeling",
+   "Hit_Chest",
+   "Hit_Head",
+   "Idle_Loop",
+   "Idle_Talking_Loop",
+   "Idle_Torch_Loop",
+   "Interact",
+   "Jog_Fwd_Loop",
+   "Jump_Land",
+   "Jump_Loop",
+   "Jump_Start",
+   "PickUp_Table",
+   "Pistol_Aim_Down",
+   "Pistol_Aim_Neutral",
+   "Pistol_Aim_Up",
+   "Pistol_Idle_Loop",
+   "Pistol_Reload",
+   "Pistol_Shoot",
+   "Punch_Cross",
+   "Punch_Jab",
+   "Push_Loop",
+   "Roll",
+   "Sitting_Enter",
+   "Sitting_Exit",
+   "Sitting_Idle_Loop",
+   "Sitting_Talking_Loop",
+   "Spell_Simple_Enter",
+   "Spell_Simple_Exit",
+   "Spell_Simple_Idle_Loop",
+   "Spell_Simple_Shoot",
+   "Sprint_Loop",
+   "Swim_Fwd_Loop",
+   "Swim_Idle_Loop",
+   "Sword_Attack",
+   "Sword_Idle",
+   "Walk_Formal_Loop",
+   "Walk_Loop"
+  ],
+  "tris": 13744,
+  "size": [
+   1.94,
+   1.83,
+   0.37
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-base-characters/Superhero_Female_FullBody.glb",
+  "pack": "quaternius-universal-base-characters",
+  "kind": "rigged-character",
+  "tags": [
+   "character",
+   "rigged"
+  ],
+  "animations": [],
+  "tris": 15060,
+  "size": [
+   1.67,
+   1.78,
+   0.3
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-base-characters/Superhero_Male_FullBody.glb",
+  "pack": "quaternius-universal-base-characters",
+  "kind": "rigged-character",
+  "tags": [
+   "character",
+   "rigged"
+  ],
+  "animations": [],
+  "tris": 14318,
+  "size": [
+   1.86,
+   1.82,
+   0.29
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-base-characters/hair/Eyebrows_Female.glb",
+  "pack": "quaternius-universal-base-characters",
+  "kind": "rigged-hair",
+  "tags": [
+   "character",
+   "rigged",
+   "hair"
+  ],
+  "animations": [],
+  "tris": 1480,
+  "size": [
+   0.13,
+   0.04,
+   0.04
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-base-characters/hair/Eyebrows_Regular.glb",
+  "pack": "quaternius-universal-base-characters",
+  "kind": "rigged-hair",
+  "tags": [
+   "character",
+   "rigged",
+   "hair"
+  ],
+  "animations": [],
+  "tris": 984,
+  "size": [
+   0.12,
+   0.03,
+   0.04
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-base-characters/hair/Hair_Beard.glb",
+  "pack": "quaternius-universal-base-characters",
+  "kind": "rigged-hair",
+  "tags": [
+   "character",
+   "rigged",
+   "hair"
+  ],
+  "animations": [],
+  "tris": 1034,
+  "size": [
+   0.16,
+   0.14,
+   0.1
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-base-characters/hair/Hair_Buns.glb",
+  "pack": "quaternius-universal-base-characters",
+  "kind": "rigged-hair",
+  "tags": [
+   "character",
+   "rigged",
+   "hair"
+  ],
+  "animations": [],
+  "tris": 3284,
+  "size": [
+   0.3,
+   0.25,
+   0.24
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-base-characters/hair/Hair_Buzzed.glb",
+  "pack": "quaternius-universal-base-characters",
+  "kind": "rigged-hair",
+  "tags": [
+   "character",
+   "rigged",
+   "hair"
+  ],
+  "animations": [],
+  "tris": 830,
+  "size": [
+   0.15,
+   0.17,
+   0.19
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-base-characters/hair/Hair_BuzzedFemale.glb",
+  "pack": "quaternius-universal-base-characters",
+  "kind": "rigged-hair",
+  "tags": [
+   "character",
+   "rigged",
+   "hair"
+  ],
+  "animations": [],
+  "tris": 830,
+  "size": [
+   0.16,
+   0.17,
+   0.2
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-base-characters/hair/Hair_Long.glb",
+  "pack": "quaternius-universal-base-characters",
+  "kind": "rigged-hair",
+  "tags": [
+   "character",
+   "rigged",
+   "hair"
+  ],
+  "animations": [],
+  "tris": 2906,
+  "size": [
+   0.24,
+   0.28,
+   0.27
+  ]
+ },
+ {
+  "path": "assets/models/quaternius-universal-base-characters/hair/Hair_SimpleParted.glb",
+  "pack": "quaternius-universal-base-characters",
+  "kind": "rigged-hair",
+  "tags": [
+   "character",
+   "rigged",
+   "hair"
+  ],
+  "animations": [],
+  "tris": 1301,
+  "size": [
+   0.18,
+   0.18,
+   0.19
+  ]
+ }
+]
