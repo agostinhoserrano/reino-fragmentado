@@ -3,7 +3,7 @@
 // Não grava pontos, ranking nem tempo de tela (registroPesquisa.naoRegistrarComoEvidencia): tempoMs é só o tempo até responder aquele item.
 const KEY = 'reino3d-pesquisa-v1';
 const BASE = ['codigoParticipante', 'turma', 'encontro', 'questao', 'instante', 'evento', 'fase', 'condicaoDeApoio', 'recursoUsado', 'tentativaInicial', 'revisao', 'justificativa', 'registrosConsultados'];
-const EXTRA = ['guardiao', 'tipo', 'resposta', 'correta', 'tentativa', 'tempoMs'];
+const EXTRA = ['guardiao', 'tipo', 'resposta', 'correta', 'tentativa', 'tempoMs', 'npcQuestionador'];
 
 function read() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.rows)) return d; } catch { /* vazio */ } return { meta: { turma: '', codigo: '' }, rows: [] }; }
 function write(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* storage cheio ou indisponível */ } }

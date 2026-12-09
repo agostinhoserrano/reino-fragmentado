@@ -28,7 +28,7 @@ import { worldMaterials } from './lib/materials.js';
 import { createAtmosphere, MOODS } from './lib/atmosphere.js';
 import { timeUniform } from './lib/materials.js';
 import { fxUniforms, createDustMotes, createSmoke, createGlowPoints, createSeagulls, createBay, createShoreFoam, LanternLightPool, Burst } from './lib/fx.js';
-import { NPCManager, NPC_DEFS, renderBust } from './npc.js';
+import { NPCManager, NPC_DEFS, renderBust, registerAskers } from './npc.js';
 import { CHARACTER_PRESETS } from './lib/characters.js';
 import { UI } from './ui.js';
 import { MapView, drawCompass } from './ui/map.js';
@@ -80,7 +80,10 @@ function autoFps(ms) {
     ui.toast('Gráficos ajustados para <b>' + QNAME[quality] + '</b> para o jogo ficar mais fluido. Dá para mudar em Menu → Qualidade gráfica.', 6000);
   } else autoQ.on = false;
 }
-const SPAWN = { x: -4, z: 62, yaw: -0.11 };   // de frente para a vila (norte); o sol baixo fica às costas, sem ofuscar
+if (typeof mundoAberto !== 'undefined') registerAskers(mundoAberto);   // NPCs questionadores (uma questão por NPC): aparência e posição vêm dos dados
+const SPAWN = { x: -4, z: 62, yaw: -0.11 };
+/** Novo jogo: o jogador aparece a poucos metros de Aldren, olhando para ele (a convocação abre sozinha logo depois). */
+const ALDREN_START = { x: -55.6, z: 23.2, yaw: 0.34 };   // de frente para a vila (norte); o sol baixo fica às costas, sem ofuscar
 const tick = () => new Promise(r => setTimeout(r, 0));
 const progress = (f, text) => { $('load-fill').style.width = (f * 100) + '%'; if (text) $('load-text').textContent = text; return tick(); };
 
@@ -176,7 +179,7 @@ async function build() {
   await progress(0.82, 'Chamando os moradores…');
   await preloadNpcGLB().catch(e => console.warn('NPC GLB indisponível, usando bonecos procedurais', e));
   npcs = new NPCManager(scene);
-  for (const d of NPC_DEFS) { const p = L.NPC_POSITIONS[d.id]; npcs.add(d, p, p.face || 0, { name: p.name, title: p.title }); if (!d.patrol) collision.addCircle({ x: p.x, z: p.z, r: 0.5 }); }
+  for (const d of NPC_DEFS) { if (d.lazy) continue; const p = L.NPC_POSITIONS[d.id]; npcs.add(d, p, p.face || 0, { name: p.name, title: p.title }); if (!d.patrol) collision.addCircle({ x: p.x, z: p.z, r: 0.5 }); }
   engine = new QuestEngine(state, { zoneBuilt: id => Boolean(ZONES.find(z => z.id === id)?.built), hasNpc: id => Boolean(npcs.byId[id]) }); state.engine = engine;
   ui.hintFn = () => {   // dica do rastreador quando não há missão em andamento: a próxima missão disponível e a zona atual
     const q = engine.objectives().find(o => !o.done && o.status === 'available');
@@ -214,6 +217,7 @@ function ctxInit() {
   const ctx = { voice, state, audio, ui, npcs, forest, port, scene, camera, player, renderer, fog, engine, collision, stations: [...aldeia.stations, ...(forja?.stations || []), ...(leste?.stations || [])], burst: pos => burst?.fire?.(pos) };
   interact = createInteractions(ctx);
   ctx.interact = interact;
+  engine.on('open', syncAskers); engine.on('done', syncAskers); state.on('progress', syncAskers); window.__syncAskers = syncAskers;
   state.on('heart', () => { unlockGate(true); interact.refresh(); });
   state.on('seal', () => { interact.refresh(); });
   state.on('marker', i => { forest.markers[i].userData.done = true; interact.refresh(); });
@@ -233,6 +237,55 @@ function ctxInit() {
   ui.onResumeRequest = () => requestLock();
   ui.onModalChange = m => { if (m) { releaseLock(); player.keys.clear(); } };
 }
+/** Só existe no mundo o questionador DA VEZ (um por encontro aberto): poupa chamadas de desenho, triângulos e memória, e o "!" fica
+ *  sempre sobre quem deve ser procurado. Quem acabou de perguntar some quando o diálogo fecha; ao concluir o encontro, o último também.
+ *  Criação escalonada (1 a cada poucos quadros). */
+const askerQueue = [], askerCircles = {};
+function syncAskers() {
+  if (!npcs || !engine) return;
+  let changed = false; const want = new Set();
+  for (const q of engine.quests) {
+    if (!q.askers?.length || !(engine.isOpen(q) && !engine.isDone(q.id) && engine.playable(q))) continue;
+    const t = engine.turnNpc(q); if (q.askers.some(a => a.npc === t && !a.existing)) want.add(t);
+  }
+  for (const q of engine.quests) for (const a of q.askers || []) {
+    if (a.existing) continue;
+    const has = Boolean(npcs.byId[a.npc]), queued = askerQueue.includes(a), w = want.has(a.npc);
+    if (w && !has && !queued) { askerQueue.push(a); changed = true; }
+    else if (!w) {
+      if (queued) askerQueue.splice(askerQueue.indexOf(a), 1);
+      if (has) askerLinger.add(a.npc);   // acabou o papel: NÃO some na frente do jogador; reapAskers tira quando ele se afasta ou olha para outro lado
+    }
+    if (w) askerLinger.delete(a.npc);
+  }
+  if (!askerQueue.length && changed) interact?.refresh();
+}
+/** Remove os questionadores que já cumpriram o papel (askerLinger) quando o jogador não está falando com eles e (a) se afastou, ou
+ *  (b) não os tem à frente (fora do campo de visão), ou (c) há acúmulo (mais de 3 esperando: sai o mais distante que não esteja em foco). */
+const askerLinger = new Set();
+function removeAsker(id) { npcs.remove(id); askerLinger.delete(id); if (askerCircles[id]) { askerCircles[id].r = 0; delete askerCircles[id]; } }
+function reapAskers() {
+  if (!askerLinger.size || !npcs || !player) return;
+  const px = player.pos.x, pz = player.pos.z, fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw); let any = false; const info = [];
+  for (const id of [...askerLinger]) {
+    const n = npcs.byId[id]; if (!n) { askerLinger.delete(id); continue; }
+    if (ui.modal === 'dialog' && ui.dialogNpc === id) continue;
+    const dx = n.group.position.x - px, dz = n.group.position.z - pz, d = Math.hypot(dx, dz) || 1e-3, cos = (dx * fx + dz * fz) / d;
+    const watching = d < 25 && cos > 0.35;   // a ~70 graus do eixo da câmera: ainda visível
+    if (d > 25 || (!watching && d > 3)) { removeAsker(id); any = true; } else info.push([id, d]);
+  }
+  if (info.length > 3) { info.sort((a, b) => b[1] - a[1]); for (const [id] of info.slice(0, info.length - 3)) { removeAsker(id); any = true; } }
+  if (any) interact?.refresh();
+}
+function spawnAskers(all = false) {
+  while (askerQueue.length) {
+    const a = askerQueue.shift(), d = NPC_DEFS.find(x => x.id === a.npc), p = L.NPC_POSITIONS[a.npc];
+    if (!d || npcs.byId[a.npc]) continue;
+    npcs.add(d, p, p.face || 0, { name: p.name, title: p.title }); askerCircles[a.npc] = collision.addCircle({ x: p.x, z: p.z, r: 0.5 });
+    if (!all) break;
+  }
+  if (!askerQueue.length) interact?.refresh();
+}
 let gateAnim = 0;
 function unlockGate(animate) { port.gateBlock.disabled = true; gateAnim = animate ? 0.0001 : 1; if (!animate) port.barrier.uniforms.uOpen.value = 1; else audio.gate(); }
 /** Ponte aberta = o encontro que a abre (mundoAberto.roads[].opensWith, basta um) está concluído. */
@@ -243,7 +296,7 @@ function applyWorldState() {
   for (const id of Object.keys(bridges.list)) bridges.set(id, roadOpen(id) || bridges.list[id].def.gap === null, false);
   if (s.heart) unlockGate(false);
   s.forest.markers.forEach((m, i) => { forest.markers[i].userData.done = m; });
-  interact.placeNpcs?.();
+  interact.placeNpcs?.(); syncAskers();
   if (s.forest.bridge) { T.state.bridgeRepaired = true; forest.bridge.repair(false); }
   if (s.forest.gate) forest.gate.target = 1;
   interact.refresh();
@@ -310,9 +363,11 @@ async function runPrologue() {
   try {
     if (typeof window.playPrologue === 'function') {
       // Esc durante a cinemática = pular (rede de segurança caso ela trave); avisa a cinemática por evento
-      let off; const skip = new Promise(res => { off = e => { if (e.code === 'Escape') { window.dispatchEvent(new Event('reino:skip-prologue')); res(); } }; window.addEventListener('keydown', off); });
+      // O Esc só PEDE o fim (a cinemática guarda o pedido mesmo se ainda estiver carregando); esperamos o filme terminar de verdade
+      // (overlay removido, renderer restaurado). Rede de segurança: 12 s depois do pedido seguimos assim mesmo.
+      let off, escAt = 0; const skip = new Promise(res => { off = e => { if (e.code === 'Escape') { window.dispatchEvent(new Event('reino:skip-prologue')); if (!escAt) { escAt = 1; setTimeout(res, 12000); } } }; window.addEventListener('keydown', off); });
       await Promise.race([window.playPrologue(renderer, { audioCtx: audio.ctx, worldScene: scene, handoff }), skip]);
-      window.removeEventListener('keydown', off);
+      window.removeEventListener('keydown', off); document.querySelectorAll('.cn-root').forEach(n => n.remove());
     }
     else { suspended = false; await ui.fallbackPrologue(); }
   } catch (err) { console.error('Prólogo falhou:', err); suspended = false; await ui.fallbackPrologue(); }
@@ -327,9 +382,9 @@ async function runFinale() {
   ui.hud(false); handsPass.enabled = false; releaseLock();
   const snap = snapshotRenderer(); suspended = true;
   try {
-    let off; const skip = new Promise(res => { off = e => { if (e.code === 'Escape') { window.dispatchEvent(new Event('reino:skip-finale')); res(); } }; window.addEventListener('keydown', off); });
+    let off, escAt = 0; const skip = new Promise(res => { off = e => { if (e.code === 'Escape') { window.dispatchEvent(new Event('reino:skip-finale')); if (!escAt) { escAt = 1; setTimeout(res, 12000); } } }; window.addEventListener('keydown', off); });
     await Promise.race([window.playFinale(renderer, { audioCtx: audio.ctx, worldScene: scene }), skip]);
-    window.removeEventListener('keydown', off);
+    window.removeEventListener('keydown', off); document.querySelectorAll('.cn-root').forEach(n => n.remove());
   } catch (err) { console.error('Final falhou:', err); }
   suspended = false; restoreRenderer(snap);
 }
@@ -346,7 +401,7 @@ async function newGame() {
   enterFullscreen(); const audioKick = startAudio();   // dentro do gesto (iOS): tela cheia, paisagem e AudioContext
   if (state.hasSave() && !confirm('Começar um novo jogo apaga o progresso salvo neste navegador. Deseja mesmo apagar e recomeçar?')) return;
   await audioKick; audio.click();
-  if (state.hasSave()) state.reset();
+  if (state.hasSave()) { state.reset(); syncAskers(); }
   mode = 'prologue'; await runPrologue();
   gotoCreation();
 }
@@ -365,21 +420,29 @@ function gotoCreation() {
     if (!chosen) return;
     const nick = ($('nick').value.trim() || chosen.name).slice(0, 18);
     state.s.name = nick; state.s.guardian = chosen.id; state.s.cloak = chosen.cloak; state.s.cloakId = chosen.id; state.s.created = true; state.save();
-    startPlay({ fresh: true });
+    startPlay({ fresh: true, intro: true });
   };
 }
-function startPlay({ fresh = false } = {}) {
+function startPlay({ fresh = false, intro = false } = {}) {
   mode = 'play'; showOnly(null); ui.hud(true); $('btn-finale').hidden = !state.s.seenFinale;
   const s = state.s;
   player.setAppearance({ cloak: s.cloak });
-  const pos = !fresh && s.pos ? s.pos : SPAWN;
+  const pos = !fresh && s.pos ? s.pos : intro ? ALDREN_START : SPAWN;
   player.setPose(new THREE.Vector3(pos.x, 0, pos.z), pos.yaw ?? SPAWN.yaw, 0);
   player.checkpoint.set(pos.x, 0, pos.z);
   player.enabled = true; handsPass.enabled = true;
   if (s.guardian) ui.setPlayerPortrait(retratoUrl(s.guardian));
   else ui.setPlayerPortrait(renderBust(renderer, { skin: '#e8b88d', hairStyle: 'short', hair: '#4a3020', top: '#e9d9b0', cloak: s.cloak }, 96, 96, '#d9a15a'));
   ui.updateHUD(); interact.refresh(); audio.questAccept?.();
-  if (fresh) setTimeout(() => ui.banner('Porto dos Ventos', 'Explore. Alguém precisa de ajuda.', 5200), 600);
+  if (intro) {
+    setTimeout(() => ui.banner('Porto dos Ventos', 'Aldren chama você.', 3200), 400);
+    setTimeout(() => {   // a primeira missão abre sozinha ~1 s depois que o controle é liberado (dá para fechar com "Depois"); vale também no toque
+      const q = engine.byId.E01;
+      if (mode !== 'play' || ui.isModal() || !q || engine.status(q) !== 'available' || suspended || document.querySelector('.cn-root')) return;
+      state.once('met', 0); interact.talkNpc('aldren');
+    }, 1000);
+  }
+  else if (fresh) setTimeout(() => ui.banner('Porto dos Ventos', 'Explore. Alguém precisa de ajuda.', 5200), 600);
   else ui.banner('Bem-vindo de volta, ' + s.name, 'Continue sua jornada', 3600);
   requestLock();
 }
@@ -459,7 +522,7 @@ function worldMood(fp, dt) {
 function frame(now) {
   requestAnimationFrame(frame);
   if (suspended || !renderer) { last = now; return; }
-  const raw = now - last, dt = Math.min(0.05, raw / 1000); last = now; clock.t += dt; const t = clock.t;
+  const raw = now - last, dt = Math.max(0, Math.min(0.05, raw / 1000)); last = now; clock.t += dt; const t = clock.t;
   timeUniform.value = t;
   const play = mode === 'play';
   if (play) { state.s.playTime += dt; if (autoQ.on) autoFps(raw); }
@@ -484,6 +547,8 @@ function frame(now) {
   bridges.update(dt); if (aldeia.group.visible) aldeia.update(t, dt, camera); if (forja?.group.visible) forja.update(t, dt, camera); leste?.update(t, dt, camera);
   bay.userData.update(dt); gulls.userData.update(t);
   if (window.__cam) { camera.position.set(...window.__cam.p); camera.lookAt(...window.__cam.t); camera.updateMatrixWorld(true); }
+  if (askerQueue.length && frameNo % 3 === 0) spawnAskers();
+  if (frameNo % 20 === 0) { syncAskers(); reapAskers(); }   // quem acabou de perguntar só sai quando o jogador se afasta ou olha para outro lado
   npcs.update(t, dt, camera.position, player.pos); voice?.update(dt); window.__glb?.forEach(c => c.update(dt));
   lanternPool.update(camera.position, t);
   burst?.update?.(dt);
@@ -520,7 +585,7 @@ function frame(now) {
 window.__reino = {
   get state() { return state; }, get player() { return player; }, get ui() { return ui; }, get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; },
   get quality() { return quality; }, get autoQ() { return autoQ; },
-  get interact() { return interact; }, get engine() { return engine; }, research: Research, get mode() { return mode; }, get npcs() { return npcs; }, get forest() { return forest; }, get port() { return port; }, get aldeia() { return aldeia; }, get forja() { return forja; }, get leste() { return leste; }, get bridges() { return bridges; }, get atm() { return atm; }, get zones() { return zones; }, ISLANDS, get collision() { return collision; }, get culler() { return culler; }, T, L,
+  get interact() { return interact; }, get collision() { return collision; }, syncAskers: () => { syncAskers(); spawnAskers(true); }, get engine() { return engine; }, research: Research, get mode() { return mode; }, get npcs() { return npcs; }, get forest() { return forest; }, get port() { return port; }, get aldeia() { return aldeia; }, get forja() { return forja; }, get leste() { return leste; }, get bridges() { return bridges; }, get atm() { return atm; }, get zones() { return zones; }, ISLANDS, get collision() { return collision; }, get culler() { return culler; }, T, L,
   /** Mede UM quadro, por passe (sombra, mundo, reflexo aninhado, mãos, pós-processamento). Não depende de fps. */
   measure() {
     const R = renderer, rec = [], origR = R.render.bind(R), sm = R.shadowMap, origS = sm.render.bind(sm); let depth = 0;

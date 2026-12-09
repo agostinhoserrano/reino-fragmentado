@@ -54,7 +54,28 @@ export class QuestEngine {
     this.byId = Object.fromEntries(this.d.mundo.quests.map(q => [q.id, q]));
     this.encById = Object.fromEntries(this.d.encontros.map(e => [e.id, e]));
     this.insById = Object.fromEntries(this.d.insignias.map(i => [i.id, i]));
+    // NPC questionador -> { q, idx }: idx = índice da questão (0..n-1) que ele faz. Cada NPC aparece uma única vez.
+    this.askerOf = {};
+    for (const q of this.d.mundo.quests) for (const [i, n] of this.askerNpcs(q).entries()) if (n) this.askerOf[n] ||= { q, idx: i };
   }
+  /** NPC que faz cada questão do encontro (índice = ordem do Lucas). Missões sem `askers` (ou sem questões) ficam só com o giver. */
+  askerNpcs(q) {
+    const ec = q.encounter?.source === 'lucas' ? this.encById[q.encounter.id] : null;
+    const qs = ec ? (q.encounter.tema ? ec.temaBreve?.questions : ec.questions) || [] : [];
+    const rest = (q.askers || []).map(a => a.npc), first = q.giverAsks === false ? 0 : 1;
+    return qs.map((_, i) => (i < first ? q.giver.npc : rest[i - first] || q.giver.npc));
+  }
+  /** Questões já respondidas deste encontro (a retomada continua dali, também depois de recarregar a página). */
+  progress(q) { return this.state.s.progress?.[q.id] || 0; }
+  /** NPC da vez: quem faz a próxima questão; terminadas as questões, quem fecha (o giver, se há oficina; senão o último questionador). */
+  turnNpc(q) {
+    const ec = this.encounterOf(q); if (!ec) return q.giver.npc;
+    const who = this.askerNpcs(q), p = this.progress(q);
+    if (p < who.length) return who[p];
+    return ec.oficina ? q.giver.npc : who[who.length - 1] || q.giver.npc;
+  }
+  /** Texto "k/n" da questão atual (1-based). */
+  turnLabel(q) { const n = this.encounterOf(q)?.questions.length || 0; return Math.min(this.progress(q) + 1, n) + '/' + n; }
   on(ev, fn) { (this.listeners[ev] ||= []).push(fn); }
   emit(ev, ...a) { (this.listeners[ev] || []).forEach(f => f(...a)); this.state.emit('engine:' + ev, ...a); }
   get s() { return (this.state.s.eng ||= { done: {}, opened: {} }); }
@@ -94,15 +115,17 @@ export class QuestEngine {
   /** Missões que o NPC pode oferecer agora, a mais urgente primeiro (pronta > aberta > nova; principal antes de tema). */
   forNpc(npcId) {
     const rank = { ready: 0, open: 1, available: 2 };
-    return this.quests.filter(q => q.giver.npc === npcId && this.status(q) in rank)
+    return this.quests.filter(q => (q.giver.npc === npcId || this.askerNpcs(q).includes(npcId)) && this.status(q) in rank
+      && (q.giver.npc === npcId || (this.status(q) === 'ready' && this.turnNpc(q) === npcId)))
       .sort((a, b) => rank[this.status(a)] - rank[this.status(b)] || (a.kind === 'main' ? 0 : 1) - (b.kind === 'main' ? 0 : 1));
   }
   /** '!' = missão nova, '?' = pronta para entregar, null = nada */
   markerFor(npcId) {
     let m = null;
     for (const q of this.quests) {
-      if (q.giver.npc !== npcId) continue; const st = this.status(q);
-      if (st === 'ready') return '?';
+      const st = this.status(q);
+      if (st === 'ready' && this.turnNpc(q) === npcId) { if (q.giver.npc === npcId) return '?'; m = q.kind === 'main' ? '!' : (m || '!s'); continue; }
+      if (q.giver.npc !== npcId) continue;
       if (st === 'available') m = q.kind === 'main' ? '!' : (m || '!s');
     }
     return m;
@@ -154,7 +177,11 @@ export class QuestEngine {
           obj.push({ text: 'Alinhar quartos e oitavos para reparar a ponte', done: f.bridge, target: L.FOREST_POINTS.bench, key: 'ponte' });
         }
       }
-      if (st !== 'available') talk('Fazer o encontro com ' + name + ' (' + this.encounterOf(q).questions.length + ' questões)', false, 'e-' + q.id);
+      if (st === 'ready') {   // uma questão por NPC: o alvo é quem faz a próxima (ou o giver, se só falta a oficina/fechamento)
+        const tn = this.turnNpc(q), tm = L.NPC_POSITIONS[tn], tname = (tm?.name || this.d.mundo.npcs[tn]?.name || tn).split(',')[0], n = this.encounterOf(q).questions.length;
+        const closing = this.progress(q) >= n;
+        obj.push({ text: closing ? 'Volte a ' + tname + ' para concluir' : 'Fale com ' + tname + ' (' + this.turnLabel(q) + ')', done: false, target: tm ? { x: tm.x, z: tm.z } : gp, key: 'e-' + q.id });
+      } else if (st !== 'available') talk('Fazer o encontro com ' + name + ' (' + this.encounterOf(q).questions.length + ' questões)', false, 'e-' + q.id);
       if (st === 'open') obj[obj.length - 1].locked = true;
       out.push({ id: q.id, title: q.title, giver: name, gpos: [gp.x, gp.z], desc: q.discover?.bark || '', kind: q.kind, objectives: obj, done: false, status: st });
     }

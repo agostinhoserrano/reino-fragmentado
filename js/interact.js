@@ -81,7 +81,7 @@ export function createInteractions(ctx) {
   function npcDialog(id, opts) {
     const meta = L.NPC_POSITIONS[id];
     talking(id, true);
-    const d = ui.dialog({ name: meta.name, sub: meta.title, speaker: opts.speaker || meta.full || meta.name, title: opts.title || meta.title, portrait: portrait(id), onClose: () => { talking(id, false); voice?.stop(); refresh(); } });
+    const d = ui.dialog({ name: meta.name, sub: meta.title, speaker: opts.speaker || meta.full || meta.name, title: opts.title || meta.title, portrait: portrait(id), onClose: () => { talking(id, false); voice?.stop(); refresh(); setTimeout(() => window.__syncAskers?.(), 0); } });
     ui.setDialogNpc(id); return d;
   }
   /** Fala (voz + legenda sincronizada). parts = textos exatos dos clipes; shown = legenda. */
@@ -151,7 +151,7 @@ export function createInteractions(ctx) {
   for (const d of NPC_DEFS) {
     const meta = L.NPC_POSITIONS[d.id]; if (!meta) continue;
     list.push({
-      id: d.id, kind: 'npc', reach: 4.3, pos: () => npcs.byId[d.id].group.position, height: 1.5,
+      id: d.id, kind: 'npc', reach: 4.3, pos: () => npcs.byId[d.id].group.position, height: 1.5, enabled: d.lazy ? () => Boolean(npcs.byId[d.id]) : undefined,
       label: () => 'Conversar com ' + meta.name.split(',')[0], sub: () => state.markerFor(d.id)?.startsWith('!') ? 'Tem algo a dizer' : state.markerFor(d.id) === '?' ? 'Tem uma resposta para você' : meta.title,
       act: () => talkNpc(d.id),
     });
@@ -285,7 +285,7 @@ export function createInteractions(ctx) {
       }
     }
     for (const w of state.waypoints()) { const d = Math.hypot(px - w.x, pz - w.z); if (d < 40 && !s().disc[w.key]) s().disc[w.key] = true; }
-    for (const d of NPC_DEFS) { const m = L.NPC_POSITIONS[d.id]; if (Math.hypot(px - m.x, pz - m.z) < 45) s().disc['npc-' + d.id] = true; }
+    for (const d of NPC_DEFS) { if (d.lazy && !npcs.byId[d.id]) continue; const m = L.NPC_POSITIONS[d.id]; if (Math.hypot(px - m.x, pz - m.z) < 45) s().disc['npc-' + d.id] = true; }
     if (nowSec - savedAt > 6) { savedAt = nowSec; s().fog = ctx.fog.serialize(); s().pos = { x: px, z: pz, yaw: player.yaw }; state.save(); }
   }
   /** Marcadores visíveis (bússola/minimapa): só após descobertos ou perto (~60 m). */
@@ -296,7 +296,7 @@ export function createInteractions(ctx) {
   function npcMarks() {
     const out = [];
     for (const d of NPC_DEFS) {
-      const m = state.markerFor(d.id); if (!m) continue; const p = L.NPC_POSITIONS[d.id];
+      const m = state.markerFor(d.id); if (!m || (d.lazy && !npcs.byId[d.id])) continue; const p = L.NPC_POSITIONS[d.id];
       if (s().disc['npc-' + d.id] || Math.hypot(player.pos.x - p.x, player.pos.z - p.z) < 60) out.push({ x: p.x, z: p.z, m: m === '!s' ? '!' : m });
     }
     return out;

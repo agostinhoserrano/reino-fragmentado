@@ -1,7 +1,8 @@
 // NPCs: personagens estilizados com placa de nome, marcador de missão "!"/"?", olhar para o jogador e retratos.
 import * as THREE from 'three';
 import { buildCharacter, CHARACTER_PRESETS } from './lib/characters.js';
-import { buildNpcGLB, npcGLBReady, hasNpcLook } from './lib/npc-glb.js';
+import { buildNpcGLB, npcGLBReady, hasNpcLook, registerLook } from './lib/npc-glb.js';
+import * as L from './world/layout.js';
 import * as TX from './lib/textures.js';
 import { createSparkles } from './lib/fx.js';
 import { groundY } from './world/terrain.js';
@@ -36,6 +37,17 @@ export const NPC_DEFS = [
   { id: 'ferreiro2', preset: 'ferreiro2', role: 'resident', line: 'Aqui medimos em sextos; os da outra bancada medem em quartos. Cada traço está certo para quem o fez, mas a barra é uma só.' },
   { id: 'curandeira', preset: 'curandeira', role: 'resident', line: 'Cada curandeira mistura o verde do seu jeito. Quando duas receitas parecem iguais, eu confiro a medida, não só o nome.' },
 ];
+
+/** NPCs questionadores definidos por dados (mundoAberto.quests[].askers): registra aparência, posição e definição.
+ *  O corpo 3D só é criado quando o encontro está aberto (main.js syncAskers). Os `existing` já são NPCs do jogo. */
+export function registerAskers(mundo) {
+  for (const q of mundo?.quests || []) for (const a of q.askers || []) {
+    if (a.existing || NPC_DEFS.some(d => d.id === a.npc)) continue;
+    registerLook(a.npc, a.visual, Boolean(a.female));
+    L.NPC_POSITIONS[a.npc] = { x: a.pos[0], z: a.pos[1], face: a.face || 0, name: a.nome, full: a.nome + (a.titulo ? ', ' + a.titulo.toLowerCase() : ''), title: a.titulo || '' };
+    NPC_DEFS.push({ id: a.npc, preset: a.npc, role: 'asker', lazy: true, line: a.fala || 'Obrigado pela ajuda. Que o vento lhe seja favorável.', quest: q.id });
+  }
+}
 
 function makeNameplate(name, sub) {
   const t = TX.textSprite(name, { sub, font: 'bold 46px Cinzel, Georgia, serif' });
@@ -75,6 +87,10 @@ export class NPCManager {
     const npc = { def, id: def.id, group: g, ch, meta, plate, symbols, spark, home: new THREE.Vector3(pos.x, y, pos.z), face, height: h, marker: null, talking: false, walking: 0, yawTarget: face, patrolT: Math.random() * 6 };
     this.list.push(npc); this.byId[def.id] = npc;
     return npc;
+  }
+  remove(id) {
+    const n = this.byId[id]; if (!n) return;
+    this.group.remove(n.group); this.list.splice(this.list.indexOf(n), 1); delete this.byId[id];
   }
   setMarker(id, m) {
     const n = this.byId[id]; if (!n || n.marker === m) return; n.marker = m;

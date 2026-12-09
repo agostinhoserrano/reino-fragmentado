@@ -39,12 +39,15 @@ function playFilm(renderer, opts = {}, SHOTS = PROLOGUE_SHOTS) {
     const finish = (skipped) => {
       if (done) return; done = true; state.skipped = !!skipped;
       try { renderer.setAnimationLoop(null); } catch (e) { /* */ }
-      try { window.removeEventListener('keydown', onKey, true); window.removeEventListener('pointerdown', onClick, true); window.removeEventListener('resize', onResize); window.removeEventListener('reino:skip-prologue', onSkipEvt); window.removeEventListener('reino:skip-finale', onSkipEvt); } catch (e) { /* */ }
+      try { window.removeEventListener('keydown', onKey, true); window.removeEventListener('pointerdown', onClick, true); window.removeEventListener('resize', onResize); window.removeEventListener('reino:skip-prologue', onSkipEvt); window.removeEventListener('reino:skip-finale', onSkipEvt); window.removeEventListener('reino:skip-prologue', earlySkip); window.removeEventListener('reino:skip-finale', earlySkip); } catch (e) { /* */ }
       try { voice && voice.dispose(); music && music.dispose(); sets && sets.dispose(); vfx && vfx.dispose(); post && post.dispose(); pint && pint.dispose(); ui && ui.dispose(); disposeAll(); clearMatCache(); clearTexCache(); rig && rig.dispose(); } catch (e) { console.warn('[cine] cleanup', e); }
       try { renderer.toneMapping = saved.tm; renderer.toneMappingExposure = saved.ex; renderer.shadowMap.enabled = saved.sm; renderer.shadowMap.type = saved.smt; renderer.setPixelRatio(saved.pr); renderer.setSize(saved.size.x, saved.size.y, false); renderer.setClearColor(saved.clearC, saved.clearA); renderer.autoClear = saved.ac; renderer.outputColorSpace = saved.cs; } catch (e) { /* */ }
       const cam = { position: handoff.position, quaternion: handoff.quaternion, fov: handoff.fov };
       resolve({ skipped: state.skipped, lastShot: state.lastShot, camera: cam });
     };
+    // Esc / skip pedido enquanto o filme ainda carrega: guarda e aplica assim que o diretor existir (antes, o pedido se perdia ou o filme aparecia depois)
+    let skipEarly = false; const earlySkip = () => { if (director) hardSkipRef(); else skipEarly = true; }; let hardSkipRef = () => {};
+    window.addEventListener('reino:skip-prologue', earlySkip); window.addEventListener('reino:skip-finale', earlySkip);
     (async () => {
       try {
         const fast = !!opts.fast || /[?&]cineFast=1/.test(location.search);
@@ -70,6 +73,7 @@ function playFilm(renderer, opts = {}, SHOTS = PROLOGUE_SHOTS) {
         onResize = () => { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, true); camera.aspect = w / h; camera.updateProjectionMatrix(); post && post.setSize(w, h); director.viewH = h * renderer.getPixelRatio(); };
         window.addEventListener('resize', onResize);
         const hardSkip = () => { try { ui.hideNow(); director.noRender = true; director.skip(); } catch (e) { /* */ } };
+        hardSkipRef = hardSkip; window.removeEventListener('reino:skip-prologue', earlySkip); window.removeEventListener('reino:skip-finale', earlySkip);
         ui.onSkip(hardSkip); onSkipEvt = () => hardSkip(); window.addEventListener('reino:skip-prologue', onSkipEvt); window.addEventListener('reino:skip-finale', onSkipEvt);
         onKey = (e) => { if (e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); hardSkip(); } else if (e.code === 'Space') { e.preventDefault(); e.stopPropagation(); const n = performance.now(); if (n - lastNext > 250) { lastNext = n; director.next(); } } };
         onClick = (e) => { if (e.target && e.target.closest && e.target.closest('[data-cine-ignore]')) return; const n = performance.now(); if (n - lastNext > 250) { lastNext = n; director.next(); } };
@@ -84,6 +88,7 @@ function playFilm(renderer, opts = {}, SHOTS = PROLOGUE_SHOTS) {
         };
         renderer.setAnimationLoop(loop);
         if (debug) window.__cine = { director, ui, sets, vfx, cast, camera, scene, renderer, rig, music, voice, shots: SHOTS };
+        if (skipEarly) hardSkip();
         let start = 0; const sa = opts.startAt; if (sa != null) { start = typeof sa === 'number' ? sa : Math.max(0, SHOTS.findIndex(s => s.id === sa)); }
         const res = await director.run(opts.only ? SHOTS.slice(0, start + 1) : SHOTS, start);
         state.lastShot = res.lastShot; const skipped = director.skipFlag;

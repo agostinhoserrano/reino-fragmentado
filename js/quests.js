@@ -4,6 +4,10 @@ import * as L from './world/layout.js';
 const KEY = 'reino3d-save-v1';
 export const XP = { correct: 20, seal: 120, heart: 160, marker: 30, table: 60, bridge: 140, supplies: 140, gate: 150, talk: 10 };
 
+// XP por acerto cai com as tentativas: 1ª = correct (base), 2ª = 75% da base, 3ª ou mais = 50% da base (20 / 15 / 10).
+XP.correct2 = Math.round(XP.correct * 0.75); XP.correct3 = Math.round(XP.correct * 0.5);
+export const xpForAttempt = n => (n <= 1 ? XP.correct : n === 2 ? XP.correct2 : XP.correct3);
+
 export function xpForLevel(level) { return 100 + (level - 1) * 70; }
 
 // Índices = coracaoLucas.pecas[].quests_js (MUNDO_ABERTO §7): 0 Porto (E4), 1 Floresta (E6), 2 Comunidade dos curandeiros (E8),
@@ -29,7 +33,7 @@ function fresh() {
     name: 'Viajante', cloak: '#b8372f', cloakId: 'carmim', level: 1, xp: 0, created: false, seenPrologue: false, seenFinale: false, pieces: [false, false, false, false, false, false, false], coracaoRecomposto: false,
     seals: [false, false, false, false], heart: false, liaMet: false, naraMet: false,
     forest: { markers: [false, false, false], marked: false, bridge: false, supplies: false, gate: false },
-    guardian: null, insignias: {}, eng: { done: {}, opened: {} },
+    guardian: null, insignias: {}, eng: { done: {}, opened: {} }, progress: {},
     talked: {}, answered: {}, finished: false, playTime: 0, pos: null, disc: {}, areas: {}, found: {}, fog: '',
   };
 }
@@ -42,7 +46,7 @@ export class GameState {
   load() {
     try {
       const d = JSON.parse(localStorage.getItem(KEY));
-      if (d?.created) { this.s = { ...fresh(), ...d, forest: { ...fresh().forest, ...(d.forest || {}) }, eng: { done: {}, opened: {}, ...(d.eng || {}) }, insignias: { ...(d.insignias || {}) } }; return true; }
+      if (d?.created) { this.s = { ...fresh(), ...d, forest: { ...fresh().forest, ...(d.forest || {}) }, eng: { done: {}, opened: {}, ...(d.eng || {}) }, progress: { ...(d.progress || {}) }, insignias: { ...(d.insignias || {}) } }; return true; }
     } catch { /* sem save */ }
     return false;
   }

@@ -50,6 +50,8 @@ export async function preloadNpcGLB() {
   M.ready = true; return true;
 }
 export const npcGLBReady = () => M.ready;
+/** Registra a aparência de um NPC criado por dados (questionadores de mundo-aberto.js): preset procedural + sexo do corpo GLB. */
+export function registerLook(key, preset, female = false) { CHARACTER_PRESETS[key] = preset; if (female) FEMALE.add(key); else FEMALE.delete(key); }
 export const hasNpcLook = id => Boolean(LOOKS[id]);
 
 // ---------- geometria ----------

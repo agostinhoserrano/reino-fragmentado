@@ -4,7 +4,7 @@ import { el, showTutorFigure } from './encounter.js';
 import { evaluateAnswer, parseValue } from '../quest-engine.js';
 import { Research } from '../research.js';
 import { CORRECT_POOL, RETRY_POOL, RELEIA, pick, ELENCO } from '../data/falas.js';
-import { XP } from '../quests.js';
+import { xpForAttempt } from '../quests.js';
 
 const NEUTRAL = ['Registrado.', 'Anotado no Arquivo.', 'Obrigado pelo registro.', 'Guardei a sua resposta.'];
 /** Fala neutra com o gênero do NPC (ELENCO.gender): 'Obrigado'/'Obrigada'; sem gênero conhecido, frase sem flexão. */
@@ -121,7 +121,9 @@ export function runQuestions(opts) {
   const { state, audio, speaker, items, diagnostic = false, host } = opts;
   const nick = () => state.name;
   const say = parts => opts.voice?.say(opts.npcId, parts);
-  const session = { i: opts.startAt || 0, closed: false, waiting: false };   // startAt: retomada no item onde o aluno parou
+  const session = { i: opts.startAt || 0, closed: false, waiting: false };
+  const endAt = opts.endAt ?? items.length;   // uma questão por NPC: a sessão termina em endAt (exclusivo)
+  const asker = opts.npcId;   // startAt: retomada no item onde o aluno parou
   const count = el('h3', '', 'tutor-count'); count.tabIndex = -1; const skill = el('span', '', 'tutor-skill');
   const status = el('div', '', 'tutor-status'); status.append(count, skill);
   const current = el('section', '', 'tutor-current'); current.hidden = true;
@@ -174,21 +176,21 @@ export function runQuestions(opts) {
       if (!await wait()) return false; bubble(speaker, text, kind); say(parts); submit.disabled = false; updateHint(); return true;
     }
     const record = (ans, res, extra = {}) => Research.log({
-      encontro: opts.encId, questao: qid, evento: eventoDe(q, { second }), fase: q.fase, condicaoDeApoio: condicao(q, { diagnostic, attempt: attempts, hints: hintsUsed, second }),
+      npcQuestionador: asker, encontro: opts.encId, questao: qid, evento: eventoDe(q, { second }), fase: q.fase, condicaoDeApoio: condicao(q, { diagnostic, attempt: attempts, hints: hintsUsed, second }),
       recursoUsado: hintsUsed ? 'dica x' + hintsUsed : '', tentativaInicial: attempts === 1, revisao: attempts > 1 || second, justificativa: mode === 'aberta' ? ans.text : '',
       guardiao: state.s.guardian || '', tipo: mode, resposta: ans.text ?? ans.vote ?? '', correta: res.correct === null ? '' : res.correct, tentativa: attempts, tempoMs: Math.round(performance.now() - t0), ...extra,
     });
     const advance = async () => {
       opts.onProgress?.(session.i + 1);   // item concluído: a retomada começa no próximo e nada é refeito nem regravado
-      const last = session.i === items.length - 1;
-      const next = el('button', last ? 'Concluir as questões →' : 'Próxima pergunta →', 'btn');
+      const last = session.i === endAt - 1;
+      const next = el('button', last ? (opts.lastLabel || 'Concluir as questões →') : 'Próxima pergunta →', 'btn');
       next.onclick = () => { audio?.click(); if (last) finish(); else { session.i++; showQuestion(); } };
       panel.replaceChildren(next); next.focus({ preventScroll: true });
     };
     hint.addEventListener('click', async () => {
       const t = nextHint(); if (!t || session.waiting) return;
       audio?.paper(); shown.add(t); hintsUsed++;
-      Research.log({ encontro: opts.encId, questao: qid, evento: 'pedidoDeDica', fase: q.fase, condicaoDeApoio: 'durante-a-interacao', recursoUsado: 'dica ' + hintsUsed, guardiao: state.s.guardian || '', tipo: mode, tentativa: attempts });
+      Research.log({ npcQuestionador: asker, encontro: opts.encId, questao: qid, evento: 'pedidoDeDica', fase: q.fase, condicaoDeApoio: 'durante-a-interacao', recursoUsado: 'dica ' + hintsUsed, guardiao: state.s.guardian || '', tipo: mode, tentativa: attempts });
       if (await reply(t)) (hint.disabled ? form.querySelector('textarea, input') : hint)?.focus({ preventScroll: true });
     });
     form.addEventListener('submit', async ev => {
@@ -217,7 +219,7 @@ export function runQuestions(opts) {
             const skip = el('button', 'Ver a resposta e seguir', 'btn dark'); skip.type = 'button';
             skip.onclick = async () => {
               const rev = q.choices ? q.choices.find(c => c.correct)?.text.replace(/([^.!?])$/, '$1.') : q.linha ? 'Observe as marcas: o alvo é ' + (q.linha.alvos ? q.linha.alvos.map(a => a.valor).join(', ') : q.linha.alvo) + '.' : q.target ? 'Uma resposta esperada: ' + q.target + '.' : (q.exemplos?.aceita?.[0] ? 'Uma resposta aceita: ' + q.exemplos.aceita[0] + '.' : '');
-              Research.log({ encontro: opts.encId, questao: qid, evento: 'revisao', fase: q.fase, condicaoDeApoio: 'depois-do-feedback', guardiao: state.s.guardian || '', tipo: mode, resposta: 'seguiu-com-a-resposta', correta: false, tentativa: attempts, tempoMs: Math.round(performance.now() - t0) });
+              Research.log({ npcQuestionador: asker, encontro: opts.encId, questao: qid, evento: 'revisao', fase: q.fase, condicaoDeApoio: 'depois-do-feedback', guardiao: state.s.guardian || '', tipo: mode, resposta: 'seguiu-com-a-resposta', correta: false, tentativa: attempts, tempoMs: Math.round(performance.now() - t0) });
               skip.remove(); if (await reply('Veja: ' + rev + ' ' + (q.followup || ''))) advance();
             };
             actions.prepend(skip);
@@ -227,7 +229,7 @@ export function runQuestions(opts) {
         return;
       }
       audio?.correct(); summary.acertos++;
-      const key = 'q-' + qid; if (!state.s.answered[key]) { state.s.answered[key] = true; state.addXP(XP.correct, 'dialog'); }
+      const key = 'q-' + qid; if (!state.s.answered[key]) { state.s.answered[key] = true; state.addXP(xpForAttempt(attempts), 'dialog'); }   // 20 / 15 / 10 conforme a tentativa; "Ver a resposta e seguir" não passa por aqui (0 XP)
       const ok = pick(CORRECT_POOL);
       if (await reply(q.feedback ? ok + ' ' + q.feedback : ok, 'from-tutor is-correct')) advance();
     });
@@ -252,7 +254,7 @@ export function runWorkshop(opts) {
   const head = el('h3', 'Oficina dos Guardiões', 'tutor-count'); const mission = el('p', of.missao, 'ws-mission');
   const body = el('div', '', 'ws-body'); host.replaceChildren(head, mission, body);
   const t0 = performance.now(); let tStep = t0;
-  const logStep = (etapa, text, correta) => { Research.log({ encontro: opts.encId, questao: opts.questId + '-oficina-' + etapa, evento: etapa === 'criar' ? 'acao' : etapa === 'conferir' ? 'revisao' : 'resposta', fase: etapa, condicaoDeApoio: 'durante-a-interacao', guardiao: state.s.guardian || '', tipo: 'oficina', resposta: text, correta: correta ?? '', tentativa: 1, tempoMs: Math.round(performance.now() - tStep) }); tStep = performance.now(); };
+  const logStep = (etapa, text, correta) => { Research.log({ npcQuestionador: opts.npcId, encontro: opts.encId, questao: opts.questId + '-oficina-' + etapa, evento: etapa === 'criar' ? 'acao' : etapa === 'conferir' ? 'revisao' : 'resposta', fase: etapa, condicaoDeApoio: 'durante-a-interacao', guardiao: state.s.guardian || '', tipo: 'oficina', resposta: text, correta: correta ?? '', tentativa: 1, tempoMs: Math.round(performance.now() - tStep) }); tStep = performance.now(); };
   let carry = [];   // blocos mostrados no topo das etapas seguintes (o enunciado criado; o aviso de conferência)
   const stepUI = (title, instr, build) => new Promise(resolve => {
     body.replaceChildren(el('h4', title, 'ws-title'), ...carry.map(f => f()), el('p', instr));
