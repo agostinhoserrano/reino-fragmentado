@@ -1,9 +1,9 @@
 // Personagens estilizados de baixo polígono (cabeça grande, proporções "WoW"), animados por código.
 import * as THREE from 'three';
-import * as TX from './textures.js';
-import { stylize } from './materials.js';
-import { clamp, lerp } from './noise.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as TX from './textures.js?v=aed5dbba19';
+import { stylize } from './materials.js?v=aed5dbba19';
+import { clamp, lerp } from './noise.js?v=aed5dbba19';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js?v=aed5dbba19';
 
 const mats = new Map();
 function mat(color, { map = null, rough = 0.85, metal = 0, rim = 0.55, side = THREE.FrontSide, emissive = null } = {}) {
@@ -295,6 +295,8 @@ export const CHARACTER_PRESETS = {
   ferreiro2: { skin: '#c99874', hairStyle: 'braids', hair: '#5a2a1a', top: '#6a4a4a', bottom: '#3a3238', boots: '#241c1c', apron: '#3a2a22', beard: 'short', beardColor: '#5a2a1a', prop: 'hammer', bulk: 1.3, scale: 0.78 },
   responsavel: { skin: '#cf9266', hairStyle: 'bun', hair: '#4a2c1a', top: '#6f8f58', bottom: '#5a4a32', apron: '#efe4c0', hat: 'scarf', hatColor: '#d9c88a', prop: 'basket', bulk: 1.12, scale: 0.9 },
   trabalhador: { skin: '#d9a47a', hairStyle: 'short', hair: '#3a2a1a', top: '#b49868', bottom: '#4a3a28', hat: 'cap', hatColor: '#8a6a3a', prop: 'scroll', bulk: 1.05, scale: 0.93 },
+  // Floresta (sem arte do Lucas): roupa de viajante, capa de viagem e bolsa de mensageiro com um mapa em oitavos
+  mensageiro: { skin: '#d4a07a', hairStyle: 'short', hair: '#4a2c1a', top: '#7a6a44', bottom: '#4a3a28', boots: '#3a2a1e', cloak: '#5d6b33', hat: 'cap', hatColor: '#6a5a34', prop: 'satchel', bulk: 0.98, scale: 0.92 },
   curandeira: { skin: '#e0ad84', hairStyle: 'long', hair: '#8a4a24', top: '#efe6c8', bottom: '#6f8f58', robe: true, trim: '#6f8f58', hat: 'scarf', hatColor: '#8bbf6a', prop: 'basket', bulk: 0.98, scale: 0.88 },
   // Colinas, Fortaleza e Castelo (artes do Lucas para Cael, Selena e o rei; os demais seguem a descrição dos dados)
   cael: { skin: '#d9a47a', hairStyle: 'short', hair: '#2a1a12', top: '#2f4a38', bottom: '#4a3a28', boots: '#3a2a1e', cloak: '#b08a3a', hat: 'hood', hatColor: '#b08a3a', prop: 'bow', bulk: 0.95, scale: 0.92 },

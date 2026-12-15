@@ -1,7 +1,7 @@
 // Quaternius static props (nature, props megakit, village) preloaded once; clones are synchronous.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { rng } from './util.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js?v=aed5dbba19';
+import { rng } from './util.js?v=aed5dbba19';
 
 const BASE = new URL('../../assets/models/', import.meta.url).href;
 const PACK = { n: 'quaternius-stylized-nature-megakit/', p: 'quaternius-fantasy-props-megakit/', v: 'quaternius-medieval-village-megakit/' };

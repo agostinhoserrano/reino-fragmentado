@@ -1,9 +1,9 @@
 // Character rig (art bible §1.4/1.7): chunky 5-head characters, pose library, mouth flap, figurantes.
 import * as THREE from 'three';
-import { P } from './palette.js';
-import { faceTexture, mouthTexture } from './textures.js';
-import { Kit, GEO, mat, track, rng, lerp, clamp, noise1, v3 } from './util.js';
-import { spriteOf } from './vfx.js';
+import { P } from './palette.js?v=aed5dbba19';
+import { faceTexture, mouthTexture } from './textures.js?v=aed5dbba19';
+import { Kit, GEO, mat, track, rng, lerp, clamp, noise1, v3 } from './util.js?v=aed5dbba19';
+import { spriteOf } from './vfx.js?v=aed5dbba19';
 
 const D2R = Math.PI / 180;
 const matBody = () => mat('lambert', '#ffffff', {});

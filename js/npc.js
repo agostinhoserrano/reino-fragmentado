@@ -1,13 +1,13 @@
 // NPCs: personagens estilizados com placa de nome, marcador de missão "!"/"?", olhar para o jogador e retratos.
 import * as THREE from 'three';
-import { buildCharacter, CHARACTER_PRESETS } from './lib/characters.js';
-import { buildNpcGLB, npcGLBReady, hasNpcLook, registerLook } from './lib/npc-glb.js';
-import * as L from './world/layout.js';
-import * as TX from './lib/textures.js';
-import { createSparkles } from './lib/fx.js';
-import { groundY } from './world/terrain.js';
-import { clamp, lerp } from './lib/noise.js';
-import { RESIDENT_LINES } from './data/falas.js';
+import { buildCharacter, CHARACTER_PRESETS } from './lib/characters.js?v=aed5dbba19';
+import { buildNpcGLB, npcGLBReady, hasNpcLook, registerLook } from './lib/npc-glb.js?v=aed5dbba19';
+import * as L from './world/layout.js?v=aed5dbba19';
+import * as TX from './lib/textures.js?v=aed5dbba19';
+import { createSparkles } from './lib/fx.js?v=aed5dbba19';
+import { groundY } from './world/terrain.js?v=aed5dbba19';
+import { clamp, lerp } from './lib/noise.js?v=aed5dbba19';
+import { RESIDENT_LINES } from './data/falas.js?v=aed5dbba19';
 
 export const NPC_DEFS = [
   { id: 'aldren', preset: 'aldren', role: 'stop', stop: 0 },
@@ -23,6 +23,7 @@ export const NPC_DEFS = [
   { id: 'nara', preset: 'nara', role: 'nara' },
   { id: 'responsavel', preset: 'responsavel', role: 'quest' },
   { id: 'trabalhador', preset: 'trabalhador', role: 'quest' },
+  { id: 'mensageiro', preset: 'mensageiro', role: 'quest' },
   { id: 'borin', preset: 'borin', role: 'quest' },
   { id: 'aprendiz', preset: 'aprendiz', role: 'quest' },
   { id: 'ferreiros', preset: 'ferreiros', role: 'quest' },
@@ -49,13 +50,65 @@ export function registerAskers(mundo) {
   }
 }
 
+/** Placa de nome: texto com largura máxima (quebra em até 2 linhas / reduz a fonte) e clamp na tela (onBeforeRender). */
+const PLATE_MAXW = 440;
+function wrapLines(ctx, text, maxW) {
+  if (ctx.measureText(text).width <= maxW) return [text];
+  const w = text.split(' '); let best = null;
+  for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(ctx.measureText(a).width, ctx.measureText(b).width); if (!best || m < best.m) best = { m, l: [a, b] }; }
+  return best ? best.l : [text];
+}
+function plateTexture(name, sub) {
+  const c = document.createElement('canvas'), ctx = c.getContext('2d');
+  let fs = 46, lines;
+  const setF = () => { ctx.font = `bold ${fs}px Cinzel, Georgia, serif`; };
+  setF(); lines = wrapLines(ctx, name, PLATE_MAXW);
+  while (fs > 26 && Math.max(...lines.map(l => ctx.measureText(l).width)) > PLATE_MAXW) { fs -= 3; setF(); lines = wrapLines(ctx, name, PLATE_MAXW); }
+  const lh = Math.round(fs * 1.12), pad = 18;
+  let sfs = 30; ctx.font = `italic ${sfs}px Georgia, serif`;
+  while (sub && sfs > 18 && ctx.measureText(sub).width > PLATE_MAXW) { sfs -= 2; ctx.font = `italic ${sfs}px Georgia, serif`; }
+  const subW = sub ? ctx.measureText(sub).width : 0;
+  setF(); const w = Math.ceil(Math.max(subW, ...lines.map(l => ctx.measureText(l).width))) + pad * 2;
+  c.width = Math.max(w, 8); c.height = lines.length * lh + 24 + (sub ? 44 : 0);
+  ctx.lineJoin = 'round'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.strokeStyle = '#2a1708';
+  setF(); ctx.lineWidth = 9;
+  lines.forEach((l, i) => { const y = 12 + lh * (i + 0.5) + 2; ctx.strokeText(l, c.width / 2, y); ctx.fillStyle = '#ffe9b0'; ctx.fillText(l, c.width / 2, y); });
+  if (sub) { ctx.font = `italic ${sfs}px Georgia, serif`; ctx.lineWidth = 7; const y = 12 + lines.length * lh + 22; ctx.strokeText(sub, c.width / 2, y); ctx.fillStyle = '#bcd7ff'; ctx.fillText(sub, c.width / 2, y); }
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 4; texture.generateMipmaps = false; texture.minFilter = THREE.LinearFilter;
+  return { texture, aspect: c.width / c.height, lines: lines.length };
+}
+const _pv = new THREE.Vector3(), _pr = new THREE.Vector3(), _pu = new THREE.Vector3();
 function makeNameplate(name, sub) {
-  const t = TX.textSprite(name, { sub, font: 'bold 46px Cinzel, Georgia, serif' });
+  const t = plateTexture(name, sub);
   const mat = new THREE.SpriteMaterial({ map: t.texture, transparent: true, depthWrite: false, depthTest: true, fog: false });
   const s = new THREE.Sprite(mat);
-  const h = 0.56;
-  s.scale.set(h * t.aspect * (sub ? 1 : 1), h, 1);
+  const hh = 0.28 * t.lines + (sub ? 0.18 : 0.06);
+  s.scale.set(hh * t.aspect, hh, 1); s.userData.base = [s.scale.x, s.scale.y]; s.userData.y0 = null;
   s.renderOrder = 20;
+  // clamp na tela: desloca o sprite no plano da câmera para a placa ficar inteira dentro da janela e fora do minimapa
+  s.onBeforeRender = (renderer, scene, camera) => {
+    const g = s.parent; if (!g || s.userData.y0 == null) return;
+    s.position.set(0, s.userData.y0, 0); s.updateMatrixWorld(true);
+    const W = window.innerWidth, H = window.innerHeight; if (!W || !H) return;
+    const wp = _pv.setFromMatrixPosition(s.matrixWorld).clone(), cv = wp.clone().applyMatrix4(camera.matrixWorldInverse);
+    if (cv.z > -0.3) return;
+    const wpp = (2 * -cv.z * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)) / H;   // unidades de mundo por pixel nessa profundidade
+    const hw = s.scale.x / wpp / 2, hh2 = s.scale.y / wpp / 2;
+    const q = wp.clone().project(camera), px = (q.x * 0.5 + 0.5) * W, py = (-q.y * 0.5 + 0.5) * H;
+    let nx = Math.min(Math.max(px, 8 + hw), W - 8 - hw), ny = Math.min(Math.max(py, 62 + hh2), H - 8 - hh2);
+    // minimapa (canto superior direito): se a placa o cobrir, afasta para a esquerda; sem espaço, desce para baixo dele
+    const mm = document.querySelector('#mm .ring')?.getBoundingClientRect();
+    if (mm && mm.width && nx + hw > mm.left - 4 && nx - hw < mm.right + 4 && ny - hh2 < mm.bottom + 4 && ny + hh2 > mm.top - 4) {
+      const zr = document.querySelector('#mm .zone')?.getBoundingClientRect();
+      nx = Math.min(nx, mm.left - 6 - hw);
+      if (nx < 8 + hw) { nx = Math.min(Math.max(px, 8 + hw), W - 8 - hw); ny = Math.max(zr ? zr.bottom : mm.bottom, mm.bottom) + 6 + hh2; }
+    }
+    const dx = (nx - px) * wpp, dy = -(ny - py) * wpp;
+    if (Math.abs(dx) < 1e-5 && Math.abs(dy) < 1e-5) return;
+    _pr.setFromMatrixColumn(camera.matrixWorld, 0); _pu.setFromMatrixColumn(camera.matrixWorld, 1);
+    wp.addScaledVector(_pr, dx).addScaledVector(_pu, dy); g.worldToLocal(wp); s.position.copy(wp); s.updateMatrixWorld(true);
+  };
   return s;
 }
 
@@ -74,7 +127,7 @@ export class NPCManager {
     blob.position.y = 0.04; g.add(blob);
     const h = ch.group.userData.height;
     const plate = makeNameplate(meta.name, meta.title);
-    plate.position.y = h + 0.55; g.add(plate);
+    plate.position.y = h + 0.55; plate.userData.y0 = h + 0.55; g.add(plate);
     const symbols = {
       '!': new THREE.Sprite(new THREE.SpriteMaterial({ map: TX.questSymbol('!'), transparent: true, depthWrite: false, fog: false })),
       '?': new THREE.Sprite(new THREE.SpriteMaterial({ map: TX.questSymbol('?', '#bfe6ff'), transparent: true, depthWrite: false, fog: false })),
@@ -131,6 +184,7 @@ export class NPCManager {
       // placa e símbolo visíveis conforme distância
       const showPlate = d < 30 && !n.talking;
       n.plate.visible = showPlate; n.plate.material.opacity = clamp((30 - d) / 8, 0, 1);
+      { const k = clamp(d / 3, 0.2, 1), b = n.plate.userData.base; if (b) n.plate.scale.set(b[0] * k, b[1] * k, 1); }   // de perto a placa não cresce na tela (tamanho aparente fixo abaixo de 3 m)
       for (const s of Object.values(n.symbols)) if (s.visible && !n.talking) { s.position.y = n.height + 1.3 + Math.sin(t * 2.2) * 0.1; s.material.opacity = 1; s.scale.setScalar((1.15 + Math.sin(t * 3) * 0.06 + clamp(d / 60, 0, 1) * 0.9) * (s.userData.k || 1)); }
       n.spark.visible = Boolean(n.marker) && d < 70 && !n.talking; if (n.talking) for (const s of Object.values(n.symbols)) s.material.opacity = 0;
     }

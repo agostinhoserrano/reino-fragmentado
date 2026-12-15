@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { clamp, lerp, ease, noise1, catmull, v3 } from './util.js';
+import { clamp, lerp, ease, noise1, catmull, v3 } from './util.js?v=aed5dbba19';
 
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _m = new THREE.Matrix4();
 const isPt = a => Array.isArray(a) && typeof a[0] === 'number';

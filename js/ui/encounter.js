@@ -1,8 +1,8 @@
 // Encontros de perguntas (tutor): espelha o fluxo do jogo 2D original.
 // Usa, sem alteração, reviewTutorAnswer/makeEncounterRound/encounters (tutor-rules.js e port-question-bank.js, carregados como scripts comuns).
-import { harborSealDesigns, paintHarborSeal } from './emblems.js';
-import { XP } from '../quests.js';
-import { CORRECT_POOL, RETRY_POOL, RELEIA, GREETING, pick } from '../data/falas.js';
+import { harborSealDesigns, paintHarborSeal } from './emblems.js?v=aed5dbba19';
+import { XP } from '../quests.js?v=aed5dbba19';
+import { CORRECT_POOL, RETRY_POOL, RELEIA, GREETING, pick } from '../data/falas.js?v=aed5dbba19';
 
 export function el(tag, content, className) {
   const item = document.createElement(tag);
@@ -194,7 +194,7 @@ export function startEncounter(ctx, index, host, greeting) {
     function updateHintButton() {
       const available = Boolean(nextHint());
       hint.disabled = !available;
-      hint.textContent = available ? 'Pedir dica' : 'Dicas desta etapa consultadas';
+      hint.textContent = available ? 'Pedir dica' : 'Sem mais dicas';
     }
     async function reply(text, kind = 'from-tutor', parts = [text]) {
       if (session.waiting) return false;

@@ -5,11 +5,11 @@
 //  - LOD: malha completa (< 14 m) e versão simplificada por agrupamento de vértices (longe). Animação congelada longe.
 //  - Boca: elipse escura presa ao osso da cabeça, escala com `speech.amp` (o mesmo valor que voice.js já calcula).
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { loadModel, MODEL_ROOT, UAL1, UAL2 } from './assets.js';
-import { stylize } from './materials.js';
-import { CHARACTER_PRESETS } from './characters.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js?v=aed5dbba19';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js?v=aed5dbba19';
+import { loadModel, MODEL_ROOT, UAL1, UAL2 } from './assets.js?v=aed5dbba19';
+import { stylize } from './materials.js?v=aed5dbba19';
+import { CHARACTER_PRESETS } from './characters.js?v=aed5dbba19';
 
 const BASE = MODEL_ROOT + 'quaternius-universal-base-characters/';
 const HAIR_FILES = ['Hair_SimpleParted', 'Hair_Long', 'Hair_Buns', 'Hair_Buzzed', 'Hair_BuzzedFemale', 'Hair_Beard', 'Eyebrows_Regular', 'Eyebrows_Female'];

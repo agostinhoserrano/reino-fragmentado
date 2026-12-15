@@ -1,10 +1,10 @@
 // Interface: HUD, caixa de diálogo, diário, mapa, pausa, criação de personagem e prólogo de reserva.
-import { el } from './ui/encounter.js';
-import { drawHeart } from './ui/emblems.js';
-import { guardianById } from './guardians.js';
-import { HEART_PIECES } from './quests.js';
-import { AREAS, COLLECTIBLES } from './data/content.js';
-import * as TX from './lib/textures.js';
+import { el } from './ui/encounter.js?v=aed5dbba19';
+import { drawHeart } from './ui/emblems.js?v=aed5dbba19';
+import { guardianById } from './guardians.js?v=aed5dbba19';
+import { HEART_PIECES } from './quests.js?v=aed5dbba19';
+import { AREAS, COLLECTIBLES } from './data/content.js?v=aed5dbba19';
+import * as TX from './lib/textures.js?v=aed5dbba19';
 
 const $ = id => document.getElementById(id);
 
@@ -38,7 +38,7 @@ export class UI {
     if (name === 'map') this.onMapOpen?.();
   }
   closeModal(silent = false) {
-    for (const n of ['journal', 'map', 'pause']) $(n).hidden = true;
+    for (const n of ['journal', 'map', 'pause', 'howto']) $(n).hidden = true;
     if (this.modal === 'dialog') return this.closeDialog(silent);
     if (this.modal && !silent) { this.setModal(null); this.onResumeRequest?.(); }
   }
@@ -94,7 +94,7 @@ export class UI {
       const shown = q.objectives.filter(o => o.done).slice(-1).concat(pend);
       return `<div class="q"><h4>MISSÃO</h4><div class="qt">${q.title}</div>${shown.map(o => `<div class="o ${o.done ? 'done' : ''} ${o.locked ? 'locked' : ''}">${o.text}</div>`).join('')}</div>`;
     }).join('') || (() => { const h = this.hintFn?.(); return `<div class="q"><h4>${h?.h || 'EXPLORE'}</h4><div class="o">${h?.t || 'Caminhe pelo porto. Alguém precisa de ajuda.'}</div></div>`; })();
-    if (html !== this.lastTracker) { $('tracker').innerHTML = html; this.lastTracker = html; }
+    if (html !== this.lastTracker) { $('tracker-q').innerHTML = html; this.lastTracker = html; }
   }
 
   // ---------- diálogo ----------

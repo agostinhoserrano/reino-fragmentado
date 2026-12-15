@@ -1,5 +1,5 @@
 // DOM layer: letterbox, subtitles, chapter cards, title, lower-thirds, Heart counter, flash, fade.
-import { P } from './palette.js';
+import { P } from './palette.js?v=aed5dbba19';
 
 const SERIF = "'Cormorant Garamond','Trajan Pro','Cinzel',Georgia,'Times New Roman',serif";
 const CSS = `
@@ -36,8 +36,15 @@ const CSS = `
 .cn-root.pt .cn-bar{height:3.5%}
 .cn-root.pt .cn-sub{height:15%;background:linear-gradient(0deg,rgba(5,3,9,.78),rgba(5,3,9,.45) 55%,transparent)}
 .cn-root.pt .cn-lt{bottom:17%}
-.cn-skip{display:none;position:absolute;right:14px;top:12px;min-width:96px;min-height:46px;padding:0 18px;border-radius:23px;border:2px solid rgba(226,178,60,.85);background:rgba(10,6,16,.62);color:#f3e3b8;font:700 17px/1 ${SERIF};letter-spacing:.06em;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:5}
-body.touch .cn-skip{display:block}
+.cn-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#1a1030 0%,#07040d 75%);transition:opacity .6s ease;z-index:3}
+.cn-load.out{opacity:0}
+.cn-load .t{font-size:clamp(24px,5vh,56px);font-weight:600;letter-spacing:.2em;font-variant:small-caps;margin-top:.5em;text-align:center}
+.cn-load .bar{width:min(46vw,360px);height:3px;margin-top:3.2vh;background:rgba(226,178,60,.18);border-radius:2px;overflow:hidden}
+.cn-load .bar i{display:block;height:100%;width:6%;background:linear-gradient(90deg,${P.goldDark},${P.gold},#fff0b0);transition:width .5s ease-out}
+.cn-load .s{margin-top:1.6vh;color:rgba(234,217,176,.6);font-size:clamp(12px,2vh,20px);font-style:italic;letter-spacing:.08em}
+.cn-skip{display:block;position:absolute;right:14px;top:12px;min-width:84px;min-height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(226,178,60,.5);background:rgba(10,6,16,.4);color:rgba(243,227,184,.75);font:600 14px/1 ${SERIF};letter-spacing:.06em;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:5;opacity:.75;transition:opacity .2s,border-color .2s}
+.cn-skip:hover,.cn-skip:focus-visible{opacity:1;border-color:rgba(226,178,60,.95);color:#fff0b0}
+body.touch .cn-skip{min-width:96px;min-height:46px;padding:0 18px;border-radius:23px;border:2px solid rgba(226,178,60,.85);background:rgba(10,6,16,.62);color:#f3e3b8;font-size:17px;font-weight:700;opacity:1}
 body.touch .cn-root .cn-sub{height:21%;padding:0 6%;background:linear-gradient(0deg,rgba(5,3,9,.82),rgba(5,3,9,.5) 60%,transparent)}
 body.touch .cn-root .cn-sub span{font-size:clamp(16px,4.6vh,28px);line-height:1.2}
 body.touch .cn-root .cn-hint{font-size:13px;left:2%;bottom:1%;color:rgba(234,217,176,.8)}
@@ -55,17 +62,19 @@ export class UI {
   constructor(parent) {
     this.style = document.createElement('style'); this.style.textContent = CSS; document.head.appendChild(this.style);
     const r = this.root = document.createElement('div'); r.className = 'cn-root';
-    r.innerHTML = `<div class="cn-bar t"></div><div class="cn-bar b"></div><div class="cn-sub"></div><div class="cn-card"></div><div class="cn-title"></div><div class="cn-lt"></div><div class="cn-counter"></div><div class="cn-flash"></div><div class="cn-fade"></div><div class="cn-hint"></div><button type="button" class="cn-skip" data-cine-ignore>Pular ▸</button>`;
+    r.innerHTML = `<div class="cn-bar t"></div><div class="cn-bar b"></div><div class="cn-sub"></div><div class="cn-card"></div><div class="cn-title"></div><div class="cn-lt"></div><div class="cn-counter"></div><div class="cn-flash"></div><div class="cn-fade"></div><div class="cn-load">${SVG_HEART('cn-le', 6)}<div class="t cn-gold">O Reino Fragmentado</div><div class="bar"><i></i></div><div class="s">Preparando o filme…</div></div><div class="cn-hint"></div><button type="button" class="cn-skip" data-cine-ignore>Pular ▸</button>`;
     (parent || document.body).appendChild(r);
     const q = s => r.querySelector(s);
-    this.barT = q('.cn-bar.t'); this.barB = q('.cn-bar.b'); this.subEl = q('.cn-sub'); this.cardEl = q('.cn-card'); this.titleEl = q('.cn-title'); this.ltEl = q('.cn-lt'); this.counterEl = q('.cn-counter'); this.flashEl = q('.cn-flash'); this.fadeEl = q('.cn-fade'); this.hintEl = q('.cn-hint'); this.skipEl = q('.cn-skip');
+    this.barT = q('.cn-bar.t'); this.barB = q('.cn-bar.b'); this.subEl = q('.cn-sub'); this.cardEl = q('.cn-card'); this.titleEl = q('.cn-title'); this.ltEl = q('.cn-lt'); this.counterEl = q('.cn-counter'); this.flashEl = q('.cn-flash'); this.fadeEl = q('.cn-fade'); this.hintEl = q('.cn-hint'); this.skipEl = q('.cn-skip'); this.loadEl = q('.cn-load'); this.barI = q('.cn-load .bar i');
     this.fadeEl.style.opacity = 1; this.counterN = 0; this.timers = new Set(); this.anims = new Set();
   }
+  progress(f) { if (this.barI) this.barI.style.width = Math.round(Math.max(0.06, Math.min(1, f)) * 100) + '%'; }
+  loaded() { const e = this.loadEl; if (!e) return; this.loadEl = null; this.progress(1); e.classList.add('out'); setTimeout(() => e.remove(), 700); }
   onSkip(fn) { this.skipEl.addEventListener('click', e => { e.stopPropagation(); fn(); }); }
   later(fn, ms) { const t = setTimeout(() => { this.timers.delete(t); fn(); }, ms); this.timers.add(t); return t; }
   anim(el, kf, opts) { const a = el.animate(kf, { fill: 'forwards', ...opts }); this.anims.add(a); return a; }
-  fade(to, seconds = 0.4) { return new Promise(res => { this.fadeEl.style.transition = `opacity ${seconds}s linear`; void this.fadeEl.offsetWidth; this.fadeEl.style.opacity = to; this.later(res, seconds * 1000); }); }
-  fadeInstant(v) { this.fadeEl.style.transition = 'none'; this.fadeEl.style.opacity = v; }
+  fade(to, seconds = 0.4) { if (to === 0) this.loaded(); return new Promise(res => { this.fadeEl.style.transition = `opacity ${seconds}s linear`; void this.fadeEl.offsetWidth; this.fadeEl.style.opacity = to; this.later(res, seconds * 1000); }); }
+  fadeInstant(v) { if (v === 0) this.loaded(); this.fadeEl.style.transition = 'none'; this.fadeEl.style.opacity = v; }
   flash(color = '#ffffff', ms = 250, peak = 1) { const e = this.flashEl; e.style.background = color; this.anim(e, [{ opacity: peak }, { opacity: 0 }], { duration: ms, easing: 'ease-out' }); }
   bars(retract, seconds = 1.5) { this.barT.style.transition = this.barB.style.transition = `height ${seconds}s cubic-bezier(.4,0,.2,1)`; this.barT.style.height = this.barB.style.height = retract ? '0%' : '12%'; this.subEl.style.opacity = retract ? 0 : 1; }
   sub(text, speaker) { this.subEl.innerHTML = `<span>${speaker ? `<b>${speaker}</b>` : ''}${text.replace(/</g, '&lt;')}</span>`; }

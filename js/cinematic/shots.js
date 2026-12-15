@@ -1,8 +1,8 @@
 // Declarative shot list (31 shots). Narration/dialogue text comes only from STORY (story-text.js).
-import { applyLive } from './paintings.js';
-import { STORY, CHAPTER_TITLES } from './story-text.js';
-import { SEATS } from './sets/sala.js';
-import { SPAWN_H, H_FINAL } from './sets/porto.js';
+import { applyLive } from './paintings.js?v=aed5dbba19';
+import { STORY, CHAPTER_TITLES } from './story-text.js?v=aed5dbba19';
+import { SEATS } from './sets/sala.js?v=aed5dbba19';
+import { SPAWN_H, H_FINAL } from './sets/porto.js?v=aed5dbba19';
 const pad = n => String(n).padStart(2, '0');
 const page = n => STORY[n - 1];
 const voiceOf = (n, o = {}) => { const p = page(n); const id = `c${p.chapter}_p${pad(p.idx)}`; return { narr: { id, text: p.text, at: o.at || 0 }, dlg: p.dialogue ? { id: id + '_d', speaker: p.dialogue[0], text: p.dialogue[1], when: o.dlg || 'end' } : null }; };

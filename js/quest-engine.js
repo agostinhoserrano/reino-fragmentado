@@ -1,7 +1,8 @@
 // Motor de missões orientado a dados: lê js/data/mundo-aberto.js (missões, requisitos, recompensas, posições) e
 // js/data/encontros-lucas.js (narrativa, questões, oficina). Nada de missão está escrito aqui: para acrescentar uma, edite os dados.
 // Usa os globais dos scripts clássicos: mundoAberto, encontrosLucas, insigniasLucas, coracaoLucas, reviewTutorAnswer.
-import * as L from './world/layout.js';
+import * as L from './world/layout.js?v=aed5dbba19';
+import { refName, volteA } from './names.js?v=aed5dbba19';
 
 // const de script clássico não vira propriedade de globalThis: lê pelo escopo global (typeof não lança se faltar)
 const glob = () => ({
@@ -164,10 +165,10 @@ export class QuestEngine {
     for (const q of this.quests) {
       if (!this.playable(q)) continue;
       const st = this.status(q); if (st === 'locked' || st === 'done') continue;   // concluídas entram na lista de histórico (abaixo)
-      const gp = { x: q.giver.pos[0], z: q.giver.pos[1] }, name = (L.NPC_POSITIONS[q.giver.npc]?.name || this.d.mundo.npcs[q.giver.npc]?.name || q.giver.npc).split(',')[0];
+      const gp = { x: q.giver.pos[0], z: q.giver.pos[1] }, name = refName(q.giver.npc, this.d.mundo);
       const obj = [];
-      const talk = (text, done, key) => obj.push({ text, done, target: gp, key: key || ('q-' + q.id) });
-      talk('Conversar com ' + name, st !== 'available', 'g-' + q.id);
+      const talk = (text, done, key) => obj.push({ text, done, target: gp, key: key || ('q-' + q.id), npc: q.giver.npc });
+      talk('Fale com ' + name, st !== 'available', 'g-' + q.id);
       const j = this.jogo(q);
       if (j && st !== 'available') {
         if (j.part === 'markers') { const c = f.markers.filter(Boolean).length, i = f.markers.findIndex(m => !m); obj.push({ text: 'Registrar os marcos de pedra (' + c + '/3)', done: c === 3, target: i < 0 ? L.FOREST_POINTS.bench : L.FOREST_POINTS.markers[i], key: 'marcos' }); }
@@ -178,9 +179,9 @@ export class QuestEngine {
         }
       }
       if (st === 'ready') {   // uma questão por NPC: o alvo é quem faz a próxima (ou o giver, se só falta a oficina/fechamento)
-        const tn = this.turnNpc(q), tm = L.NPC_POSITIONS[tn], tname = (tm?.name || this.d.mundo.npcs[tn]?.name || tn).split(',')[0], n = this.encounterOf(q).questions.length;
+        const tn = this.turnNpc(q), tm = L.NPC_POSITIONS[tn], tname = refName(tn, this.d.mundo), n = this.encounterOf(q).questions.length;
         const closing = this.progress(q) >= n;
-        obj.push({ text: closing ? 'Volte a ' + tname + ' para concluir' : 'Fale com ' + tname + ' (' + this.turnLabel(q) + ')', done: false, target: tm ? { x: tm.x, z: tm.z } : gp, key: 'e-' + q.id });
+        obj.push({ text: closing ? 'Volte ' + volteA(tname) + ' para concluir' : 'Fale com ' + tname + ' (' + this.turnLabel(q) + ')', done: false, target: tm ? { x: tm.x, z: tm.z } : gp, key: 'e-' + q.id, npc: tn });
       } else if (st !== 'available') talk('Fazer o encontro com ' + name + ' (' + this.encounterOf(q).questions.length + ' questões)', false, 'e-' + q.id);
       if (st === 'open') obj[obj.length - 1].locked = true;
       out.push({ id: q.id, title: q.title, giver: name, gpos: [gp.x, gp.z], desc: q.discover?.bark || '', kind: q.kind, objectives: obj, done: false, status: st });

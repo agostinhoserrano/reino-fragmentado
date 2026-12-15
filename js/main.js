@@ -1,44 +1,46 @@
 // O Reino Fragmentado 3D — orquestração: renderer, mundo, laço principal, estados e entrada.
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { GameState } from './quests.js';
-import { QuestEngine } from './quest-engine.js';
-import { Research } from './research.js';
-import { GameAudio } from './audio.js';
-import { Player, CLOAK_COLORS } from './player.js';
-import { preloadNpcGLB } from './lib/npc-glb.js';
-import { dl } from './lib/assets.js';
-import { GUARDIANS, guardianById, cartaUrl, retratoUrl } from './guardians.js';
-import { Collision } from './world/collision.js';
-import * as L from './world/layout.js';
-import * as T from './world/terrain.js';
-import { buildPort } from './world/port.js';
-import { buildForest } from './world/forest.js';
-import { createIsland, createCloudSea } from './world/islands.js';
-import { createBridges } from './world/bridges.js';
-import { buildAldeia } from './world/zones/aldeia.js';
-import { buildForja } from './world/zones/forja.js';
-import { buildLeste } from './world/zones/leste.js';
-import { ISLANDS, islandAt } from './world/island-shape.js';
-import { worldMaterials } from './lib/materials.js';
-import { createAtmosphere, MOODS } from './lib/atmosphere.js';
-import { timeUniform } from './lib/materials.js';
-import { fxUniforms, createDustMotes, createSmoke, createGlowPoints, createSeagulls, createBay, createShoreFoam, LanternLightPool, Burst } from './lib/fx.js';
-import { NPCManager, NPC_DEFS, renderBust, registerAskers } from './npc.js';
-import { CHARACTER_PRESETS } from './lib/characters.js';
-import { UI } from './ui.js';
-import { MapView, drawCompass } from './ui/map.js';
-import { createInteractions, FogOfWar } from './interact.js';
-import { Voice } from './voice.js';
-import { ZoneManager } from './world/zones/index.js';
-import { ZONES } from './data/content.js';
-import { smoothstep, clamp, lerp } from './lib/noise.js';
-import { DistanceCuller } from './lib/cull.js';
-import { initTouch, enterFullscreen, keepAudioAlive, isTouch } from './touch.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js?v=aed5dbba19';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js?v=aed5dbba19';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js?v=aed5dbba19';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js?v=aed5dbba19';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js?v=aed5dbba19';
+import { GameState } from './quests.js?v=aed5dbba19';
+import { QuestEngine } from './quest-engine.js?v=aed5dbba19';
+import { Research } from './research.js?v=aed5dbba19';
+import { GameAudio } from './audio.js?v=aed5dbba19';
+import { Player, CLOAK_COLORS } from './player.js?v=aed5dbba19';
+import { preloadNpcGLB } from './lib/npc-glb.js?v=aed5dbba19';
+import { dl } from './lib/assets.js?v=aed5dbba19';
+import { GUARDIANS, guardianById, cartaUrl, retratoUrl } from './guardians.js?v=aed5dbba19';
+import { Collision } from './world/collision.js?v=aed5dbba19';
+import * as L from './world/layout.js?v=aed5dbba19';
+import * as T from './world/terrain.js?v=aed5dbba19';
+import { buildPort } from './world/port.js?v=aed5dbba19';
+import { buildForest } from './world/forest.js?v=aed5dbba19';
+import { createIsland, createCloudSea } from './world/islands.js?v=aed5dbba19';
+import { ForestOcclusion } from './lib/forest-occlusion.js?v=aed5dbba19';
+import { createBridges } from './world/bridges.js?v=aed5dbba19';
+import { buildAldeia } from './world/zones/aldeia.js?v=aed5dbba19';
+import { buildForja } from './world/zones/forja.js?v=aed5dbba19';
+import { buildLeste } from './world/zones/leste.js?v=aed5dbba19';
+import { ISLANDS, islandAt } from './world/island-shape.js?v=aed5dbba19';
+import { worldMaterials } from './lib/materials.js?v=aed5dbba19';
+import { createAtmosphere, MOODS } from './lib/atmosphere.js?v=aed5dbba19';
+import { timeUniform } from './lib/materials.js?v=aed5dbba19';
+import { fxUniforms, createDustMotes, createSmoke, createGlowPoints, createSeagulls, createBay, createShoreFoam, LanternLightPool, Burst } from './lib/fx.js?v=aed5dbba19';
+import { NPCManager, NPC_DEFS, renderBust, registerAskers } from './npc.js?v=aed5dbba19';
+import { CHARACTER_PRESETS } from './lib/characters.js?v=aed5dbba19';
+import { UI } from './ui.js?v=aed5dbba19';
+import { MapView, drawCompass } from './ui/map.js?v=aed5dbba19';
+import { createInteractions, FogOfWar } from './interact.js?v=aed5dbba19';
+import { Voice } from './voice.js?v=aed5dbba19';
+import { ZoneManager } from './world/zones/index.js?v=aed5dbba19';
+import { ZONES } from './data/content.js?v=aed5dbba19';
+import { smoothstep, clamp, lerp } from './lib/noise.js?v=aed5dbba19';
+import { DistanceCuller, BigMeshCuller } from './lib/cull.js?v=aed5dbba19';
+import { initTouch, enterFullscreen, keepAudioAlive, isTouch } from './touch.js?v=aed5dbba19';
+import { createGuide } from './guide.js?v=aed5dbba19';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -52,7 +54,7 @@ let suspended = false;           // cinemática assume o renderer
 window.__preload = GUARDIANS.flatMap(g => [cartaUrl(g.id), retratoUrl(g.id)]).map(u => { const i = new Image(); i.decoding = 'async'; i.src = u; i.decode?.().catch(() => {}); return i; });
 let renderer, camera, scene, composer, bloom, handsPass, gradePass, atm, player, collision, port, forest, bay, npcs, interact, fog, mapView, zones, cloudSea, bridges, aldeia, forja, leste, islandMix = 0, forestRaw = 0;
 const islandBodies = {};
-let engine, culler, terrainMesh, voice, shotW = 0, shotNpc = null, dust, gulls, lanternPool, burst, forestF = 0, titleT = 0;
+let occl, portCull, guide, engine, culler, terrainMesh, voice, shotW = 0, shotNpc = null, dust, gulls, lanternPool, burst, forestF = 0, titleT = 0;
 const Q = {
   high: { pr: 1.5, shadow: 2, bloom: 1, veg: 1, tree: 1, samples: 2 },
   med: { pr: 1, shadow: 1, bloom: 1, veg: 0.6, tree: 0.75, samples: 0 },
@@ -175,7 +177,7 @@ async function build() {
   burst = new Burst(scene);
   zones = new ZoneManager(ZONES); zones.register('porto', port.group); zones.register('floresta', forest.group); zones.register('aldeia', aldeia.group); if (forja) zones.register('forja', forja.group); if (leste) for (const id of ['colinas', 'eclipse', 'castelo']) zones.register(id, leste[id].group);
 
-  player = new Player(camera, collision, audio);
+  player = new Player(camera, collision, audio); player.canopy = forest.occTrees;
   await progress(0.82, 'Chamando os moradores…');
   await preloadNpcGLB().catch(e => console.warn('NPC GLB indisponível, usando bonecos procedurais', e));
   npcs = new NPCManager(scene);
@@ -210,11 +212,18 @@ async function build() {
   if (touchMode) { touch = initTouch({ player, onInteract: doInteract, ui }); $('sens').previousElementSibling.textContent = 'Sensibilidade do toque'; }
   applyWorldState();
   culler = new DistanceCuller([port.group, forest.group, aldeia.group, ...(forja ? [forja.group] : []), ...(leste?.groups || []), ...scene.children.filter(c => c.name === 'collectibles')]);
+  portCull = new BigMeshCuller([port.group, forest.group, aldeia.group, ...(forja ? [forja.group] : []), ...(leste?.groups || []), bridges.group]);
+  occl = new ForestOcclusion(forest.occTrees);   // ilhas/pontes/zonas distantes atrás da mata densa não são desenhadas
+  for (const id in islandBodies) occl.add(islandBodies[id].group, 'set');
+  for (const h of bridges.group.children) occl.add(h, 'set');
+  for (const g of [aldeia.group, forja?.group, ...(leste?.groups || [])]) if (g) occl.add(g, 'and');
   await progress(1, 'Pronto');
 }
 
 function ctxInit() {
   const ctx = { voice, state, audio, ui, npcs, forest, port, scene, camera, player, renderer, fog, engine, collision, stations: [...aldeia.stations, ...(forja?.stations || []), ...(leste?.stations || [])], burst: pos => burst?.fire?.(pos) };
+  guide = createGuide({ scene, camera, player, state, engine, ui, npcs, zonesName: (x, z) => zones.nameAt(x, z), busy: () => suspended || mode !== 'play' || Boolean(document.querySelector('.cn-root')), getInteract: () => interact });
+  ctx.guide = guide;
   interact = createInteractions(ctx);
   ctx.interact = interact;
   engine.on('open', syncAskers); engine.on('done', syncAskers); state.on('progress', syncAskers); window.__syncAskers = syncAskers;
@@ -331,7 +340,9 @@ window.addEventListener('keydown', e => {
   if (mode !== 'play') return;
   if (e.code === 'KeyJ') { toggle('journal'); e.preventDefault(); return; }
   if (e.code === 'KeyM') { toggle('map'); e.preventDefault(); return; }
+  if (e.code === 'KeyH') { toggle('howto'); e.preventDefault(); return; }
   if (ui.isModal()) return;
+  if (e.code === 'KeyG' && !e.repeat) { guide?.toggleTrail(); return; }
   if (e.code === 'KeyE') { doInteract(); return; }
   const k = CODE[e.code]; if (k) { player.keys.add(k); e.preventDefault(); }
 });
@@ -407,15 +418,15 @@ async function newGame() {
 }
 function gotoCreation() {
   mode = 'creation'; showOnly('creation'); $('nick').value = '';
-  let chosen = null; const box = $('guardian-cards'), start = $('btn-start'); box.replaceChildren(); start.disabled = true;
-  const pick = g => { chosen = g; box.querySelectorAll('.gcard').forEach(b => { const on = b.dataset.id === g.id; b.classList.toggle('sel', on); b.setAttribute('aria-checked', on); }); start.disabled = false; audio.click(); $('guardian-trait').textContent = g.name + ': ' + g.trait; };
+  let chosen = null; const desc = g => g.name + ' (' + g.role + '): ' + g.trait, hintTxt = touchMode ? 'Toque em uma carta para ler sobre o Guardião e escolhê-lo.' : 'Passe o mouse sobre uma carta para ler sobre o Guardião; clique para escolher.'; const box = $('guardian-cards'), start = $('btn-start'); box.replaceChildren(); start.disabled = true;
+  const pick = g => { chosen = g; box.querySelectorAll('.gcard').forEach(b => { const on = b.dataset.id === g.id; b.classList.toggle('sel', on); b.setAttribute('aria-checked', on); }); start.disabled = false; audio.click(); $('guardian-trait').textContent = desc(g); };
   for (const g of GUARDIANS) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'gcard'; b.dataset.id = g.id; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
     b.innerHTML = '<img alt="Carta de ' + g.name + '" src="' + cartaUrl(g.id) + '"><span class="cap"><strong>' + g.name + '</strong><em>' + g.role + '</em></span>';
-    b.onclick = () => pick(g); b.onmouseenter = b.onfocus = () => { $('guardian-trait').textContent = g.name + ': ' + g.trait; }; box.append(b);
+    b.onclick = () => pick(g); b.onmouseenter = b.onfocus = () => { $('guardian-trait').textContent = desc(g); }; box.append(b);
   }
-  box.onmouseleave = () => { $('guardian-trait').textContent = chosen ? chosen.name + ': ' + chosen.trait : touchMode ? 'Toque em uma carta.' : 'Passe o mouse sobre uma carta.'; };
-  $('guardian-trait').textContent = touchMode ? 'Toque em uma carta.' : 'Passe o mouse sobre uma carta.';
+  box.onmouseleave = () => { $('guardian-trait').textContent = chosen ? desc(chosen) : hintTxt; };
+  $('guardian-trait').textContent = hintTxt;
   start.onclick = () => {
     if (!chosen) return;
     const nick = ($('nick').value.trim() || chosen.name).slice(0, 18);
@@ -454,6 +465,7 @@ $('btn-new').onclick = e => { e.stopPropagation(); newGame(); };
 $('btn-continue').onclick = async e => { e.stopPropagation(); enterFullscreen(); await startAudio(); audio.click(); state.load(); fog = Object.assign(fog, new FogOfWar(state.s.fog)); applyWorldState(); startPlay(); };
 $('title').addEventListener('click', async () => { await startAudio(); });
 $('btn-resume').onclick = () => ui.closeModal();
+$('btn-howto').onclick = () => ui.openModal('howto');
 $('btn-finale').onclick = async () => { ui.closeModal(true); await startAudio(); await playEnding(true); };
 $('btn-prologue').onclick = async () => { ui.closeModal(true); const prev = mode; mode = 'prologue'; await startAudio(); await runPrologue(); mode = 'play'; ui.hud(true); requestLock(); };
 $('btn-title').onclick = () => { ui.closeModal(true); ui.setModal(null); state.save(); gotoTitle(); };
@@ -465,7 +477,17 @@ $('btn-title').onclick = () => { ui.closeModal(true); ui.setModal(null); state.s
   $('btn-csv-clear').onclick = () => { if (Research.count() && confirm('Apagar o registro de pesquisa deste navegador? Exporte o CSV antes.')) { Research.clear(); sync(); } };
   new MutationObserver(() => { if (!$('pause').hidden) sync(); }).observe($('pause'), { attributes: true, attributeFilter: ['hidden'] });
 }
-$('btn-reset').onclick = () => { if (confirm('Apagar todo o progresso salvo?')) { state.reset(); location.reload(); } };
+{ // "Apagar progresso" sempre pede confirmação dentro do menu
+  const ask = $('reset-ask'), first = $('btn-reset'), closeAsk = () => { ask.hidden = true; first.hidden = false; };
+  first.onclick = () => { first.hidden = true; ask.hidden = false; $('btn-reset-no').focus(); };
+  $('btn-reset-no').onclick = closeAsk; $('btn-reset-yes').onclick = () => { state.reset(); location.reload(); };
+  new MutationObserver(() => { if ($('pause').hidden) closeAsk(); }).observe($('pause'), { attributes: true, attributeFilter: ['hidden'] });
+}
+{ // Texto maior (+20%): diálogos, questões, rastreador e avisos; salvo no navegador
+  const apply = on => { document.body.classList.toggle('bigtext', on); document.querySelectorAll('#textsize [data-ts]').forEach(b => b.classList.toggle('on', (b.dataset.ts === '1') === on)); };
+  let on = false; try { on = localStorage.getItem('reino3d-textomaior') === '1'; } catch {} apply(on);
+  document.querySelectorAll('#textsize [data-ts]').forEach(b => b.onclick = () => { const v = b.dataset.ts === '1'; apply(v); try { localStorage.setItem('reino3d-textomaior', v ? '1' : '0'); } catch {} });
+}
 document.querySelectorAll('#quality [data-q]').forEach(b => b.onclick = () => applyQuality(b.dataset.q, true));
 for (const [id, kind] of [['vol-music', 'music'], ['vol-amb', 'amb'], ['vol-sfx', 'sfx']]) $(id).oninput = e => audio.setVolume(kind, +e.target.value / 100);
 $('sens').oninput = e => { player.lookSens = 0.0012 + (+e.target.value / 100) * 0.0022; };
@@ -521,7 +543,7 @@ function worldMood(fp, dt) {
 }
 function frame(now) {
   requestAnimationFrame(frame);
-  if (suspended || !renderer) { last = now; return; }
+  if (suspended || !renderer) { guide?.hide(); last = now; return; }
   const raw = now - last, dt = Math.max(0, Math.min(0.05, raw / 1000)); last = now; clock.t += dt; const t = clock.t;
   timeUniform.value = t;
   const play = mode === 'play';
@@ -540,7 +562,7 @@ function frame(now) {
   atm.setZone(forestF); atm.update(dt, fp, camera);
   cloudSea.userData.update(camera.position, atm.fog);
   fxUniforms.uCam.value.copy(camera.position); fxUniforms.uForest.value = forestF; gradePass.uniforms.uForest.value = forestF;
-  zones.update(camera.position); terrainMesh.userData.update(camera.position); culler?.update(camera.position);
+  zones.update(camera.position); terrainMesh.userData.update(camera.position); culler?.update(camera.position); if (play && occl) occl.update(camera.position, T.terrainHeight(camera.position.x, camera.position.z)); else occl?.update(camera.position, -1e3, 1); portCull?.update(camera, play && camera.position.z < -32);
   port.update(t); port.barrier.uniforms.uTime.value = t;
   if (gateAnim > 0 && gateAnim < 1) { gateAnim = Math.min(1, gateAnim + dt * 0.6); port.barrier.uniforms.uOpen.value = gateAnim; }
   forest.update(t, dt, camera, forestRaw);
@@ -557,6 +579,7 @@ function frame(now) {
     const it = ui.isModal() ? null : interact.current();
     if (it) ui.prompt(it.label(), it.sub?.() || ''); else ui.prompt(null);
     touch?.update(!ui.isModal(), it);
+    guide?.update(dt, { play: true });
     hudAcc += dt;
     if (hudAcc > 0.08) {
       hudAcc = 0;
@@ -572,7 +595,7 @@ function frame(now) {
     audio.setZone(1 - forestRaw, forestRaw, clamp(1 - dFount / 22, 0, 1), clamp(1 - Math.hypot(player.pos.x - L.LAGOON.x, player.pos.z - L.LAGOON.z) / 30, 0, 1));
     audio.tick();
     if (ui.modal === 'map' && Math.floor(t * 4) !== Math.floor((t - dt) * 4)) drawMap();
-  } else { audio.tick?.(); touch?.update(false); }
+  } else { audio.tick?.(); touch?.update(false); guide?.update(dt, { play: false }); }
   // sombras: atualiza a cada N quadros (alta: 2, média: 3)
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = (frameNo++ % (quality === 'high' ? 2 : 3)) === 0;
@@ -584,8 +607,8 @@ function frame(now) {
 // ---------- debug / testes ----------
 window.__reino = {
   get state() { return state; }, get player() { return player; }, get ui() { return ui; }, get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; },
-  get quality() { return quality; }, get autoQ() { return autoQ; },
-  get interact() { return interact; }, get collision() { return collision; }, syncAskers: () => { syncAskers(); spawnAskers(true); }, get engine() { return engine; }, research: Research, get mode() { return mode; }, get npcs() { return npcs; }, get forest() { return forest; }, get port() { return port; }, get aldeia() { return aldeia; }, get forja() { return forja; }, get leste() { return leste; }, get bridges() { return bridges; }, get atm() { return atm; }, get zones() { return zones; }, ISLANDS, get collision() { return collision; }, get culler() { return culler; }, T, L,
+  get occl() { return occl; }, get quality() { return quality; }, get autoQ() { return autoQ; },
+  get interact() { return interact; }, get guide() { return guide; }, get collision() { return collision; }, syncAskers: () => { syncAskers(); spawnAskers(true); }, get engine() { return engine; }, research: Research, get mode() { return mode; }, get npcs() { return npcs; }, get forest() { return forest; }, get port() { return port; }, get aldeia() { return aldeia; }, get forja() { return forja; }, get leste() { return leste; }, get bridges() { return bridges; }, get atm() { return atm; }, get zones() { return zones; }, ISLANDS, get collision() { return collision; }, get culler() { return culler; }, T, L,
   /** Mede UM quadro, por passe (sombra, mundo, reflexo aninhado, mãos, pós-processamento). Não depende de fps. */
   measure() {
     const R = renderer, rec = [], origR = R.render.bind(R), sm = R.shadowMap, origS = sm.render.bind(sm); let depth = 0;
@@ -595,7 +618,7 @@ window.__reino = {
     sm.needsUpdate = true; sm.autoUpdate = false;
     // sincroniza a cena com a pose atual (o laço pode estar lento demais para ter atualizado)
     player.update(0.016, true); worldMood(player.pos, 0.5); atm.setZone(forestF); atm.update(0.016, player.pos, camera); cloudSea.userData.update(camera.position, atm.fog);
-    zones.update(camera.position); terrainMesh.userData.update(camera.position); culler?.update(camera.position, 1); forest.update(clock.t, 0.016, camera, forestRaw); if (aldeia.group.visible) aldeia.update(clock.t, 0.016, camera); if (forja?.group.visible) forja.update(clock.t, 0.016, camera); leste?.update(clock.t, 0.016, camera); camera.updateMatrixWorld(true);
+    zones.update(camera.position); terrainMesh.userData.update(camera.position); culler?.update(camera.position, 1); occl?.update(camera.position, T.terrainHeight(camera.position.x, camera.position.z), 1); portCull?.update(camera, camera.position.z < -32); forest.update(clock.t, 0.016, camera, forestRaw); if (aldeia.group.visible) aldeia.update(clock.t, 0.016, camera); if (forja?.group.visible) forja.update(clock.t, 0.016, camera); leste?.update(clock.t, 0.016, camera); camera.updateMatrixWorld(true);
     composer.render(0.016);
     R.render = origR; sm.render = origS; R.info.autoReset = prevReset;
     const tot = rec.filter(r => !r.pass.includes('aninhado') || true).reduce((a, r) => ({ calls: a.calls + (r.pass.endsWith('(aninhado)') ? 0 : r.calls), tris: a.tris + (r.pass.endsWith('(aninhado)') ? 0 : r.tris) }), { calls: 0, tris: 0 });
@@ -611,7 +634,7 @@ window.__reino = {
   /** Vitrine de NPCs (depuração/prints): coloca o preset à frente do jogador. */
   showNpc(preset, dist = 2.6, side = 0, name = preset) { const id = '_show_' + preset; if (npcs.byId[id]) return npcs.byId[id]; const fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw), x = player.pos.x + fx * dist - fz * side, z = player.pos.z + fz * dist + fx * side; return npcs.add({ id, preset, role: 'resident' }, { x, z }, player.yaw + Math.PI, { name, title: '' }); },
   async glbTest(name = 'Peasant') {
-    const A = await import('./lib/assets.js');
+    const A = await import('./lib/assets.js?v=aed5dbba19');
     const c = await A.buildGLBCharacter({ sex: 'Male', outfit: name, hair: 'Hair_SimpleParted', height: 1.8 });
     if (!c) return 'falhou'; c.group.position.set(player.pos.x - Math.sin(player.yaw) * 2.5, player.pos.y, player.pos.z - Math.cos(player.yaw) * 2.5); c.group.rotation.y = player.yaw; scene.add(c.group);
     (window.__glb ||= []).push(c); c.play('talk'); return 'ok';

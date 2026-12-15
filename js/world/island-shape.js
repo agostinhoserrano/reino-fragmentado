@@ -3,7 +3,7 @@
 // estações/prédios (`pads`), trilhas de terra (`paths`) e riacho (`stream`). Fora do contorno não há chão (vazio: o jogador não anda).
 // Convenção do mundo: +x leste, -z norte. Centros e limites vêm de js/data/mundo-aberto.js (docs/MUNDO_ABERTO.md §2.1).
 import * as THREE from 'three';
-import { fbm, smoothstep, lerp, clamp, distToPolyline } from '../lib/noise.js';
+import { fbm, smoothstep, lerp, clamp, distToPolyline } from '../lib/noise.js?v=aed5dbba19';
 
 /** Altura do mar de nuvens (plano opaco sob todas as ilhas). */
 export const CLOUD_SEA_Y = -26;

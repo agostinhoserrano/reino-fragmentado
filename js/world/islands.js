@@ -1,11 +1,11 @@
 // Malhas das ilhas flutuantes: topo (grade polar com a mesma função de altura da colisão), borda de rocha e ponta inferior em estratos,
 // cascatas que caem das bordas, rochas flutuantes e o mar de nuvens. Uma chamada de desenho por ilha (corpo) + uma pelas cascatas.
 import * as THREE from 'three';
-import { mulberry32, fbm, smoothstep, lerp } from '../lib/noise.js';
-import { worldMaterials, timeUniform } from '../lib/materials.js';
-import { GeoBatch, M4 } from '../lib/builders.js';
-import { rockGeometry } from '../lib/builders.js';
-import { ISLANDS, CLOUD_SEA_Y, outline, rimPoint, islandHeight, islandColor, rockColor, qOf } from './island-shape.js';
+import { mulberry32, fbm, smoothstep, lerp } from '../lib/noise.js?v=aed5dbba19';
+import { worldMaterials, timeUniform } from '../lib/materials.js?v=aed5dbba19';
+import { GeoBatch, M4 } from '../lib/builders.js?v=aed5dbba19';
+import { rockGeometry } from '../lib/builders.js?v=aed5dbba19';
+import { ISLANDS, CLOUD_SEA_Y, outline, rimPoint, islandHeight, islandColor, rockColor, qOf } from './island-shape.js?v=aed5dbba19';
 
 const S = 156, NR = 42, NU = 19;
 

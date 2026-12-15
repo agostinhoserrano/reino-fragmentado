@@ -1,9 +1,9 @@
 // Jogador em primeira pessoa: mouse look, WASD, corrida, pulo, colisão, balanço de câmera e mãos/antebraços.
 import * as THREE from 'three';
-import { groundY, streetWeight, slopeAt } from './world/terrain.js';
-import * as L from './world/layout.js';
-import { buildFPArm } from './lib/characters.js';
-import { clamp, lerp } from './lib/noise.js';
+import { groundY, streetWeight, slopeAt } from './world/terrain.js?v=aed5dbba19';
+import * as L from './world/layout.js?v=aed5dbba19';
+import { buildFPArm } from './lib/characters.js?v=aed5dbba19';
+import { clamp, lerp } from './lib/noise.js?v=aed5dbba19';
 
 export const CLOAK_COLORS = [
   { id: 'carmim', name: 'Carmim', color: '#b8372f' }, { id: 'azul', name: 'Azul-mar', color: '#2d6fb0' }, { id: 'verde', name: 'Verde-musgo', color: '#3f8a4a' },
@@ -19,7 +19,8 @@ export class Player {
     this.touch = { mx: 0, mz: 0, lx: 0, ly: 0 };
     this.vel = new THREE.Vector2(); this.bob = 0; this.eyeY = 1.7; this.speed = 0; this.running = false;
     this.enabled = false; this.lastStepPhase = 0; this.surface = 'grass'; this.checkpoint = new THREE.Vector3(0, 0, 70);
-    this.radius = 0.42; this.lookSens = 0.0022; this.invertY = false;
+    this.radius = 0.5; this.lookSens = 0.0022; this.invertY = false;   // raio > 6x o near plane da câmera (0.08): colado numa parede/casco a câmera não a atravessa
+    this.canopy = null; this._canopyGrid = null; this._duck = 0; this._wet = 0;   // canopy: árvores [x, z, escala, y] (main.js passa forest.occTrees)
     this.handsScene = new THREE.Scene(); this.handsRoot = new THREE.Group(); this.handsScene.add(this.handsRoot);
     this.handsRoot.matrixAutoUpdate = false;
     this.handsScene.add(new THREE.HemisphereLight('#bcd0ff', '#d9a066', 1.5));
@@ -119,6 +120,7 @@ export class Player {
     else if (this.canStand(this.pos.x, nz, feet, air)) { this.pos.z = nz; this.vel.x *= 0.3; }
     else { this.vel.x *= 0.2; this.vel.y *= 0.2; }
     if (this.collision.resolve(this.pos, this.radius, this.pos.y)) { /* empurrado para fora */ }
+    if (!Number.isFinite(this.pos.x + this.pos.y + this.pos.z)) { this.pos.copy(this.checkpoint); this.pos.y = groundY(this.pos.x, this.pos.z); this.vel.set(0, 0); this.vy = 0; }   // rede de segurança: nunca deixa a câmera virar NaN (tela preta)
     // limites do mundo
     this.pos.x = clamp(this.pos.x, L.WORLD.minX + 10, L.WORLD.maxX - 10); this.pos.z = clamp(this.pos.z, L.WORLD.minZ + 40, L.WORLD.maxZ - 20);
 
@@ -155,7 +157,15 @@ export class Player {
     this.eyeY = lerp(this.eyeY, targetEye, clamp(dt * 18, 0, 1));
     const roll = Math.sin(this.bob) * (moving ? 0.006 : 0) + (this.running ? -fx * 0.02 : -fx * 0.008);
 
-    this.camera.position.set(this.pos.x, this.pos.y + this.eyeY, this.pos.z);
+    // preso na água funda (teleporte/queda em local sem saída): leva para a terra seca mais próxima
+    if (this.onGround && groundY(this.pos.x, this.pos.z) < -0.7) {
+      this._wet += dt;
+      if (this._wet > 0.8) { this._wet = 0; this._toDryLand(); }
+    } else this._wet = 0;
+    // copa baixa (encosta acima da árvore): a câmera abaixa sob os galhos em vez de atravessar as folhas (tela amarela/verde)
+    const duckTarget = this._canopyDuck(this.pos.y + this.eyeY);
+    this._duck = lerp(this._duck, duckTarget, clamp(dt * 14, 0, 1));
+    this.camera.position.set(this.pos.x, this.pos.y + this.eyeY - this._duck, this.pos.z);
     this.camera.rotation.order = 'YXZ';
     this.camera.rotation.set(this.pitch + Math.sin(this.bob * 2) * (moving ? 0.0035 : 0), this.yaw, roll + (Math.random() - 0.5) * 0.02 * this.shake);
     this.camera.updateMatrixWorld(true);
@@ -163,6 +173,36 @@ export class Player {
   }
 
   reachNow() { this.reach = 1; }
+
+  /** Quanto abaixar o olho (m) para ficar sob a copa das árvores próximas. Copa: base ~2.3*escala acima do chão, raio ~2.4*escala. */
+  _canopyDuck(eyeAbs) {
+    const trees = this.canopy; if (!trees || !trees.length) return 0;
+    if (!this._canopyGrid || this._canopyGrid.src !== trees) {
+      const m = new Map(); for (const t of trees) { const k = Math.floor(t[0] / 8) * 100003 + Math.floor(t[1] / 8); (m.get(k) || m.set(k, []).get(k)).push(t); }
+      this._canopyGrid = { src: trees, m };
+    }
+    const px = this.pos.x, pz = this.pos.z, cx = Math.floor(px / 8), cz = Math.floor(pz / 8); let allowed = 1e9;
+    for (let i = cx - 1; i <= cx + 1; i++) for (let j = cz - 1; j <= cz + 1; j++) {
+      const l = this._canopyGrid.m.get(i * 100003 + j); if (!l) continue;
+      for (const t of l) {
+        const sc = t[2], rho = Math.hypot(px - t[0], pz - t[1]), full = 2.0 * sc, edge = 2.9 * sc; if (rho >= edge) continue;
+        const under = t[3] - 0.25 + 2.3 * sc - 0.3;                       // folga p/ near plane + inclinação do olhar
+        const w = rho <= full ? 1 : 1 - (rho - full) / (edge - full);      // entra/sai suave nas bordas da copa
+        allowed = Math.min(allowed, lerp(1e9, under, w * w * (3 - 2 * w)));
+      }
+    }
+    if (allowed >= 1e8) return 0;
+    return clamp(eyeAbs - Math.max(allowed, this.pos.y + 0.95), 0, 0.8);
+  }
+
+  /** Procura o ponto seco (chão >= 0.2 m, livre de obstáculos) mais próximo em anéis crescentes; se não achar, volta ao checkpoint. */
+  _toDryLand() {
+    for (let r = 1; r <= 16; r += 1) for (let k = 0; k < 20; k++) {
+      const a = k / 20 * Math.PI * 2, x = this.pos.x + Math.sin(a) * r, z = this.pos.z + Math.cos(a) * r;
+      if (groundY(x, z) >= 0.2 && !this.collision.inside(x, z, this.radius)) { this.pos.set(x, groundY(x, z), z); this.vy = 0; this.vel.set(0, 0); this.onGround = true; return; }
+    }
+    this.pos.copy(this.checkpoint); this.pos.y = groundY(this.pos.x, this.pos.z);
+  }
 
   _animateHands(dt, moving) {
     const t = performance.now() / 1000;

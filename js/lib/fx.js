@@ -1,8 +1,8 @@
 // Efeitos: partículas (poeira, vagalumes, fumaça, brilhos), gaivotas, água, raios de sol, luz do farol, fogos de nível.
 import * as THREE from 'three';
-import * as TX from './textures.js';
-import { mulberry32, lerp } from './noise.js';
-import { timeUniform } from './materials.js';
+import * as TX from './textures.js?v=aed5dbba19';
+import { mulberry32, lerp } from './noise.js?v=aed5dbba19';
+import { timeUniform } from './materials.js?v=aed5dbba19';
 
 export const fxUniforms = {
   uTime: timeUniform,

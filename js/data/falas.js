@@ -49,6 +49,7 @@ export const IDLE_LINES = {
   borin: 'A forja nunca esfria. Antes de martelar, confiro tudo no mesmo metro: barras que parecem diferentes às vezes são a mesma medida.',
   aprendiz: 'Estou aprendendo a ler as etiquetas das barras. Mestre Borin diz que o nome na etiqueta não é a medida: a medida é o que cabe na régua.',
   ferreiros: 'A Passagem só reabre depois da inspeção do plano. Cada trecho precisa caber no desenho, sem sobra nem falta.',
+  mensageiro: 'Levo mapas de um lado a outro da trilha. Quando dois registros parecem diferentes, eu confiro se marcam o mesmo lugar antes de reescrever qualquer placa.',
   trabalhador: 'No depósito, cada saco tem um lugar e cada anotação precisa ser entendida por quem vier depois de mim.',
   aldren: 'O Arquivo do Cais continua aberto. A pergunta que cada Guardião registra fica guardada para ser retomada mais adiante.',
   ines: 'O mercado segue aberto. Antes de dizer "metade", eu sempre pergunto: metade de quê?',

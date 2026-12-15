@@ -1,9 +1,9 @@
 // Vegetação estilizada: árvores fofas, pinheiros, grama, samambaias, flores, pedras (InstancedMesh em blocos).
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { mulberry32, fbm, lerp, smoothstep } from './noise.js';
-import { worldMaterials } from './materials.js';
-import { rockGeometry } from './builders.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js?v=aed5dbba19';
+import { mulberry32, fbm, lerp, smoothstep } from './noise.js?v=aed5dbba19';
+import { worldMaterials } from './materials.js?v=aed5dbba19';
+import { rockGeometry } from './builders.js?v=aed5dbba19';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
 

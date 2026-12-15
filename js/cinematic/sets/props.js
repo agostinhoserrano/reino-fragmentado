@@ -1,9 +1,9 @@
 // Shared small props for the interior and vignette sets (vertex-coloured Kits).
 import * as THREE from 'three';
-import { P } from '../palette.js';
-import { TEX, SPR, paintMap } from '../textures.js';
-import { Kit, GEO, mat, track, rng, canvasTex } from '../util.js';
-import { spriteOf } from '../vfx.js';
+import { P } from '../palette.js?v=aed5dbba19';
+import { TEX, SPR, paintMap } from '../textures.js?v=aed5dbba19';
+import { Kit, GEO, mat, track, rng, canvasTex } from '../util.js?v=aed5dbba19';
+import { spriteOf } from '../vfx.js?v=aed5dbba19';
 
 export const VM = () => mat('lambert', '#ffffff', {});
 export const GM = () => mat('std', P.gold, { rough: 0.35, metal: 0.6, vc: true });

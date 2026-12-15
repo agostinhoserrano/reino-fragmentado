@@ -1,12 +1,12 @@
 // Porto dos Ventos: casas, praça com fonte, mercado, cais, barcos, farol, bandeiras, escadaria e portão da floresta.
 import * as THREE from 'three';
-import { GeoBatch, buildHouse, boxGeo, cylGeo, latheGeo, M4, hdr, addLanternPost, addBarrel, addCrate, addSack, addBasketOf, buildStall, buildBoat, signMesh } from '../lib/builders.js';
-import { worldMaterials, stylize } from '../lib/materials.js';
-import * as TX from '../lib/textures.js';
-import { mulberry32, smoothstep } from '../lib/noise.js';
-import * as L from './layout.js';
-import { terrainHeight, groundY, stairStepY } from './terrain.js';
-import { createFountainJets, createLighthouseBeam } from '../lib/fx.js';
+import { GeoBatch, buildHouse, boxGeo, cylGeo, latheGeo, M4, hdr, addLanternPost, addBarrel, addCrate, addSack, addBasketOf, buildStall, buildBoat, signMesh } from '../lib/builders.js?v=aed5dbba19';
+import { worldMaterials, stylize } from '../lib/materials.js?v=aed5dbba19';
+import * as TX from '../lib/textures.js?v=aed5dbba19';
+import { mulberry32, smoothstep } from '../lib/noise.js?v=aed5dbba19';
+import * as L from './layout.js?v=aed5dbba19';
+import { terrainHeight, groundY, stairStepY } from './terrain.js?v=aed5dbba19';
+import { createFountainJets, createLighthouseBeam } from '../lib/fx.js?v=aed5dbba19';
 
 function ribbonGeometry(pts, width, heightFn, tile = 3.5) {
   // faixa de calçamento seguindo a polilinha (amostrada a cada ~2 m)
@@ -243,6 +243,7 @@ export function buildPort({ collision, scene }) {
     const b = buildBoat({ color: d.color, sail: d.sail, flag: d.flag, length: d.len, seed: i + 1 });
     b.position.set(d.x, 0, d.z); b.rotation.y = d.ry; b.userData.base = { x: d.x, z: d.z, ry: d.ry };
     group.add(b); boats.push(b);
+    if (d.z < 100) collision.addOBB({ cx: d.x, cz: d.z, hw: d.len / 2 * 0.95, hd: 0.6, rot: d.ry, h: 6 });   // barcos atracados: casco, mastro e vela sólidos (a câmera não entra neles)
   });
   animated.push(t => boats.forEach((b, i) => {
     b.position.y = -0.12 + Math.sin(t * 0.9 + i * 1.7) * 0.11;
@@ -255,8 +256,9 @@ export function buildPort({ collision, scene }) {
   const lhY = terrainHeight(LH.x, LH.z);
   // rochedo-base
   for (let i = 0; i < 9; i++) {
-    const a = i / 9 * Math.PI * 2, r = 4.6 + rnd() * 1.6;
-    batch.add('stone', new THREE.IcosahedronGeometry(1.8 + rnd() * 1.2, 1), M4(LH.x + Math.cos(a) * r, lhY + 0.2, LH.z + Math.sin(a) * r, rnd() * 3, rnd() * 3, 0, 1.2, 0.8, 1), '#a4927a', { jitter: 0.1 });
+    const a = i / 9 * Math.PI * 2, r = 4.6 + rnd() * 1.6, rr = 1.8 + rnd() * 1.2;
+    batch.add('stone', new THREE.IcosahedronGeometry(rr, 1), M4(LH.x + Math.cos(a) * r, lhY + 0.2, LH.z + Math.sin(a) * r, rnd() * 3, rnd() * 3, 0, 1.2, 0.8, 1), '#a4927a', { jitter: 0.1 });
+    collision.addCircle({ x: LH.x + Math.cos(a) * r, z: LH.z + Math.sin(a) * r, r: rr * 1.1 });   // rochedos da base do farol sólidos (a câmera não entra neles)
   }
   batch.add('stone', cylGeo(5.1, 6.2, 2.4, 12, 3), M4(LH.x, lhY + 0.9, LH.z), '#bfae93', { jitter: 0.06 });
   const lhH = 24;

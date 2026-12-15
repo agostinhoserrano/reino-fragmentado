@@ -1,9 +1,9 @@
 // Mapa pintado (pré-renderizado de cima), minimapa girante e bússola.
-import { groundY as terrainHeight, pathWeight, streetWeight } from '../world/terrain.js';
-import { islandAt, qOf, islandColor, ISLANDS } from '../world/island-shape.js';
-import { ZONES } from '../data/content.js';
-import { BRIDGES } from '../world/bridges.js';
-import * as L from '../world/layout.js';
+import { groundY as terrainHeight, pathWeight, streetWeight } from '../world/terrain.js?v=aed5dbba19';
+import { islandAt, qOf, islandColor, ISLANDS } from '../world/island-shape.js?v=aed5dbba19';
+import { ZONES } from '../data/content.js?v=aed5dbba19';
+import { BRIDGES } from '../world/bridges.js?v=aed5dbba19';
+import * as L from '../world/layout.js?v=aed5dbba19';
 
 export const MAP = { x0: -140, z0: -432, x1: 440, z1: 112, s: 2 };
 const W = (MAP.x1 - MAP.x0) * MAP.s, H = (MAP.z1 - MAP.z0) * MAP.s;
@@ -67,6 +67,21 @@ export class MapView {
       ctx.beginPath(); br.pts.forEach((p, i) => { const [mx, my] = toMap(p[0], p[1]); i ? ctx.lineTo(mx, my) : ctx.moveTo(mx, my); }); ctx.stroke();
       ctx.strokeStyle = '#3a2208'; ctx.lineWidth = 1.5; ctx.stroke();
     }
+    // planta do Castelo da Aurora (salão do pacto, torres, muralha baixa e pátio): o minimapa não fica um bloco verde vazio
+    if (ZONES.some(z => z.id === 'castelo' && z.built)) {
+      ctx.lineJoin = 'round';
+      const rect = (cx, cz, w, d, fill, line = '#3a2208') => { const [a, b] = toMap(cx - w / 2, cz - d / 2); ctx.fillStyle = fill; ctx.fillRect(a, b, w * MAP.s, d * MAP.s); ctx.strokeStyle = line; ctx.lineWidth = 3; ctx.strokeRect(a, b, w * MAP.s, d * MAP.s); };
+      const disc = (x, z, r, fill) => { const [a, b] = toMap(x, z); ctx.fillStyle = fill; ctx.strokeStyle = '#3a2208'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(a, b, r * MAP.s, 0, 7); ctx.fill(); ctx.stroke(); };
+      const path = (pts, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w * MAP.s; ctx.lineCap = 'round'; ctx.beginPath(); pts.forEach((p, i) => { const [a, b] = toMap(p[0], p[1]); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); ctx.stroke(); };
+      path([[207, -92], [190, -103], [176, -113], [165, -124], [165, -150], [165, -178]], 5, '#f1e2ba');
+      disc(165, -114, 17, 'rgba(247,240,220,.85)'); disc(165, -114, 4.6, '#7ec8d8');
+      for (const [x0, x1] of [[128, 160], [170, 202]]) rect((x0 + x1) / 2, -210, x1 - x0, 1.8, '#f7f0dc');
+      rect(165, -152, 24, 17, 'rgba(240,226,190,.95)');                       // salão do pacto: paredes norte/leste/oeste, colunata ao sul
+      ctx.strokeStyle = '#3a2208'; ctx.lineWidth = 7; { const [a, b] = toMap(153, -152 - 8.5), [c, d] = toMap(177, -152 + 8.5); ctx.strokeRect(a, b, c - a, d - b); }
+      ctx.fillStyle = '#f0c14a'; for (let k = 0; k < 5; k++) { const [a, b] = toMap(153 + 1.6 + k * 5.2, -143.5); ctx.beginPath(); ctx.arc(a, b, 4, 0, 7); ctx.fill(); }
+      rect(165, -152, 7.6, 2, '#2a4a9a');                                       // mesa do pacto
+      for (const [x, z, r, c] of [[124, -118, 3.4, '#2f8f8a'], [206, -118, 3.4, '#e3b43c'], [124, -190, 3.6, '#e3b43c'], [206, -190, 3.6, '#2f8f8a'], [143, -140, 2.6, '#e3b43c'], [187, -140, 2.6, '#2f8f8a'], [165, -204, 3.4, '#2f8f8a']]) disc(x, z, r, c);
+    }
     void ISLANDS;
     this.ready = true;
   }
@@ -97,7 +112,8 @@ export class MapView {
       const d = Math.hypot(pxs, pys), maxR = w / 2 - 20;
       const k = d > maxR ? maxR / d : 1;
       ctx.save(); ctx.translate(pxs * k, pys * k);
-      ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#3a2208'; ctx.lineWidth = 3;
+      ctx.fillStyle = wp.guide ? '#fff0b0' : '#ffd24a'; ctx.strokeStyle = '#3a2208'; ctx.lineWidth = 3;
+      if (wp.guide) { ctx.shadowColor = '#ffb030'; ctx.shadowBlur = 14; ctx.scale(1.4, 1.4); }
       ctx.rotate(Math.PI / 4); ctx.fillRect(-8, -8, 16, 16); ctx.strokeRect(-8, -8, 16, 16); ctx.restore();
     }
     // jogador (seta)
@@ -115,7 +131,15 @@ export class MapView {
     const [mx, my] = toMap(px, pz);
     if (fog) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(fog.paint(), 0, 0, W, H); }
     ctx.font = 'bold 24px Cinzel,serif'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-    const label = (t, x, z, col = '#fff2c0', size = 22) => { if (fog && !fog.has(x, z)) return; const [ax, ay] = toMap(x, z); ctx.font = `bold ${size}px Cinzel,serif`; ctx.lineWidth = 6; ctx.strokeStyle = '#2a1708'; ctx.strokeText(t, ax, ay); ctx.fillStyle = col; ctx.fillText(t, ax, ay); };
+    // rótulos: coletados, ordenados por tamanho (títulos primeiro) e posicionados sem sobreposição; a estrela do destino reserva o seu espaço
+    const guide = waypoints.find(w => w.guide), placed = [], pend = [];
+    const hit = (b, o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1];
+    if (guide) { const [gx, gy] = toMap(guide.x, guide.z), gl = guide.label || 'Seu destino'; ctx.font = 'bold 37px Cinzel,serif'; const gw = ctx.measureText(gl).width / 2 + 10; placed.push([gx - 44, gy - 44, gx + 44, gy + 44], [gx - gw, gy - 100, gx + gw, gy - 50]); }
+    const label = (t, x, z, col = '#fff2c0', size = 22) => {
+      const near = guide && Math.hypot(guide.x - x, guide.z - z) < 110;   // região ainda não visitada: só o destino atual mostra o nome
+      if (fog && !fog.has(x, z) && !(near && size >= 28)) return;
+      pend.push({ t, x, z, col, size });
+    };
     label('Porto dos Ventos', 0, 66, '#fff2c0', 30); label('Floresta dos Marcos', 0, -60, '#e6ffc0', 30);
     label('Lagoa', L.LAGOON.x, L.LAGOON.z - 2, '#d8f6ff', 18); label('Ravina', 28, L.RAVINE.z + 3, '#e8d8e8', 18); label('Farol', 101, 82, '#fff2c0', 18);
     label('Arquivo', -58, 0, '#fff', 15); label('Padaria', 56, 14, '#fff', 15); label('Oficina', 60, -14, '#fff', 15); label('Mercado', -53, 36, '#fff', 15); label('Fonte', 0, 26, '#fff', 15);
@@ -130,8 +154,20 @@ export class MapView {
       label('Fortaleza do Eclipse', 320, 90, '#d8c0ff', 28); label('Pátio', 320, 14, '#fff', 13); label('Alto da Fortaleza', 320, 52, '#fff', 12); label('Ponte da Aurora', 244, -30, '#ffe08a', 13);
       label('Castelo da Aurora', 165, -225, '#fff2c0', 28); label('Pátio dos representantes', 165, -106, '#fff', 12); label('Salão do pacto', 165, -141, '#fff', 13); label('Arquivo', 138, -158, '#fff', 12);
     }
+    pend.map((p, i) => [p, i]).sort((a, b) => b[0].size - a[0].size || a[1] - b[1]).forEach(([p]) => {
+      const [ax, ay] = toMap(p.x, p.z); ctx.font = `bold ${p.size}px Cinzel,serif`; const hw = ctx.measureText(p.t).width / 2 + 4, hh = p.size * 0.6;
+      for (const dy of [0, -p.size * 1.15, p.size * 1.15, -p.size * 2.3, p.size * 2.3]) {
+        const box = [ax - hw, ay + dy - hh, ax + hw, ay + dy + hh * 0.5];
+        if (placed.some(o => hit(box, o))) continue;
+        placed.push(box); ctx.lineWidth = 6; ctx.strokeStyle = '#2a1708'; ctx.strokeText(p.t, ax, ay + dy); ctx.fillStyle = p.col; ctx.fillText(p.t, ax, ay + dy); return;
+      }
+    });
     for (const m of markers) { const [ax, ay] = toMap(m.x, m.z); ctx.lineWidth = 6; ctx.strokeStyle = '#2a1708'; ctx.font = 'bold 34px Cinzel,serif'; ctx.strokeText(m.m, ax, ay + 10); ctx.fillStyle = m.m === '?' ? '#9fd8ff' : '#ffd24a'; ctx.fillText(m.m, ax, ay + 10); }
-    for (const wp of waypoints) { const [ax, ay] = toMap(wp.x, wp.z); ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#2a1708'; ctx.lineWidth = 3; ctx.fillRect(-9, -9, 18, 18); ctx.strokeRect(-9, -9, 18, 18); ctx.restore(); }
+    for (const wp of waypoints) {
+      const [ax, ay] = toMap(wp.x, wp.z);
+      if (wp.guide) { drawGuideStar(ctx, ax, ay, wp.label || 'Seu destino'); continue; }
+      ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#2a1708'; ctx.lineWidth = 3; ctx.fillRect(-9, -9, 18, 18); ctx.strokeRect(-9, -9, 18, 18); ctx.restore();
+    }
     if (bridgeOk) { const [ax, ay] = toMap(L.BRIDGE.x, (L.BRIDGE.z0 + L.BRIDGE.z1) / 2); ctx.fillStyle = '#b98a58'; ctx.fillRect(ax - 4, ay - 20, 8, 40); }
     ctx.save(); ctx.translate(mx, my); ctx.rotate(-yaw);
     ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2a1708'; ctx.lineWidth = 3;
@@ -140,6 +176,17 @@ export class MapView {
     // moldura/rosa-dos-ventos
     ctx.fillStyle = '#2a1708'; ctx.font = 'bold 28px Cinzel,serif'; ctx.textAlign = 'center'; ctx.fillText('N', w - 40, 40); ctx.beginPath(); ctx.moveTo(w - 40, 52); ctx.lineTo(w - 48, 84); ctx.lineTo(w - 40, 76); ctx.lineTo(w - 32, 84); ctx.closePath(); ctx.fill();
   }
+}
+
+/** Destino atual no mapa grande: estrela dourada com anel pulsante e rótulo (js/guide.js marca o waypoint com guide: true). */
+function drawGuideStar(ctx, ax, ay, text) {
+  const t = performance.now() / 1000, pulse = 0.5 + 0.5 * Math.sin(t * 3.2);
+  ctx.save(); ctx.translate(ax, ay); ctx.scale(1.7, 1.7);
+  ctx.strokeStyle = 'rgba(255,214,110,' + (0.85 - pulse * 0.55) + ')'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 22 + pulse * 16, 0, 7); ctx.stroke();
+  ctx.shadowColor = '#ffb030'; ctx.shadowBlur = 18; ctx.fillStyle = '#ffe9a8'; ctx.strokeStyle = '#2a1708'; ctx.lineWidth = 3.5; ctx.lineJoin = 'round';
+  ctx.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 9 : 20, a = -Math.PI / 2 + i * Math.PI / 5; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.shadowBlur = 0; ctx.font = 'bold 22px Cinzel,serif'; ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.strokeStyle = '#2a1708'; ctx.strokeText(text, 0, -36); ctx.fillStyle = '#fff2c0'; ctx.fillText(text, 0, -36);
+  ctx.restore();
 }
 
 const DIRS = [['N', 0], ['NE', 45], ['L', 90], ['SE', 135], ['S', 180], ['SO', 225], ['O', 270], ['NO', 315]];
@@ -166,11 +213,12 @@ export function drawCompass(canvas, yaw, px, pz, waypoints) {
   for (const wp of waypoints) {
     const bearing = (Math.atan2(wp.x - px, -(wp.z - pz)) * 180 / Math.PI + 360) % 360;
     let d = rel(bearing); const clamped = Math.max(-74, Math.min(74, d));
-    const x = w / 2 + clamped * ppd, dist = Math.hypot(wp.x - px, wp.z - pz);
-    ctx.save(); ctx.translate(x, h * 0.45); ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#3a2208'; ctx.lineWidth = 3;
+    const x = w / 2 + clamped * ppd, dist = wp.dist ?? Math.hypot(wp.x - px, wp.z - pz);
+    ctx.save(); ctx.translate(x, h * 0.45); ctx.fillStyle = wp.guide ? '#fff0b0' : '#ffd24a'; ctx.strokeStyle = '#3a2208'; ctx.lineWidth = 3;
+    if (wp.guide) { ctx.shadowColor = '#ffb030'; ctx.shadowBlur = 16; ctx.scale(1.3, 1.3); }
     ctx.globalAlpha = Math.abs(d) > 74 ? 0.6 : 1;
     ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(12, 0); ctx.lineTo(0, 16); ctx.lineTo(-12, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
-    if (Math.abs(d) < 60) { ctx.font = 'bold 20px EB Garamond,serif'; ctx.fillStyle = '#fff4c8'; ctx.strokeStyle = '#1c0f08'; ctx.lineWidth = 4; const t = Math.round(dist) + ' m'; ctx.strokeText(t, x, h * 0.86); ctx.fillText(t, x, h * 0.86); }
+    if (Math.abs(d) < 60 || wp.guide) { ctx.font = 'bold 20px EB Garamond,serif'; ctx.fillStyle = '#fff4c8'; ctx.strokeStyle = '#1c0f08'; ctx.lineWidth = 4; const t = Math.round(dist) + ' m'; ctx.strokeText(t, x, h * 0.86); ctx.fillText(t, x, h * 0.86); }
   }
 }

@@ -1,7 +1,7 @@
 // Lighting presets (art bible §1.3), sky dome, lightning envelope, shadow focus.
 import * as THREE from 'three';
-import { SKY } from './palette.js';
-import { clamp, lerp, track } from './util.js';
+import { SKY } from './palette.js?v=aed5dbba19';
+import { clamp, lerp, track } from './util.js?v=aed5dbba19';
 
 const C = h => new THREE.Color(h);
 const mk = (az, el, sunC, sunI, hs, hg, hi, fog, fd, ex, b) => ({ sunAz: az, sunEl: el, sunColor: C(sunC), sunInt: sunI, hemiSky: C(hs), hemiGround: C(hg), hemiInt: hi, fogColor: C(fog), fogDensity: fd, exposure: ex, bloomS: b[0], bloomR: b[1], bloomT: b[2] });

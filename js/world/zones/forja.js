@@ -2,12 +2,12 @@
 // fornalha acesa e duas chaminés, o Pátio das Bigornas, as bancadas (etiquetas, réguas, plano da passagem), estandartes pretos com martelos
 // dourados cruzados e, ao sul, A Passagem em reparo (reaberta depois de E11). Pistas: barras-etiquetadas, regua-da-forja, desenho-da-passagem.
 import * as THREE from 'three';
-import { GeoBatch, boxGeo, cylGeo, M4, hdr, buildHouse, addLanternPost, addBarrel, addCrate, addSack } from '../../lib/builders.js';
-import { createSmoke, createGlowPoints, createSparkles } from '../../lib/fx.js';
-import * as TX from '../../lib/textures.js';
-import { mulberry32 } from '../../lib/noise.js';
-import { ISLANDS, islandHeight, nearPath, onPad } from '../island-shape.js';
-import { plaque, groundDecal, scribbleCanvas, createFlora } from './common.js';
+import { GeoBatch, boxGeo, cylGeo, M4, hdr, buildHouse, addLanternPost, addBarrel, addCrate, addSack } from '../../lib/builders.js?v=aed5dbba19';
+import { createSmoke, createGlowPoints, createSparkles } from '../../lib/fx.js?v=aed5dbba19';
+import * as TX from '../../lib/textures.js?v=aed5dbba19';
+import { mulberry32 } from '../../lib/noise.js?v=aed5dbba19';
+import { ISLANDS, islandHeight, nearPath, onPad } from '../island-shape.js?v=aed5dbba19';
+import { plaque, groundDecal, scribbleCanvas, createFlora } from './common.js?v=aed5dbba19';
 
 export const FORJA_STATIONS = [
   { id: 'barras-etiquetadas', pos: [288, -350], reach: 4, zone: 'forja', label: 'Examinar as barras etiquetadas', sub: 'Bancada das etiquetas', kind: 'dialog', glyph: '▬', title: 'Barras etiquetadas',

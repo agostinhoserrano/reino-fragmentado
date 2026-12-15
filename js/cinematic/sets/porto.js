@@ -1,12 +1,12 @@
 // SET porto (arrival): proxy harbour + the ship prop `conves`. Ship-local frame: the ship sits at the set origin
 // (bow toward -z, deck y = 0) and the harbour group slides past it, so ship-local cameras need no moving origin.
 import * as THREE from 'three';
-import { P } from '../palette.js';
-import { TEX, SPR } from '../textures.js';
-import { Kit, GEO, mat, track, rng, lerp, clamp, v3, canvasTex } from '../util.js';
-import { spriteOf } from '../vfx.js';
-import { makeHouses, boatGeo, foamTex, lighthouse, treeGeo, instanced } from './builders.js';
-import { VM, GM, table, crate, sack, WOOD, WOOD_D } from './props.js';
+import { P } from '../palette.js?v=aed5dbba19';
+import { TEX, SPR } from '../textures.js?v=aed5dbba19';
+import { Kit, GEO, mat, track, rng, lerp, clamp, v3, canvasTex } from '../util.js?v=aed5dbba19';
+import { spriteOf } from '../vfx.js?v=aed5dbba19';
+import { makeHouses, boatGeo, foamTex, lighthouse, treeGeo, instanced } from './builders.js?v=aed5dbba19';
+import { VM, GM, table, crate, sack, WOOD, WOOD_D } from './props.js?v=aed5dbba19';
 
 export const H_FINAL = [-10, 0, -15];     // harbour offset when the ship is moored at the south pier tip
 export const SPAWN_H = [0, 1.65, -4];     // spawn (eye) in harbour-local coordinates

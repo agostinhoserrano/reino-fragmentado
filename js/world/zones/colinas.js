@@ -2,13 +2,13 @@
 // vermelho com bandeiras azuis (ilha do mapa do Lucas), o Posto das patrulhas (rolos de corda, quadro de cartões, depósito de placas,
 // cavalete da bandeira, oficina de Cael) e a Travessia sinalizada (ponte de cordas) ao sul, que só abre depois de E16.
 import * as THREE from 'three';
-import { GeoBatch, boxGeo, cylGeo, M4, hdr, buildHouse, addLanternPost, addBarrel, addCrate, addSack } from '../../lib/builders.js';
-import { createSparkles } from '../../lib/fx.js';
-import * as TX from '../../lib/textures.js';
-import { mulberry32 } from '../../lib/noise.js';
-import { ISLANDS, islandHeight, nearPath, onPad } from '../island-shape.js';
-import { plaque, groundDecal, scribbleCanvas, createFlora, fence } from './common.js';
-import { pennant, watchtower, archway } from './props.js';
+import { GeoBatch, boxGeo, cylGeo, M4, hdr, buildHouse, addLanternPost, addBarrel, addCrate, addSack } from '../../lib/builders.js?v=aed5dbba19';
+import { createSparkles } from '../../lib/fx.js?v=aed5dbba19';
+import * as TX from '../../lib/textures.js?v=aed5dbba19';
+import { mulberry32 } from '../../lib/noise.js?v=aed5dbba19';
+import { ISLANDS, islandHeight, nearPath, onPad } from '../island-shape.js?v=aed5dbba19';
+import { plaque, groundDecal, scribbleCanvas, createFlora, fence } from './common.js?v=aed5dbba19';
+import { pennant, watchtower, archway } from './props.js?v=aed5dbba19';
 
 export const COLINAS_STATIONS = [
   { id: 'rolos-de-corda', pos: [320, -162], reach: 4, zone: 'colinas', label: 'Examinar os rolos de corda', sub: 'Posto das cordas', kind: 'dialog', glyph: '◎', title: 'Rolos de corda',

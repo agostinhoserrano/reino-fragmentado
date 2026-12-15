@@ -1,21 +1,55 @@
 // Sessão de questões de um encontro (dados de encontros-lucas.js): escolha, digitar, aberta, reta, voto, doisVotos e oficina.
 // Dentro do diálogo do NPC; visual do tutor (classes tutor-*). Cada resposta vai para o registro de pesquisa (research.js).
-import { el, showTutorFigure } from './encounter.js';
-import { evaluateAnswer, parseValue } from '../quest-engine.js';
-import { Research } from '../research.js';
-import { CORRECT_POOL, RETRY_POOL, RELEIA, pick, ELENCO } from '../data/falas.js';
-import { xpForAttempt } from '../quests.js';
+import { el, showTutorFigure } from './encounter.js?v=aed5dbba19';
+import { evaluateAnswer, parseValue } from '../quest-engine.js?v=aed5dbba19';
+import { Research } from '../research.js?v=aed5dbba19';
+import { CORRECT_POOL, RELEIA, pick, ELENCO } from '../data/falas.js?v=aed5dbba19';
+import { xpForAttempt, XP } from '../quests.js?v=aed5dbba19';
 
-const NEUTRAL = ['Registrado.', 'Anotado no Arquivo.', 'Obrigado pelo registro.', 'Guardei a sua resposta.'];
-/** Fala neutra com o gênero do NPC (ELENCO.gender): 'Obrigado'/'Obrigada'; sem gênero conhecido, frase sem flexão. */
-const neutralFor = id => { const g = ELENCO[id]?.gender; return NEUTRAL.map(t => /^Obrigado/.test(t) ? (g === 'F' ? 'Obrigada pelo registro.' : g === 'M' ? t : 'Registro anotado.') : t); };
-/** Frase de nova tentativa coerente com a questão: "Observe o modelo" só com figura; "está perto" só se a resposta numérica está perto do alvo. */
-function retryFor(q, ans) {
+const NEUTRAL = ['Anotado! Vamos ao próximo.', 'Guardei o seu raciocínio. Seguimos!', 'Obrigado por mostrar como você pensa.', 'Legal ver o seu jeito de pensar! Vamos em frente.', 'Registrado no Arquivo. Próximo desafio!'];
+const NEUTRAL_LAST = ['Anotado! Essa era a última pergunta.', 'Guardei o seu raciocínio. Acabaram as perguntas!', 'Obrigado por mostrar como você pensa. Chegamos ao fim.'];
+/** Fala neutra com o gênero do NPC (ELENCO.gender): 'Obrigado'/'Obrigada'; sem gênero conhecido, frase sem flexão. Nunca diz certo nem errado. */
+const neutralFor = (id, last) => { const g = ELENCO[id]?.gender; return (last ? NEUTRAL_LAST : NEUTRAL).map(t => /^Obrigado/.test(t) ? (g === 'F' ? t.replace('Obrigado', 'Obrigada') : g === 'M' ? t : t.replace(/^Obrigado por mostrar/, 'Valeu por mostrar')) : t); };
+const NEUTRAL_NOTE = 'Aqui não tem certo ou errado: é para conhecer como você pensa.';
+/** Frases de nova tentativa, por estágio. "Perto" só quando a resposta numérica está perto; "modelo" só com figura; nunca repete a mesma na mesma questão. */
+const RETRY_FIRST = ['Ainda não.', 'Hum, vamos conferir isso.', 'Não foi dessa vez.', 'Ainda não é isso, mas dá para achar.'];
+const RETRY_CLOSE = ['Está perto!', 'Quase! Falta pouco.', 'Você chegou perto, olhe mais uma vez.'];
+const RETRY_LATER = ['Vamos tentar de outro jeito.', 'Calma, você consegue.', 'Mais uma vez, com um olhar novo.', 'Pense com mais calma desta vez.'];
+const RETRY_MANY = ['Errar faz parte de aprender.', 'Respire e vá passo a passo.', 'Sem pressa: um passo de cada vez.'];
+const RETRY_FIG = ['Observe o modelo com calma.', 'Olhe bem a figura.'];
+/** Dicas genéricas e concretas, usadas só quando os dados da questão não têm mais nenhuma dica. */
+const TIPS = ['Separe os números do enunciado: qual é o todo e qual é a parte?', 'Imagine uma figura: em quantas partes iguais o inteiro foi dividido, e quantas partes a pergunta quer?', 'Confira se a sua resposta diz exatamente o que a pergunta pede (uma fração, um número, uma letra).', 'Se quiser, use o botão "Ver a resposta e seguir" e depois reveja com calma por que ela funciona.'];
+function nearTarget(q, ans) {
+  if (!q.target || !ans?.text) return false;
+  const t = parseValue(q.target), m = String(ans.text).replace(/(\d)\s*\/\s*(\d)/g, '$1/$2').match(/-?\d+(?:[.,]\d+)?(?:\/\d+)?/); const v = m ? parseValue(m[0]) : NaN;
+  return t !== 0 && Number.isFinite(v) && Math.abs(v - t) / Math.abs(t) <= 0.35;
+}
+/** Escolhe uma frase do pool que ainda não foi usada nesta questão (zera o histórico quando acaba). */
+function pickFresh(pool, used) { let c = pool.filter(t => !used.has(t)); if (!c.length) { pool.forEach(t => used.delete(t)); c = pool; } const t = pick(c); used.add(t); return t; }
+function retryFor(q, ans, n, used) {
   const fig = Boolean(q.rows || q.areaRows || q.bread || q.collection || q.malha || q.linha);
-  let close = false;
-  if (q.target && ans?.text) { const t = parseValue(q.target), m = String(ans.text).replace(/(\d)\s*\/\s*(\d)/g, '$1/$2').match(/-?\d+(?:[.,]\d+)?(?:\/\d+)?/); const v = m ? parseValue(m[0]) : NaN; close = t !== 0 && Number.isFinite(v) && Math.abs(v - t) / Math.abs(t) <= 0.35; }
-  const pool = RETRY_POOL.filter(r => (fig || !/modelo/i.test(r)) && (close || !/perto/i.test(r)));
-  return pick(pool.length ? pool : RETRY_POOL);
+  if (n <= 1) return pickFresh(nearTarget(q, ans) ? RETRY_CLOSE : RETRY_FIRST, used);
+  if (n >= 4) return pickFresh(RETRY_MANY, used);
+  return pickFresh(fig && n === 2 ? RETRY_FIG : nearTarget(q, ans) ? RETRY_CLOSE : RETRY_LATER, used);
+}
+/** Revelação: uma frase completa e limpa (nunca repete a pergunta). Decimais com vírgula. */
+const comma = t => String(t).replace(/(\d)\.(\d)/g, '$1,$2');
+function revealText(q) {
+  const end = t => t.replace(/([^.!?])$/, '$1.');
+  if (q.choices) { const t = q.choices.find(c => c.correct)?.text; return t ? 'A resposta certa é: ' + end(t) : ''; }
+  if (q.linha) { const v = q.linha.alvos ? q.linha.alvos.map(a => a.nome + ' fica em ' + a.valor).join('; ') : 'o ponto certo é ' + q.linha.alvo; return 'Observe as marcas: ' + v + '.'; }
+  if (q.target) return 'A resposta é ' + comma(q.target) + '.';
+  const ex = q.exemplos?.aceita?.[0]; return ex ? 'Uma resposta que serve é: ' + end(ex) : '';
+}
+/** Texto digitado em pergunta numérica: precisa ter número, fração ou palavra de número/fração (aceita "dois terços", "meia"). */
+const NUMERIC_WORD = /\b(?:zero|um|uma|dois|duas|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|quinze|vinte|meio|meia|metade|ter[cç]os?|quartos?|quintos?|sextos?|s[eé]timos?|oitavos?|nonos?|d[eé]cimos?|inteiro)\b/i;
+const looksNumeric = t => /\d/.test(t) || NUMERIC_WORD.test(t);
+/** Reta numérica: rótulo amigável do valor marcado, como fração ("1/2", "7/4"); decimal com vírgula só quando nenhuma fração serve. */
+function markLabel(v, de, ate, parts) {
+  const gcd = (a, b) => b ? gcd(b, a % b) : a, frac = (k, d) => { const g = gcd(Math.abs(k), d) || 1, n = k / g, m = d / g; return k === 0 ? '0' : m === 1 ? String(n) : n + '/' + m; };
+  if (parts) { const up = parts / (ate - de); return frac(Math.round(v * up), up); }
+  for (const d of [2, 3, 4, 5, 6, 8, 10, 12, 16]) { const k = Math.round(v * d); if (Math.abs(v * d - k) < 0.1) return frac(k, d); }
+  return (Math.round(v * 100) / 100).toString().replace('.', ',');
 }
 const shuffled = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 const gradeLabel = n => 'ABCDEFGH'[n] || String(n + 1);
@@ -94,7 +128,7 @@ function lineControls(form, q) {
   track.addEventListener('pointerdown', place);
   const undo = el('button', 'Desfazer a última marca', 'btn dark'); undo.type = 'button'; undo.onclick = () => { marks.pop(); redraw(); };
   wrap.append(info, track, labs, undo); form.append(wrap); redraw();
-  return () => { if (marks.length < n) { info.classList.add('warn'); return null; } return { values: [...marks], text: marks.map(v => v.toFixed(3)).join(' | ') }; };
+  return () => { if (marks.length < n) { info.classList.add('warn'); return null; } const pts = parts || ln.partes || 0; return { values: [...marks], text: marks.map(v => v.toFixed(3)).join(' | '), display: marks.map(v => markLabel(v, de, ate, pts)).join(' | ') }; };
 }
 
 function condicao(q, { diagnostic, attempt, hints, second }) {
@@ -126,13 +160,15 @@ export function runQuestions(opts) {
   const asker = opts.npcId;   // startAt: retomada no item onde o aluno parou
   const count = el('h3', '', 'tutor-count'); count.tabIndex = -1; const skill = el('span', '', 'tutor-skill');
   const status = el('div', '', 'tutor-status'); status.append(count, skill);
+  const bar = el('div', '', 'tutor-progress'), barFill = el('i'); bar.append(barFill); bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', String(items.length));
+  const note = diagnostic ? el('p', NEUTRAL_NOTE, 'tutor-note') : null;
   const current = el('section', '', 'tutor-current'); current.hidden = true;
   const log = el('div', '', 'tutor-log'); log.setAttribute('role', 'log');
   const panel = el('div', '', 'tutor-panel');
-  host.replaceChildren(status, current, log, panel);
+  host.replaceChildren(status, bar, ...(note ? [note] : []), current, log, panel);
   const summary = { acertos: 0, total: items.length, semFeedback: 0 };
 
-  const bubble = (author, text, kind) => { const b = el('div', '', 'tutor-bubble ' + kind); b.append(el('strong', author), el('p', text)); log.append(b); log.scrollTop = log.scrollHeight; return b; };
+  const bubble = (author, text, kind) => { const b = el('div', '', 'tutor-bubble ' + kind); b.append(el('strong', author), el('p', text)); log.append(b); const toEnd = () => { log.scrollTop = log.scrollHeight; if (kind.includes('from-tutor') && b.offsetHeight > log.clientHeight) log.scrollTop += b.getBoundingClientRect().top - log.getBoundingClientRect().top - 2; }; toEnd(); requestAnimationFrame(toEnd); return b; };
   async function wait() {
     session.waiting = true;
     const t = el('div', '', 'tutor-bubble from-tutor tutor-typing'); const dots = el('span', '', 'tutor-dots'); for (let d = 0; d < 3; d++) dots.append(document.createElement('i')); t.append(dots); log.append(t);
@@ -141,13 +177,14 @@ export function runQuestions(opts) {
 
   async function showQuestion(second = false) {
     const q = items[session.i], qid = opts.questId + '-q' + (session.i + 1);
-    count.textContent = 'Desafio ' + (session.i + 1) + ' de ' + items.length; skill.textContent = '';   // código BNCC fica só na visão do professor (CSV);
+    const num = v => el('span', String(v), 'tutor-num'); count.replaceChildren('Desafio ', num(session.i + 1), ' de ', num(items.length)); skill.textContent = '';
+    bar.setAttribute('aria-valuenow', String(session.i + 1)); bar.setAttribute('aria-label', 'Desafio ' + (session.i + 1) + ' de ' + items.length); barFill.style.width = Math.round(100 * (session.i + 1) / items.length) + '%';   // código BNCC fica só na visão do professor (CSV);
     current.hidden = true; panel.replaceChildren(); if (!second) log.replaceChildren();   // o histórico não empurra mais o formulário para baixo da dobra
     if (!await wait()) return;
     const prompt = second ? (q.followup || 'Converse com um colega e vote de novo.') : q.prompt;
     current.replaceChildren(el('h4', second ? 'Depois da conversa: vote de novo' : 'Pergunta atual'), el('p', second ? q.prompt : q.prompt));
     if (q.rows || q.areaRows || q.bread || q.collection || q.malha) { const d = document.createElement('details'); d.className = 'tutor-current-figure'; d.open = true; d.append(el('summary', 'Modelo da questão')); showQuestionFigure(q, d); current.append(d); }
-    current.hidden = false; say([second ? prompt : q.prompt]);
+    current.classList.toggle('long', String(q.prompt).length > 260); current.hidden = false; say([second ? prompt : q.prompt]);
     const mode = q.interacao === 'voto' ? 'voto' : q.interacao === 'reta' ? 'reta' : (q.interacao === 'aberta' || q.aberta) ? 'aberta' : q.choices ? 'escolha' : 'digitar';
     const noFeedback = diagnostic || mode === 'voto' || mode === 'aberta';
     const form = document.createElement('form'); form.className = 'tutor-composer';
@@ -159,18 +196,21 @@ export function runQuestions(opts) {
     const actions = el('div', '', 'tutor-actions');
     if (mode === 'aberta' || mode === 'digitar') actions.append(el('small', 'Enter para enviar · Shift+Enter para nova linha', 'tutor-keyhint'));
     if (!noFeedback && (q.hint || q.followup || q.choices?.some(c => c.hint))) actions.append(hint);
-    actions.append(submit); form.append(actions);
+    const fields = el('div', '', 'tutor-fields'); fields.append(...form.childNodes);   // controles rolam por dentro; as ações ficam sempre visíveis embaixo
+    const warn = el('p', '', 'tutor-warn'); warn.hidden = true; warn.setAttribute('role', 'alert');
+    form.addEventListener('input', () => { warn.hidden = true; });
+    actions.append(submit); form.append(fields, warn, actions);
     form.addEventListener('keydown', e => {
       if (e.key === 'Escape') return; e.stopPropagation();
       if (e.key !== 'Enter' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || !e.target.matches('textarea, input[type="radio"]')) return;
       e.preventDefault(); if (!e.repeat && !submit.disabled) form.requestSubmit(submit);
     });
     form.addEventListener('keyup', e => e.stopPropagation());
-    panel.replaceChildren(form); form.querySelector('textarea, input')?.focus({ preventScroll: true }); panel.scrollIntoView?.({ block: 'nearest' });
+    panel.replaceChildren(form); form.querySelector('textarea, input')?.focus({ preventScroll: true });
 
-    const t0 = performance.now(); let attempts = 0, wrong = 0, hintsUsed = 0; const shown = new Set();
+    const t0 = performance.now(); let attempts = 0, wrong = 0, hintsUsed = 0, tipN = 0, skipBtn = null; const shown = new Set(), usedRetry = new Set();
     const nextHint = option => [option?.hint, q.hint, q.followup].find(t => t && !shown.has(t));
-    const updateHint = () => { hint.disabled = !nextHint(); hint.textContent = nextHint() ? 'Pedir dica' : 'Dicas desta etapa consultadas'; };
+    const updateHint = () => { hint.disabled = !nextHint(); hint.textContent = nextHint() ? 'Pedir dica' : 'Sem mais dicas'; };
     async function reply(text, kind = 'from-tutor', parts = [text]) {
       if (session.waiting) return false; submit.disabled = true; hint.disabled = true;
       if (!await wait()) return false; bubble(speaker, text, kind); say(parts); submit.disabled = false; updateHint(); return true;
@@ -183,9 +223,12 @@ export function runQuestions(opts) {
     const advance = async () => {
       opts.onProgress?.(session.i + 1);   // item concluído: a retomada começa no próximo e nada é refeito nem regravado
       const last = session.i === endAt - 1;
-      const next = el('button', last ? (opts.lastLabel || 'Concluir as questões →') : 'Próxima pergunta →', 'btn');
+      const te = last && opts.turnEnd?.();   // fim da vez deste NPC: o mesmo painel já diz quem vem a seguir (funde "Continuar" + "Entendido")
+      const next = el('button', te ? 'Entendido' : last ? (opts.lastLabel || 'Concluir as questões →') : 'Próxima pergunta →', 'btn');
       next.onclick = () => { audio?.click(); if (last) finish(); else { session.i++; showQuestion(); } };
-      panel.replaceChildren(next); next.focus({ preventScroll: true });
+      if (te) { const box = el('div', '', 'quest-award tutor-turnend'); box.append(el('p', te.eyebrow, 'eyebrow'), el('h3', te.title, 'seal-name'), el('p', te.text, 'quest-desfecho'), next); panel.replaceChildren(box); }
+      else panel.replaceChildren(next);
+      next.focus({ preventScroll: true });
     };
     hint.addEventListener('click', async () => {
       const t = nextHint(); if (!t || session.waiting) return;
@@ -196,10 +239,13 @@ export function runQuestions(opts) {
     form.addEventListener('submit', async ev => {
       ev.preventDefault(); if (session.waiting) return;
       const ans = getAnswer(); if (!ans) return;
+      if (mode === 'digitar' && q.target && !looksNumeric(ans.text) && !(diagnostic && /n[aã]o sei/i.test(ans.text))) {   // texto sem número: pede de novo, sem contar tentativa
+        warn.textContent = q.target.includes('/') ? 'Escreva uma fração, como 3/4.' : 'Escreva um número, como 12 (ou uma fração, como 3/4).'; warn.hidden = false; form.querySelector('textarea, input')?.focus({ preventScroll: true }); return;
+      }
       const res = evaluateAnswer(q, ans, { diagnostic: diagnostic || (q.doisVotos && !second) });   // voto 1 de doisVotos: só registra
       if (!res.valid) return;
       attempts++; form.reset();
-      bubble(nick(), ans.text ?? String(ans.vote ?? ''), 'from-traveler');
+      bubble(nick(), ans.display ?? ans.text ?? String(ans.vote ?? ''), 'from-traveler');
       record(ans, res);
       // ---- itens sem certo ou errado (voto, aberta, diagnóstico) ----
       if (res.correct === null) {
@@ -208,21 +254,28 @@ export function runQuestions(opts) {
           if (await reply('Voto registrado. ' + (q.followup || 'Converse com um colega: o que os dois registros têm em comum?'))) { const go = el('button', 'Votar de novo →', 'btn'); go.onclick = () => { audio?.click(); showQuestion(true); }; panel.replaceChildren(go); go.focus(); }
           return;
         }
-        if (await reply(pick(neutralFor(opts.npcId)), 'from-tutor')) advance();
+        let xpTxt = '';
+        if (diagnostic) { const key = 'q-' + qid; if (!state.s.answered[key]) { state.s.answered[key] = true; state.addXP(XP.correct3, 'dialog'); xpTxt = ' +' + XP.correct3 + ' XP'; } }   // diagnóstica: XP por resposta válida, uma vez por questão
+        const last = session.i === items.length - 1, line = pick(neutralFor(opts.npcId, last));
+        if (await reply(line + xpTxt, 'from-tutor', [line])) advance();
         return;
       }
       if (res.correct === false) {
         wrong++; audio?.wrong();
-        const opt = ans.option, guide = nextHint(opt), tip = guide || RELEIA, retry = retryFor(q, ans); if (guide) shown.add(guide);
-        if (await reply(retry + ' ' + tip, 'from-tutor', [retry, tip])) {
-          if (wrong >= 3) { // ninguém fica preso por errar (MUNDO_ABERTO §1.5)
-            const skip = el('button', 'Ver a resposta e seguir', 'btn dark'); skip.type = 'button';
-            skip.onclick = async () => {
-              const rev = q.choices ? q.choices.find(c => c.correct)?.text.replace(/([^.!?])$/, '$1.') : q.linha ? 'Observe as marcas: o alvo é ' + (q.linha.alvos ? q.linha.alvos.map(a => a.valor).join(', ') : q.linha.alvo) + '.' : q.target ? 'Uma resposta esperada: ' + q.target + '.' : (q.exemplos?.aceita?.[0] ? 'Uma resposta aceita: ' + q.exemplos.aceita[0] + '.' : '');
+        const opt = ans.option, guide = nextHint(opt); if (guide) shown.add(guide);
+        const tipTxt = guide || (wrong === 1 ? RELEIA : TIPS[Math.min(tipN++, TIPS.length - 1)]);
+        const retry = retryFor(q, ans, wrong, usedRetry);
+        if (await reply(retry + ' ' + tipTxt + (wrong === 3 ? ' Se preferir, veja a resposta e siga em frente.' : ''), 'from-tutor', [retry, tipTxt])) {
+          if (wrong >= 3 && !skipBtn) { // ninguém fica preso por errar (MUNDO_ABERTO §1.5): no máximo UM botão, criado na 3ª tentativa errada
+            skipBtn = el('button', 'Ver a resposta e seguir', 'btn dark'); skipBtn.type = 'button';
+            skipBtn.onclick = async () => {
+              const rev = revealText(q);
               Research.log({ npcQuestionador: asker, encontro: opts.encId, questao: qid, evento: 'revisao', fase: q.fase, condicaoDeApoio: 'depois-do-feedback', guardiao: state.s.guardian || '', tipo: mode, resposta: 'seguiu-com-a-resposta', correta: false, tentativa: attempts, tempoMs: Math.round(performance.now() - t0) });
-              skip.remove(); if (await reply('Veja: ' + rev + ' ' + (q.followup || ''))) advance();
+              skipBtn.remove(); skipBtn = null; submit.disabled = true;
+              if (await reply((rev ? rev + ' ' : '') + 'Vamos em frente; depois você revê com calma.')) advance();
             };
-            actions.prepend(skip);
+            actions.prepend(skipBtn); actions.querySelector('.tutor-keyhint')?.setAttribute('hidden', '');   // uma linha só: ações sempre à vista
+            requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
           }
           form.querySelector('textarea, input')?.focus({ preventScroll: true });
         }

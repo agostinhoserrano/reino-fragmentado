@@ -1,10 +1,10 @@
 // Construtores de geometria estilizada: casas, torres, barracas, barcos, lanternas, pedras etc.
 // Tudo é montado em código; GeoBatch funde malhas por material (poucas draw calls) com cores nos vértices.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { mulberry32, lerp, smoothstep } from './noise.js';
-import * as TX from './textures.js';
-import { worldMaterials, stylize } from './materials.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js?v=aed5dbba19';
+import { mulberry32, lerp, smoothstep } from './noise.js?v=aed5dbba19';
+import * as TX from './textures.js?v=aed5dbba19';
+import { worldMaterials, stylize } from './materials.js?v=aed5dbba19';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
 
@@ -100,20 +100,26 @@ export class GeoBatch {
     }
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     if (!this.buckets.has(key)) this.buckets.set(key, []);
+    g.computeBoundingBox(); g.userData.cx = (g.boundingBox.min.x + g.boundingBox.max.x) / 2; g.userData.cz = (g.boundingBox.min.z + g.boundingBox.max.z) / 2;
     this.buckets.get(key).push(g);
   }
-  build({ shadows = true, name = 'batch' } = {}) {
+  /** cell > 0: divide cada material em blocos espaciais de `cell` m (culling por frustum/sombra por bloco em vez de uma malha gigante). */
+  build({ shadows = true, name = 'batch', cell = 0 } = {}) {
     const grp = new THREE.Group(); grp.name = name;
     for (const [key, list] of this.buckets) {
-      const geo = mergeGeometries(list, false);
-      if (!geo) continue;
-      geo.computeBoundingSphere();
-      const mesh = new THREE.Mesh(geo, this.mats[key]);
-      mesh.name = name + ':' + key;
-      const emissive = key.startsWith('glow');
-      mesh.castShadow = shadows && !emissive;
-      mesh.receiveShadow = !emissive;
-      grp.add(mesh);
+      const parts = new Map();
+      for (const g of list) { const k = cell > 0 ? Math.floor(g.userData.cx / cell) + ',' + Math.floor(g.userData.cz / cell) : '0'; (parts.get(k) || parts.set(k, []).get(k)).push(g); }
+      for (const part of parts.values()) {
+        const geo = mergeGeometries(part, false);
+        if (!geo) continue;
+        geo.computeBoundingSphere();
+        const mesh = new THREE.Mesh(geo, this.mats[key]);
+        mesh.name = name + ':' + key;
+        const emissive = key.startsWith('glow');
+        mesh.castShadow = shadows && !emissive;
+        mesh.receiveShadow = !emissive;
+        grp.add(mesh);
+      }
       list.forEach(g => g.dispose());
     }
     this.buckets.clear();

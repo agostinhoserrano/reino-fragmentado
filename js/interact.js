@@ -1,18 +1,18 @@
 // Interações, diálogos de mundo, descoberta (áreas, tesouros, mirantes) e névoa de exploração do mapa.
 import * as THREE from 'three';
-import * as L from './world/layout.js';
-import { groundY } from './world/terrain.js';
-import { NPC_DEFS, renderPortrait } from './npc.js';
-import { createQuestDialogs } from './quest-dialog.js';
-import { bridgeGame, suppliesGame } from './ui/minigames.js';
-import { el } from './ui/encounter.js';
-import { retratoUrl } from './guardians.js';
-import { islandAt } from './world/island-shape.js';
-import { XP } from './quests.js';
-import { STOP_LINES, MARKER_TEXT, AREAS, COLLECTIBLES, ZONES } from './data/content.js';
-import { GREETING, greetingFor, QUEST_LINES, RESIDENT_LINES, IDLE_LINES } from './data/falas.js';
-import { createSparkles } from './lib/fx.js';
-import { MAP } from './ui/map.js';
+import * as L from './world/layout.js?v=aed5dbba19';
+import { groundY } from './world/terrain.js?v=aed5dbba19';
+import { NPC_DEFS, renderPortrait } from './npc.js?v=aed5dbba19';
+import { createQuestDialogs } from './quest-dialog.js?v=aed5dbba19';
+import { bridgeGame, suppliesGame } from './ui/minigames.js?v=aed5dbba19';
+import { el } from './ui/encounter.js?v=aed5dbba19';
+import { retratoUrl } from './guardians.js?v=aed5dbba19';
+import { islandAt } from './world/island-shape.js?v=aed5dbba19';
+import { XP } from './quests.js?v=aed5dbba19';
+import { STOP_LINES, MARKER_TEXT, AREAS, COLLECTIBLES, ZONES } from './data/content.js?v=aed5dbba19';
+import { GREETING, greetingFor, QUEST_LINES, RESIDENT_LINES, IDLE_LINES } from './data/falas.js?v=aed5dbba19';
+import { createSparkles } from './lib/fx.js?v=aed5dbba19';
+import { MAP } from './ui/map.js?v=aed5dbba19';
 
 const FOG_CELL = 6, FOG_W = Math.ceil((MAP.x1 - MAP.x0) / FOG_CELL), FOG_H = Math.ceil((MAP.z1 - MAP.z0) / FOG_CELL);
 
@@ -91,14 +91,29 @@ export function createInteractions(ctx) {
     dlg.say(shown, acts, { dur: r?.voiced ? r.dur : Math.min(r?.dur ?? 3, 3.2) });   // sem áudio, textos longos (narrativa do Lucas) não demoram mais que ~3 s
   }
   /** Moradores e NPCs de missão sem nada a oferecer agora. */
+  /** NPC sem nada novo (sem "!"/"?", já conversado) que NÃO é o alvo atual do guia: prompt discreto e despedida curta. */
+  const guideTarget = () => { try { return ctx.guide?.target || null; } catch { return null; } };
+  function isIdleNpc(id) {
+    const tg = guideTarget(); if (!tg || tg.npc === id) return false;
+    return !state.markerFor(id) && Boolean(s().talked['talk-' + id]) && !engine.forNpc(id).length;
+  }
+  function dimPrompt(on) {
+    const p = document.getElementById('prompt'); if (!p || p.dataset.dim === (on ? '1' : '0')) return; p.dataset.dim = on ? '1' : '0';
+    p.style.opacity = on ? '0.62' : ''; p.style.fontSize = on ? '15px' : ''; p.style.borderColor = on ? '#8a8a96' : ''; p.style.filter = on ? 'grayscale(0.85)' : '';
+  }
+  function farewell() {
+    const tg = guideTarget(), nome = tg?.npc ? (L.NPC_POSITIONS[tg.npc]?.name || '').split(',')[0] : '';
+    return 'Seu caminho segue para ' + (nome || (tg?.kind === 'region' ? tg.text.replace(/^Explore\s+/, '') : tg?.text || 'o seu destino')) + ', boa sorte!';
+  }
   function talkResident(id) {
+    if (isIdleNpc(id)) { const line = farewell(), dlg = npcDialog(id, {}); speak(dlg, id, line, [line], [{ label: 'Até logo', fn: close }]); return; }
     const def = NPC_DEFS.find(d => d.id === id), line = def.line || IDLE_LINES[id] || RESIDENT_LINES[id] || 'Que o vento lhe seja favorável.';
     state.once('talk-' + id, XP.talk);
     const dlg = npcDialog(id, {});
     speak(dlg, id, greetingFor(nick()) + ' ' + line, [GREETING, line], [{ label: 'Até logo', fn: close }]);
   }
   const questDialogs = createQuestDialogs({
-    state, audio, ui, voice, engine, npcDialog, speak, close, refresh, burst: () => ctx.burst?.(player.pos.clone().setY(player.pos.y + 1.5)),
+    state, audio, ui, voice, engine, guide: ctx.guide, npcDialog, speak, close, refresh, burst: () => ctx.burst?.(player.pos.clone().setY(player.pos.y + 1.5)),
     afterQuest: () => { placeNpcs(); refresh(); },
   });
   function talkNpc(id) {
@@ -152,7 +167,7 @@ export function createInteractions(ctx) {
     const meta = L.NPC_POSITIONS[d.id]; if (!meta) continue;
     list.push({
       id: d.id, kind: 'npc', reach: 4.3, pos: () => npcs.byId[d.id].group.position, height: 1.5, enabled: d.lazy ? () => Boolean(npcs.byId[d.id]) : undefined,
-      label: () => 'Conversar com ' + meta.name.split(',')[0], sub: () => state.markerFor(d.id)?.startsWith('!') ? 'Tem algo a dizer' : state.markerFor(d.id) === '?' ? 'Tem uma resposta para você' : meta.title,
+      label: () => { const idle = isIdleNpc(d.id); return idle ? 'Conversar' : 'Conversar com ' + meta.name.split(',')[0]; }, sub: () => isIdleNpc(d.id) ? '' : state.markerFor(d.id)?.startsWith('!') ? 'Tem algo a dizer' : state.markerFor(d.id) === '?' ? 'Tem uma resposta para você' : meta.title,
       act: () => talkNpc(d.id),
     });
   }
@@ -262,10 +277,11 @@ export function createInteractions(ctx) {
       tmp.set(dx, 0, dz).normalize();
       const dot = tmp.x * fwd.x + tmp.z * fwd.z / Math.max(0.0001, Math.hypot(fwd.x, fwd.z)) * 1;
       const facing = (tmp.x * fwd.x + tmp.z * fwd.z) / Math.max(0.0001, Math.hypot(fwd.x, fwd.z));
-      if (facing < 0.35 && d > 1.8) continue;
+      if (facing < 0.5) continue;   // o alvo precisa estar à frente (ângulo < 60°), mesmo colado ao jogador
       const score = d - facing * 1.5;
       if (score < bd) { bd = score; best = it; }
     }
+    dimPrompt(Boolean(best && best.kind === 'npc' && isIdleNpc(best.id)));   // idempotente: vale qualquer que seja a ordem das chamadas no quadro
     return best;
   }
 
@@ -290,8 +306,9 @@ export function createInteractions(ctx) {
   }
   /** Marcadores visíveis (bússola/minimapa): só após descobertos ou perto (~60 m). */
   function visibleWaypoints() {
-    if (!s().talked.met) return [];
-    return state.waypoints().filter(w => s().disc[w.key] || Math.hypot(player.pos.x - w.x, player.pos.z - w.z) < 60);
+    const g = ctx.guide?.waypoint();   // o próximo passo do guia aparece sempre (bússola, minimapa, mapa), destacado
+    const base = s().talked.met ? state.waypoints().filter(w => (s().disc[w.key] || Math.hypot(player.pos.x - w.x, player.pos.z - w.z) < 60) && !(g && Math.hypot(w.x - g.x, w.z - g.z) < 1)) : [];
+    return g ? [...base, g] : base;
   }
   function npcMarks() {
     const out = [];

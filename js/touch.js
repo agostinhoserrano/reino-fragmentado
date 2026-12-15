@@ -64,6 +64,12 @@ export function initTouch({ player, onInteract, ui }) {
   for (const el of [root, $('tbtns')]) el.addEventListener('contextmenu', e => e.preventDefault());
   home();
 
+  // "Pular" lido como "pular a conversa": legenda "Saltar" com seta para cima; dica de controle sobe para o alto (não cobre o prompt de conversa)
+  const jump = $('touch-jump'); jump.innerHTML = '<span class="ic" aria-hidden="true">&#9650;</span><span>Saltar</span>'; jump.setAttribute('aria-label', 'Saltar'); jump.title = 'Saltar';
+  const css = document.createElement('style'); css.id = 'touch-extra-css';
+  css.textContent = '#touch-jump{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;padding:0}#touch-jump .ic{font-size:15px;line-height:1}'
+    + 'body.touch #tip{bottom:auto;top:46px;max-width:min(380px,44vw);font-size:13px;padding:4px 14px;transform:translate(-50%,-8px)}body.touch #tip.on{transform:translate(-50%,0)}';
+  document.head.appendChild(css);
   // textos que falam em mouse/teclado
   const click = $('title-click'); if (click) click.textContent = 'Toque em um botão para começar';
   return {

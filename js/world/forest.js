@@ -1,13 +1,13 @@
 // Floresta dos Marcos: árvores instanciadas, trilhas, marcos de pedra, ponte, lagoa, posto e Portão dos Curandeiros.
 import * as THREE from 'three';
-import { GeoBatch, boxGeo, cylGeo, M4, hdr, addLanternPost, addBarrel, addCrate, addSack, buildStoneMarker, roofSlabs, signMesh } from '../lib/builders.js';
-import { worldMaterials, stylize } from '../lib/materials.js';
-import { InstanceSet, TreeLOD, makeUltraTreeGeometry, makeTreeGeometries, makeGrassGeometry, makeFernGeometry, makeFlowerGeometry, makeRockSet } from '../lib/vegetation.js';
-import { createFireflies, createLightShafts, createLagoonWater, createSparkles } from '../lib/fx.js';
-import * as TX from '../lib/textures.js';
-import { mulberry32, fbm, smoothstep, distToPolyline, lerp } from '../lib/noise.js';
-import * as L from './layout.js';
-import { terrainHeight, groundY, pathWeight, streetWeight, slopeAt } from './terrain.js';
+import { GeoBatch, boxGeo, cylGeo, M4, hdr, addLanternPost, addBarrel, addCrate, addSack, buildStoneMarker, roofSlabs, signMesh } from '../lib/builders.js?v=aed5dbba19';
+import { worldMaterials, stylize } from '../lib/materials.js?v=aed5dbba19';
+import { InstanceSet, TreeLOD, makeUltraTreeGeometry, makeTreeGeometries, makeGrassGeometry, makeFernGeometry, makeFlowerGeometry, makeRockSet } from '../lib/vegetation.js?v=aed5dbba19';
+import { createFireflies, createLightShafts, createLagoonWater, createSparkles } from '../lib/fx.js?v=aed5dbba19';
+import * as TX from '../lib/textures.js?v=aed5dbba19';
+import { mulberry32, fbm, smoothstep, distToPolyline, lerp } from '../lib/noise.js?v=aed5dbba19';
+import * as L from './layout.js?v=aed5dbba19';
+import { terrainHeight, groundY, pathWeight, streetWeight, slopeAt } from './terrain.js?v=aed5dbba19';
 
 export function buildForest({ collision, sunDir, atmosphere }) {
   const mats = worldMaterials();
@@ -37,7 +37,9 @@ export function buildForest({ collision, sunDir, atmosphere }) {
     treeSets[v].trunk.add(x, y - 0.25, z, { ry, sx: sc * (0.9 + rnd() * 0.2), sy: sc, sz: sc, color: new THREE.Color(1, 1, 1), tilt: 0.04 });
     treeSets[v].canopy.add(x, y - 0.25, z, { ry, sx: sc * (0.92 + rnd() * 0.2), sy: sc, sz: sc, color: tint, tilt: 0.04 });
     collision.addCircle({ x, z, r: 0.42 * sc + 0.1 });
+    occTrees.push([x, z, sc, y]);
   };
+  const occTrees = [];
   const treePositions = [];
   const step = 5.2;
   for (let gz = -250; gz < -24; gz += step) for (let gx = -150; gx < 150; gx += step) {
@@ -335,7 +337,7 @@ export function buildForest({ collision, sunDir, atmosphere }) {
   const treeLod = new TreeLOD(Object.values(treeSets), mats.bark, mats.leafBaked, { nearDist: 40, nearKeep: 48, ultraDist: 105, maxDist: 195, shadowDist: 18, group: 2 }); group.add(treeLod.group);
   const allSets = sets;
   return {
-    group, markers, lanterns: lanterns.map(l => ({ x: l.x, y: l.y, z: l.z })), campFire, sets: allSets, bridge, doors, gate: gateState, passage, bridgeCollider,
+    group, occTrees, markers, lanterns: lanterns.map(l => ({ x: l.x, y: l.y, z: l.z })), campFire, sets: allSets, bridge, doors, gate: gateState, passage, bridgeCollider,
     update(t, dt, cam, forestF) {
       animated.forEach(f => f(t));
       shafts.userData.update(t, cam, forestF);

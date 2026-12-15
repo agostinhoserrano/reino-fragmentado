@@ -1,9 +1,9 @@
 // Timeline runner: shot clock, beats, events, transitions, voice plan, skip/next.
 import * as THREE from 'three';
-import { clamp, lerp, ease, v3 } from './util.js';
-import { stateOf, lerpState } from './lighting.js';
-import { evalCamera, applyCamera } from './camera.js';
-import { SHADOW_EXTENT } from './sets/index.js';
+import { clamp, lerp, ease, v3 } from './util.js?v=aed5dbba19';
+import { stateOf, lerpState } from './lighting.js?v=aed5dbba19';
+import { evalCamera, applyCamera } from './camera.js?v=aed5dbba19';
+import { SHADOW_EXTENT } from './sets/index.js?v=aed5dbba19';
 
 const stateCache = new Map();
 function cachedState(spec) { const k = typeof spec === 'string' ? spec : JSON.stringify(spec); let s = stateCache.get(k); if (!s) { s = stateOf(spec); stateCache.set(k, s); } return s; }

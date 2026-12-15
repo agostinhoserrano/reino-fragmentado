@@ -1,25 +1,25 @@
 // O Reino Fragmentado: prologue cinematic. window.playPrologue(renderer, {audioCtx, worldScene, handoff, ...})
 import * as THREE from 'three';
-import { disposeAll, clearMatCache } from './util.js';
-import { clearTexCache } from './textures.js';
-import { LightRig, makeLightPool } from './lighting.js';
-import { VFX } from './vfx.js';
-import { UI } from './ui.js';
-import { Music } from './audio/music.js';
-import { Voice } from './narration.js';
-import { SetManager } from './sets/index.js';
-import { loadActorLib } from './actors3d.js';
-import { loadProps } from './props3d.js';
-import { Cast } from './actors.js';
-import { Director } from './director.js';
-import { Pintura } from './pintura.js';
-import { PROLOGUE_SHOTS, FINALE_SHOTS } from './shots.js';
+import { disposeAll, clearMatCache } from './util.js?v=aed5dbba19';
+import { clearTexCache } from './textures.js?v=aed5dbba19';
+import { LightRig, makeLightPool } from './lighting.js?v=aed5dbba19';
+import { VFX } from './vfx.js?v=aed5dbba19';
+import { UI } from './ui.js?v=aed5dbba19';
+import { Music } from './audio/music.js?v=aed5dbba19';
+import { Voice } from './narration.js?v=aed5dbba19';
+import { SetManager } from './sets/index.js?v=aed5dbba19';
+import { loadActorLib } from './actors3d.js?v=aed5dbba19';
+import { loadProps } from './props3d.js?v=aed5dbba19';
+import { Cast } from './actors.js?v=aed5dbba19';
+import { Director } from './director.js?v=aed5dbba19';
+import { Pintura } from './pintura.js?v=aed5dbba19';
+import { PROLOGUE_SHOTS, FINALE_SHOTS } from './shots.js?v=aed5dbba19';
 
 async function loadPost(renderer, scene, camera) {
   try {
     const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
-      import('three/addons/postprocessing/EffectComposer.js'), import('three/addons/postprocessing/RenderPass.js'),
-      import('three/addons/postprocessing/UnrealBloomPass.js'), import('three/addons/postprocessing/OutputPass.js')]);
+      import('three/addons/postprocessing/EffectComposer.js?v=aed5dbba19'), import('three/addons/postprocessing/RenderPass.js?v=aed5dbba19'),
+      import('three/addons/postprocessing/UnrealBloomPass.js?v=aed5dbba19'), import('three/addons/postprocessing/OutputPass.js?v=aed5dbba19')]);
     const size = renderer.getSize(new THREE.Vector2());
     const composer = new EffectComposer(renderer); composer.setPixelRatio(renderer.getPixelRatio());
     const rp = new RenderPass(scene, camera); composer.addPass(rp);
@@ -57,15 +57,15 @@ function playFilm(renderer, opts = {}, SHOTS = PROLOGUE_SHOTS) {
         scene = new THREE.Scene(); const sz = renderer.getSize(new THREE.Vector2());
         camera = new THREE.PerspectiveCamera(40, sz.x / sz.y, 0.05, 3000); scene.add(camera);
         rig = new LightRig(scene); lights = makeLightPool(scene, 4);
-        ui = new UI(parent); const touch = document.body.classList.contains('touch'); ui.hint(touch ? 'Toque na tela: próximo plano · Pular ▸ no canto' : 'Espaço / clique: próximo plano · Esc: pular', 7000);
+        ui = new UI(parent); ui.onSkip(() => window.dispatchEvent(new Event('reino:skip-prologue'))); const touch = document.body.classList.contains('touch'); ui.hint(touch ? 'Toque na tela: próximo plano · Pular ▸ no canto' : 'Espaço / clique: próximo plano · Esc: pular', 7000);
         const audioCtx = opts.audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') { try { await audioCtx.resume(); } catch (e) { /* */ } }
-        const mute = opts.mute || {}; music = new Music(audioCtx, mute); voice = new Voice(audioCtx, music, ui, { mute: mute.voice, speechRate: opts.speechRate, fast }); await voice.init();
+        const mute = opts.mute || {}; music = new Music(audioCtx, mute); voice = new Voice(audioCtx, music, ui, { mute: mute.voice, speechRate: opts.speechRate, fast }); ui.progress(0.2); await voice.init(); ui.progress(0.4);
         vfx = new VFX(scene, {}); cast = new Cast();
         try { await Promise.all([loadActorLib(), loadProps()]); } catch (e) { console.warn('[cine] rigged actors unavailable, using primitive rig', e); }
-        post = await loadPost(renderer, scene, camera);
+        ui.progress(0.7); post = await loadPost(renderer, scene, camera); ui.progress(0.85);
         opts.handoff = handoff; sets = new SetManager({ scene, vfx, lights, rig, camera, opts, cast, renderer });
         const debug = opts.debug || null;
-        pint = new Pintura(scene, renderer);
+        pint = new Pintura(scene, renderer); ui.progress(0.95);
         director = new Director({ pint, renderer, scene, camera, rig, vfx, ui, music, voice, sets, cast, lights, post, opts: { ...opts, fast, hud: opts.hud || /[?&]cineHud=1/.test(location.search) }, viewH: sz.y * renderer.getPixelRatio(),
           render: () => { if (director.noRender) return; if (post) post.render(1 / 60); else renderer.render(scene, camera); } });
         director.render = () => { if (director.noRender) return; if (post) post.render(1 / 60); else renderer.render(scene, camera); };
@@ -74,7 +74,7 @@ function playFilm(renderer, opts = {}, SHOTS = PROLOGUE_SHOTS) {
         window.addEventListener('resize', onResize);
         const hardSkip = () => { try { ui.hideNow(); director.noRender = true; director.skip(); } catch (e) { /* */ } };
         hardSkipRef = hardSkip; window.removeEventListener('reino:skip-prologue', earlySkip); window.removeEventListener('reino:skip-finale', earlySkip);
-        ui.onSkip(hardSkip); onSkipEvt = () => hardSkip(); window.addEventListener('reino:skip-prologue', onSkipEvt); window.addEventListener('reino:skip-finale', onSkipEvt);
+        onSkipEvt = () => hardSkip(); window.addEventListener('reino:skip-prologue', onSkipEvt); window.addEventListener('reino:skip-finale', onSkipEvt);
         onKey = (e) => { if (e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); hardSkip(); } else if (e.code === 'Space') { e.preventDefault(); e.stopPropagation(); const n = performance.now(); if (n - lastNext > 250) { lastNext = n; director.next(); } } };
         onClick = (e) => { if (e.target && e.target.closest && e.target.closest('[data-cine-ignore]')) return; const n = performance.now(); if (n - lastNext > 250) { lastNext = n; director.next(); } };
         window.addEventListener('keydown', onKey, true); window.addEventListener('pointerdown', onClick, true);

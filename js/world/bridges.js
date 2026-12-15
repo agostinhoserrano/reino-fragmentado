@@ -2,10 +2,10 @@
 // (ou ponte de pedra, no caso da Estrada Velha). O tabuleiro entra em island-shape.DECKS (colisão/pés). Fechada, a ponte tem um vão
 // ("vão central caído") que só volta a existir depois do encontro que a abre; a abertura é animada.
 import * as THREE from 'three';
-import { GeoBatch, boxGeo, cylGeo, M4, hdr } from '../lib/builders.js';
-import { worldMaterials } from '../lib/materials.js';
-import { clamp, lerp, smoothstep } from '../lib/noise.js';
-import { DECKS } from './island-shape.js';
+import { GeoBatch, boxGeo, cylGeo, M4, hdr } from '../lib/builders.js?v=aed5dbba19';
+import { worldMaterials } from '../lib/materials.js?v=aed5dbba19';
+import { clamp, lerp, smoothstep } from '../lib/noise.js?v=aed5dbba19';
+import { DECKS } from './island-shape.js?v=aed5dbba19';
 
 /** Definições (coordenadas do jogo). pts = trecho SOBRE O VAZIO (+ alguns metros em cada margem); gap = [s0, s1] em metros do vão. */
 export const BRIDGES = [
