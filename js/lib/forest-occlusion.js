@@ -2,7 +2,7 @@
 // de árvore são escondidos (não desenhados). Só depende da POSIÇÃO da câmera (não do giro), então não pisca ao virar.
 // Conservador: o raio vai ao ponto mais alto da caixa do objeto (o menos ocluído) e só conta copa/tronco realmente interceptados.
 import * as THREE from 'three';
-import { terrainHeight } from '../world/terrain.js?v=aed5dbba19';
+import { terrainHeight } from '../world/terrain.js?v=d39fd54fb3';
 
 const CELL = 8, STEP = 1.5, NEED = 16, MAXD = 150, SAFE = 40, TSTEP = 4, TMARGIN = 0.25;
 

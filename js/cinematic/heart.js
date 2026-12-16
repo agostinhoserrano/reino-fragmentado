@@ -1,9 +1,9 @@
 // The Heart of Numerária: build, glow, light threads, crack, shatter, fall, dock, ignite.
 import * as THREE from 'three';
-import { P } from './palette.js?v=aed5dbba19';
-import { SPR } from './textures.js?v=aed5dbba19';
-import { clamp, lerp, rng, noise1, track, smoothstep, EASE, v3 } from './util.js?v=aed5dbba19';
-import { spriteOf } from './vfx.js?v=aed5dbba19';
+import { P } from './palette.js?v=d39fd54fb3';
+import { SPR } from './textures.js?v=d39fd54fb3';
+import { clamp, lerp, rng, noise1, track, smoothstep, EASE, v3 } from './util.js?v=d39fd54fb3';
+import { spriteOf } from './vfx.js?v=d39fd54fb3';
 
 export const REGION_BEARING = { porto: 225, floresta: 280, aldeia: 335, colinas: 60, forja: 130, eclipse: 10 };
 const REGION_ORDER = ['porto', 'floresta', 'aldeia', 'colinas', 'forja', 'eclipse'];

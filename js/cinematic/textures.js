@@ -1,7 +1,7 @@
 // Seeded canvas painters (art bible §1.5): hand-painted look, no per-pixel noise.
 import * as THREE from 'three';
-import { P } from './palette.js?v=aed5dbba19';
-import { canvasTex, track } from './util.js?v=aed5dbba19';
+import { P } from './palette.js?v=d39fd54fb3';
+import { canvasTex, track } from './util.js?v=d39fd54fb3';
 
 const hexToRgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 const shade = (h, k) => { const [r, g, b] = hexToRgb(h); const f = c => Math.max(0, Math.min(255, Math.round(c * k))); return `rgb(${f(r)},${f(g)},${f(b)})`; };

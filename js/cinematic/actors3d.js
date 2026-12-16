@@ -1,11 +1,11 @@
 // Quaternius rigged characters (shared 65-joint skeleton) + Universal Animation Library clips.
 // Loaded once; every cast member is a clone: base body + outfit + hair/beard (all re-bound to one skeleton) + procedural hats/capes.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js?v=aed5dbba19';
-import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js?v=aed5dbba19';
-import { Cast, CAST, figuranteCfg } from './actors.js?v=aed5dbba19';
-import { clamp, lerp, mat, track } from './util.js?v=aed5dbba19';
-import { spriteOf } from './vfx.js?v=aed5dbba19';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js?v=d39fd54fb3';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js?v=d39fd54fb3';
+import { Cast, CAST, figuranteCfg } from './actors.js?v=d39fd54fb3';
+import { clamp, lerp, mat, track } from './util.js?v=d39fd54fb3';
+import { spriteOf } from './vfx.js?v=d39fd54fb3';
 
 const BASE = new URL('../../assets/models/', import.meta.url).href;
 const FEMALE = new Set(['selena', 'lia', 'nara', 'mira', 'luzia', 'bia', 'rosa', 'curandeiro']);

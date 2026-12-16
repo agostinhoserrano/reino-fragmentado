@@ -1,5 +1,5 @@
 // Desafios da Floresta dos Marcos (bancada da ponte e posto de provisões), com a mesma lógica do jogo 2D original.
-import { el } from './encounter.js?v=aed5dbba19';
+import { el } from './encounter.js?v=d39fd54fb3';
 
 function forestStrip(label, parts, fixed, onSlot) {
   const block = el('div', '', 'forest-strip');

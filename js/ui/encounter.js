@@ -1,8 +1,8 @@
 // Encontros de perguntas (tutor): espelha o fluxo do jogo 2D original.
 // Usa, sem alteração, reviewTutorAnswer/makeEncounterRound/encounters (tutor-rules.js e port-question-bank.js, carregados como scripts comuns).
-import { harborSealDesigns, paintHarborSeal } from './emblems.js?v=aed5dbba19';
-import { XP } from '../quests.js?v=aed5dbba19';
-import { CORRECT_POOL, RETRY_POOL, RELEIA, GREETING, pick } from '../data/falas.js?v=aed5dbba19';
+import { harborSealDesigns, paintHarborSeal } from './emblems.js?v=d39fd54fb3';
+import { XP } from '../quests.js?v=d39fd54fb3';
+import { CORRECT_POOL, RETRY_POOL, RELEIA, GREETING, pick } from '../data/falas.js?v=d39fd54fb3';
 
 export function el(tag, content, className) {
   const item = document.createElement(tag);

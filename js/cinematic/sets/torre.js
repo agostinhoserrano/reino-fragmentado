@@ -1,10 +1,10 @@
 // SET torre: the Heart chamber (circular belvedere, 8 columns, pointed arches, ribbed roof, pedestal).
 import * as THREE from 'three';
-import { P } from '../palette.js?v=aed5dbba19';
-import { TEX } from '../textures.js?v=aed5dbba19';
-import { Kit, GEO, mat, track, rng, v3 } from '../util.js?v=aed5dbba19';
-import { Heart } from '../heart.js?v=aed5dbba19';
-import { spriteOf } from '../vfx.js?v=aed5dbba19';
+import { P } from '../palette.js?v=d39fd54fb3';
+import { TEX } from '../textures.js?v=d39fd54fb3';
+import { Kit, GEO, mat, track, rng, v3 } from '../util.js?v=d39fd54fb3';
+import { Heart } from '../heart.js?v=d39fd54fb3';
+import { spriteOf } from '../vfx.js?v=d39fd54fb3';
 
 export function build(ctx) {
   const root = new THREE.Group(); root.name = 'torre';

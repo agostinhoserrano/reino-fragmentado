@@ -1,9 +1,9 @@
 // Mapa pintado (pré-renderizado de cima), minimapa girante e bússola.
-import { groundY as terrainHeight, pathWeight, streetWeight } from '../world/terrain.js?v=aed5dbba19';
-import { islandAt, qOf, islandColor, ISLANDS } from '../world/island-shape.js?v=aed5dbba19';
-import { ZONES } from '../data/content.js?v=aed5dbba19';
-import { BRIDGES } from '../world/bridges.js?v=aed5dbba19';
-import * as L from '../world/layout.js?v=aed5dbba19';
+import { groundY as terrainHeight, pathWeight, streetWeight } from '../world/terrain.js?v=d39fd54fb3';
+import { islandAt, qOf, islandColor, ISLANDS } from '../world/island-shape.js?v=d39fd54fb3';
+import { ZONES } from '../data/content.js?v=d39fd54fb3';
+import { BRIDGES } from '../world/bridges.js?v=d39fd54fb3';
+import * as L from '../world/layout.js?v=d39fd54fb3';
 
 export const MAP = { x0: -140, z0: -432, x1: 440, z1: 112, s: 2 };
 const W = (MAP.x1 - MAP.x0) * MAP.s, H = (MAP.z1 - MAP.z0) * MAP.s;

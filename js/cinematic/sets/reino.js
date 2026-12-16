@@ -1,11 +1,11 @@
 // SET reino: the whole kingdom on a 110 m disc, with states inteiro | partido | provisorio | religado.
 import * as THREE from 'three';
-import { P } from '../palette.js?v=aed5dbba19';
-import { TEX, SPR } from '../textures.js?v=aed5dbba19';
-import { Kit, GEO, mat, track, rng, lerp, clamp, smoothstep, fbm2, noise2, v3, catmull, EASE, canvasTex } from '../util.js?v=aed5dbba19';
-import { spriteOf } from '../vfx.js?v=aed5dbba19';
-import { makeHouses, treeGeo, rockGeo, instanced, addTower, boatGeo, foamTex, lighthouse } from './builders.js?v=aed5dbba19';
-import { REGION_BEARING } from '../heart.js?v=aed5dbba19';
+import { P } from '../palette.js?v=d39fd54fb3';
+import { TEX, SPR } from '../textures.js?v=d39fd54fb3';
+import { Kit, GEO, mat, track, rng, lerp, clamp, smoothstep, fbm2, noise2, v3, catmull, EASE, canvasTex } from '../util.js?v=d39fd54fb3';
+import { spriteOf } from '../vfx.js?v=d39fd54fb3';
+import { makeHouses, treeGeo, rockGeo, instanced, addTower, boatGeo, foamTex, lighthouse } from './builders.js?v=d39fd54fb3';
+import { REGION_BEARING } from '../heart.js?v=d39fd54fb3';
 
 const ANCH = { castelo: [0, 12, 0], torre: [0, 40, 0], porto: [-49.5, 0.5, 49.5], floresta: [-69, 3, -12], aldeia: [-30, 5, -63], colinas: [61, 16, -35], forja: [54, 6, 45], eclipse: [15, 24, -87] };
 const REG = { porto: [-49.5, 49.5, 0.5, 13], floresta: [-69, -12, 3.5, 26], aldeia: [-30, -63, 5, 17], colinas: [61, -35, 16, 24], forja: [54, 45, 6, 16], eclipse: [15, -87, 24, 11] };

@@ -1,7 +1,7 @@
 // "Living paintings": Lucas's paintings turned into real 3D (depth-displaced, edge-aware) with parallax camera,
 // depth-of-field blur, light flicker on bright regions, 3D particles between depth layers, glows, water shimmer.
 import * as THREE from 'three';
-import { clamp, lerp, ease, rng } from './util.js?v=aed5dbba19';
+import { clamp, lerp, ease, rng } from './util.js?v=d39fd54fb3';
 
 const W = 16, H = 9;            // plane size in world units (16:9)
 const SEG_X = 480, SEG_Y = 270; // mesh subdivision

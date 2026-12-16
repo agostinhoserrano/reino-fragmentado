@@ -1,7 +1,7 @@
 // Peças reutilizáveis das ilhas do leste (Colinas, Fortaleza do Eclipse, Castelo): torres, bandeiras, estandartes, cristais, arcos.
 // Todas escrevem num GeoBatch (uma chamada por material) e devolvem o que o chamador precisa (colisores, topo).
 import * as THREE from 'three';
-import { boxGeo, cylGeo, M4, hdr } from '../../lib/builders.js?v=aed5dbba19';
+import { boxGeo, cylGeo, M4, hdr } from '../../lib/builders.js?v=d39fd54fb3';
 
 const E = Math.PI / 2;
 const pyramid = (r, h) => new THREE.ConeGeometry(r, h, 4).rotateY(Math.PI / 4);

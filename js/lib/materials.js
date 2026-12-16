@@ -1,6 +1,6 @@
 // Materiais estilizados (tinta à mão + luz de contorno "rim" + vento por shader).
 import * as THREE from 'three';
-import * as TX from './textures.js?v=aed5dbba19';
+import * as TX from './textures.js?v=d39fd54fb3';
 
 export const timeUniform = { value: 0 };
 export const rimColorUniform = { value: new THREE.Color('#ffb27a') };

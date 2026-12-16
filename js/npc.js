@@ -1,13 +1,13 @@
 // NPCs: personagens estilizados com placa de nome, marcador de missão "!"/"?", olhar para o jogador e retratos.
 import * as THREE from 'three';
-import { buildCharacter, CHARACTER_PRESETS } from './lib/characters.js?v=aed5dbba19';
-import { buildNpcGLB, npcGLBReady, hasNpcLook, registerLook } from './lib/npc-glb.js?v=aed5dbba19';
-import * as L from './world/layout.js?v=aed5dbba19';
-import * as TX from './lib/textures.js?v=aed5dbba19';
-import { createSparkles } from './lib/fx.js?v=aed5dbba19';
-import { groundY } from './world/terrain.js?v=aed5dbba19';
-import { clamp, lerp } from './lib/noise.js?v=aed5dbba19';
-import { RESIDENT_LINES } from './data/falas.js?v=aed5dbba19';
+import { buildCharacter, CHARACTER_PRESETS } from './lib/characters.js?v=d39fd54fb3';
+import { buildNpcGLB, npcGLBReady, hasNpcLook, registerLook } from './lib/npc-glb.js?v=d39fd54fb3';
+import * as L from './world/layout.js?v=d39fd54fb3';
+import * as TX from './lib/textures.js?v=d39fd54fb3';
+import { createSparkles } from './lib/fx.js?v=d39fd54fb3';
+import { groundY } from './world/terrain.js?v=d39fd54fb3';
+import { clamp, lerp } from './lib/noise.js?v=d39fd54fb3';
+import { RESIDENT_LINES } from './data/falas.js?v=d39fd54fb3';
 
 export const NPC_DEFS = [
   { id: 'aldren', preset: 'aldren', role: 'stop', stop: 0 },

@@ -1,9 +1,9 @@
 // Terreno procedural contínuo: baía e porto ao sul, escadaria, planalto da floresta ao norte, ravina.
 import * as THREE from 'three';
-import { fbm, smoothstep, lerp, clamp, distToPolyline } from '../lib/noise.js?v=aed5dbba19';
-import { worldMaterials } from '../lib/materials.js?v=aed5dbba19';
-import * as L from './layout.js?v=aed5dbba19';
-import { skyGround } from './island-shape.js?v=aed5dbba19';
+import { fbm, smoothstep, lerp, clamp, distToPolyline } from '../lib/noise.js?v=d39fd54fb3';
+import { worldMaterials } from '../lib/materials.js?v=d39fd54fb3';
+import * as L from './layout.js?v=d39fd54fb3';
+import { skyGround } from './island-shape.js?v=d39fd54fb3';
 
 export const state = { bridgeRepaired: false };
 

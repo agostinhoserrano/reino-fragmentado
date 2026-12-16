@@ -1,10 +1,10 @@
 // Interface: HUD, caixa de diálogo, diário, mapa, pausa, criação de personagem e prólogo de reserva.
-import { el } from './ui/encounter.js?v=aed5dbba19';
-import { drawHeart } from './ui/emblems.js?v=aed5dbba19';
-import { guardianById } from './guardians.js?v=aed5dbba19';
-import { HEART_PIECES } from './quests.js?v=aed5dbba19';
-import { AREAS, COLLECTIBLES } from './data/content.js?v=aed5dbba19';
-import * as TX from './lib/textures.js?v=aed5dbba19';
+import { el } from './ui/encounter.js?v=d39fd54fb3';
+import { drawHeart } from './ui/emblems.js?v=d39fd54fb3';
+import { guardianById } from './guardians.js?v=d39fd54fb3';
+import { HEART_PIECES } from './quests.js?v=d39fd54fb3';
+import { AREAS, COLLECTIBLES } from './data/content.js?v=d39fd54fb3';
+import * as TX from './lib/textures.js?v=d39fd54fb3';
 
 const $ = id => document.getElementById(id);
 
@@ -55,24 +55,37 @@ export class UI {
     const draw = img => { ctx.clearRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height); };
     if (typeof canvasOrUrl === 'string') { const i = new Image(); i.onload = () => draw(i); i.src = canvasOrUrl; } else draw(canvasOrUrl);
   }
+  /** Faixas e avisos (nível, área descoberta, nova missão, luz-guia...) entram numa fila única: um por vez, e só com o diálogo/painel de questão fechado. */
   toast(html, ms = 4200) {
-    const t = el('div', '', 'toast'); t.innerHTML = html; $('toasts').append(t);
-    t.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 300, fill: 'forwards' });
-    setTimeout(() => { t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: 'forwards' }).onfinish = () => t.remove(); }, ms);
+    let t = null;
+    this._enq(() => {
+      t = el('div', '', 'toast'); t.innerHTML = html; t.style.animation = 'none'; $('toasts').append(t);
+      t.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 300, fill: 'forwards' });
+    }, () => { const x = t; t = null; if (x) x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }).onfinish = () => x.remove(); }, ms, true);
   }
-  /** Fila única de faixas centrais (descoberta, nível...): uma por vez, ~2,5 s cada, nunca sobrepostas. */
-  _enq(show, hide, ms = 2500) {
-    (this._bq ||= []).push({ show, hide, ms });
-    if (!this._bBusy) this._bNext();
+  _blocked() { const d = $('dialog'); return Boolean(d && !d.hidden); }
+  _enq(show, hide, ms = 2500, again = false, prio = false) {
+    const q = (this._bq ||= []), it = { show, hide, ms, again, prio };
+    if (prio) { let i = 0; while (i < q.length && q[i].prio) i++; q.splice(i, 0, it); }   // área descoberta e nível passam à frente dos avisos
+    else q.push(it);
+    this._pump();
   }
-  _bNext() {
-    const it = this._bq.shift(); if (!it) { this._bBusy = false; return; }
-    this._bBusy = true; it.show();
-    setTimeout(() => { it.hide?.(); setTimeout(() => this._bNext(), 450); }, it.ms);
+  _pump() {
+    clearTimeout(this._pt);
+    if (this._cur || !this._bq?.length) return;
+    if (this._blocked()) { this._pt = setTimeout(() => this._pump(), 300); return; }   // diálogo aberto: espera fechar
+    const it = this._cur = this._bq.shift(); it.show();
+    const ms = !it.prio && this._bq.length >= 2 ? Math.min(it.ms, 2000) : it.ms;   // fila longa: avisos mais curtos
+    it.t = setTimeout(() => this._endCur(false), ms);
+  }
+  _endCur(requeue) {
+    const it = this._cur; if (!it) return; clearTimeout(it.t); it.hide?.(); this._cur = null;
+    if (requeue && it.again) this._bq.unshift(it);
+    this._pt = setTimeout(() => this._pump(), 450);
   }
   banner(title, sub = '', ms = 2500) {
     const b = $('banner');
-    this._enq(() => { $('banner-title').textContent = title; $('banner-sub').textContent = sub; b.classList.add('show'); }, () => b.classList.remove('show'), Math.min(ms, 2600));
+    this._enq(() => { $('banner-title').textContent = title; $('banner-sub').textContent = sub; b.classList.add('show'); }, () => b.classList.remove('show'), Math.min(ms, 2600), true, true);
   }
   floatXP(n) {
     const f = el('div', '+' + n + ' XP', 'f'); f.style.left = (46 + Math.random() * 8) + '%'; $('floaters').append(f);
@@ -80,7 +93,7 @@ export class UI {
   }
   levelUp(lv) {
     $('lvl-n').textContent = lv; const g = $('glow'), b = $('lvlbanner');
-    this._enq(() => { g.classList.remove('go'); b.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); b.classList.add('go'); }, null, 2600);
+    this._enq(() => { g.classList.remove('go'); b.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); b.classList.add('go'); }, null, 2600, false, true);
     this.audio?.levelUp(); this.onLevelUp?.(lv); this.updateHUD();
   }
   prompt(text, sub = '') {
@@ -101,6 +114,7 @@ export class UI {
   /** Abre o diálogo. opts: { name, sub, speaker, title, portrait (dataURL|canvas), onClose } */
   dialog(opts) {
     this.closeDialog(true);
+    this._endCur(true);   // o que estava na tela some e volta depois do diálogo
     const d = $('dialog'); d.hidden = false;
     $('dlg-name').textContent = opts.name || ''; $('dlg-sub').textContent = opts.sub || '';
     $('dlg-speaker').textContent = opts.speaker || ''; $('dlg-title').textContent = opts.title || '';
@@ -131,7 +145,7 @@ export class UI {
   setDialogNpc(id) { this.dialogNpc = id; $('dialog').classList.toggle('npc', Boolean(id)); }
   closeDialog(silent = false) {
     const api = this.dialogApi; if (!api) return;
-    this.dialogNpc = null; $('dialog').classList.remove('npc');
+    this.dialogNpc = null; $('dialog').classList.remove('npc', 'mais'); this._pump();
     clearInterval(api.timer); api.closed = true; this.dialogApi = null; $('dialog').hidden = true; this.audio?.duck(false);
     api.onClose?.(); if (!silent) { this.setModal(null); this.onResumeRequest?.(); }
   }

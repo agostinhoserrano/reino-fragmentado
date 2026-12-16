@@ -1,25 +1,25 @@
 // O Reino Fragmentado: prologue cinematic. window.playPrologue(renderer, {audioCtx, worldScene, handoff, ...})
 import * as THREE from 'three';
-import { disposeAll, clearMatCache } from './util.js?v=aed5dbba19';
-import { clearTexCache } from './textures.js?v=aed5dbba19';
-import { LightRig, makeLightPool } from './lighting.js?v=aed5dbba19';
-import { VFX } from './vfx.js?v=aed5dbba19';
-import { UI } from './ui.js?v=aed5dbba19';
-import { Music } from './audio/music.js?v=aed5dbba19';
-import { Voice } from './narration.js?v=aed5dbba19';
-import { SetManager } from './sets/index.js?v=aed5dbba19';
-import { loadActorLib } from './actors3d.js?v=aed5dbba19';
-import { loadProps } from './props3d.js?v=aed5dbba19';
-import { Cast } from './actors.js?v=aed5dbba19';
-import { Director } from './director.js?v=aed5dbba19';
-import { Pintura } from './pintura.js?v=aed5dbba19';
-import { PROLOGUE_SHOTS, FINALE_SHOTS } from './shots.js?v=aed5dbba19';
+import { disposeAll, clearMatCache } from './util.js?v=d39fd54fb3';
+import { clearTexCache } from './textures.js?v=d39fd54fb3';
+import { LightRig, makeLightPool } from './lighting.js?v=d39fd54fb3';
+import { VFX } from './vfx.js?v=d39fd54fb3';
+import { UI } from './ui.js?v=d39fd54fb3';
+import { Music } from './audio/music.js?v=d39fd54fb3';
+import { Voice } from './narration.js?v=d39fd54fb3';
+import { SetManager } from './sets/index.js?v=d39fd54fb3';
+import { loadActorLib } from './actors3d.js?v=d39fd54fb3';
+import { loadProps } from './props3d.js?v=d39fd54fb3';
+import { Cast } from './actors.js?v=d39fd54fb3';
+import { Director } from './director.js?v=d39fd54fb3';
+import { Pintura } from './pintura.js?v=d39fd54fb3';
+import { PROLOGUE_SHOTS, FINALE_SHOTS } from './shots.js?v=d39fd54fb3';
 
 async function loadPost(renderer, scene, camera) {
   try {
     const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
-      import('three/addons/postprocessing/EffectComposer.js?v=aed5dbba19'), import('three/addons/postprocessing/RenderPass.js?v=aed5dbba19'),
-      import('three/addons/postprocessing/UnrealBloomPass.js?v=aed5dbba19'), import('three/addons/postprocessing/OutputPass.js?v=aed5dbba19')]);
+      import('three/addons/postprocessing/EffectComposer.js?v=d39fd54fb3'), import('three/addons/postprocessing/RenderPass.js?v=d39fd54fb3'),
+      import('three/addons/postprocessing/UnrealBloomPass.js?v=d39fd54fb3'), import('three/addons/postprocessing/OutputPass.js?v=d39fd54fb3')]);
     const size = renderer.getSize(new THREE.Vector2());
     const composer = new EffectComposer(renderer); composer.setPixelRatio(renderer.getPixelRatio());
     const rp = new RenderPass(scene, camera); composer.addPass(rp);

@@ -3,13 +3,13 @@
 // (rei, mesa do pacto e cofre azul), a Torre do Coração e o Arquivo da Jornada. Depois de E18 o Coração é recomposto: ele acende no alto da
 // torre e raios de luz azul ligam o Castelo a cada região (mundoAberto.reconexoes).
 import * as THREE from 'three';
-import { GeoBatch, boxGeo, cylGeo, M4, hdr, buildHouse, addLanternPost } from '../../lib/builders.js?v=aed5dbba19';
-import { createSparkles } from '../../lib/fx.js?v=aed5dbba19';
-import * as TX from '../../lib/textures.js?v=aed5dbba19';
-import { mulberry32 } from '../../lib/noise.js?v=aed5dbba19';
-import { ISLANDS, islandHeight, nearPath, onPad } from '../island-shape.js?v=aed5dbba19';
-import { plaque, groundDecal, scribbleCanvas, createFlora } from './common.js?v=aed5dbba19';
-import { standard, roundTower, archway, pennant } from './props.js?v=aed5dbba19';
+import { GeoBatch, boxGeo, cylGeo, M4, hdr, buildHouse, addLanternPost } from '../../lib/builders.js?v=d39fd54fb3';
+import { createSparkles } from '../../lib/fx.js?v=d39fd54fb3';
+import * as TX from '../../lib/textures.js?v=d39fd54fb3';
+import { mulberry32 } from '../../lib/noise.js?v=d39fd54fb3';
+import { ISLANDS, islandHeight, nearPath, onPad } from '../island-shape.js?v=d39fd54fb3';
+import { plaque, groundDecal, scribbleCanvas, createFlora } from './common.js?v=d39fd54fb3';
+import { standard, roundTower, archway, pennant } from './props.js?v=d39fd54fb3';
 
 export const CASTELO_STATIONS = [
   { id: 'mesa-do-pacto', pos: [165, -156.6], reach: 4.6, zone: 'castelo', label: 'Examinar a mesa do pacto', sub: 'Salão do pacto', kind: 'dialog', glyph: '▥', title: 'Mesa do pacto',

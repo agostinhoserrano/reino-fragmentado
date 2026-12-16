@@ -2,8 +2,8 @@
 // Uso: const obj = await loadModel('assets/models/<pack>/<Arquivo>.glb'); // null se faltar o arquivo
 //      const pivot = await instantiate(path, { height: 1.2, tint: '#ffd08a' }) ?? buildProceduralVersion();
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js?v=aed5dbba19';
-import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js?v=aed5dbba19';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js?v=d39fd54fb3';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js?v=d39fd54fb3';
 
 const loader = new GLTFLoader();
 const cache = new Map();
@@ -20,7 +20,7 @@ export function loadModel(path) {
   return cache.get(path);
 }
 /** Existe o catálogo? (assets/models/catalog.json) */
-export async function loadCatalog() { try { const r = await fetch(MODEL_ROOT + 'catalog.json?v=aed5dbba19'); return r.ok ? await r.json() : []; } catch { return []; } }
+export async function loadCatalog() { try { const r = await fetch(MODEL_ROOT + 'catalog.json?v=d39fd54fb3'); return r.ok ? await r.json() : []; } catch { return []; } }
 
 /** Instancia um modelo estático (props, árvores, casas). opts: { height, scale, tint, castShadow, receiveShadow }. */
 export async function instantiate(path, { height = 0, scale = 1, tint = null, castShadow = true, receiveShadow = true } = {}) {

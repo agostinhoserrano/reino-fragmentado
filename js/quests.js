@@ -1,5 +1,5 @@
 // Estado do jogo, XP/nível, missões e persistência (localStorage).
-import * as L from './world/layout.js?v=aed5dbba19';
+import * as L from './world/layout.js?v=d39fd54fb3';
 
 const KEY = 'reino3d-save-v1';
 export const XP = { correct: 20, seal: 120, heart: 160, marker: 30, table: 60, bridge: 140, supplies: 140, gate: 150, talk: 10 };

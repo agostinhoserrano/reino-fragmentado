@@ -1,9 +1,9 @@
 // Diálogo de missão dirigido pelos dados: fala de abertura (mundoAberto.discover.bark + narrativa do Lucas), questões, oficina,
 // desfecho e recompensas (peça do Coração, insígnia, XP, desbloqueios). Cola o QuestEngine à interface de diálogo do jogo.
-import { el } from './ui/encounter.js?v=aed5dbba19';
-import { runQuestions, runWorkshop } from './ui/quest-session.js?v=aed5dbba19';
-import { HEART_PIECES } from './quests.js?v=aed5dbba19';
-import * as L from './world/layout.js?v=aed5dbba19';
+import { el } from './ui/encounter.js?v=d39fd54fb3';
+import { runQuestions, runWorkshop } from './ui/quest-session.js?v=d39fd54fb3';
+import { HEART_PIECES } from './quests.js?v=d39fd54fb3';
+import * as L from './world/layout.js?v=d39fd54fb3';
 
 export function createQuestDialogs({ state, audio, ui, voice, engine, npcDialog, speak, close, refresh, burst, afterQuest, guide }) {
   /** Frase do NPC apontando o caminho do próximo passo (só texto, nada de áudio novo). */

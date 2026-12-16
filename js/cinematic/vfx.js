@@ -1,8 +1,8 @@
 // VFX kit (art bible §1.6): particles, ribbons, comets, shockwave, rain, bolts, god rays, wisps, gulls, motes, flames.
 import * as THREE from 'three';
-import { P } from './palette.js?v=aed5dbba19';
-import { SPR } from './textures.js?v=aed5dbba19';
-import { clamp, lerp, rng, noise1, track, smoothstep, EASE, v3 } from './util.js?v=aed5dbba19';
+import { P } from './palette.js?v=d39fd54fb3';
+import { SPR } from './textures.js?v=d39fd54fb3';
+import { clamp, lerp, rng, noise1, track, smoothstep, EASE, v3 } from './util.js?v=d39fd54fb3';
 
 const PV = `attribute vec3 aColor; attribute float aSize; attribute float aAlpha; uniform float uK; varying vec3 vC; varying float vA;
 void main(){ vC=aColor; vA=aAlpha; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_Position=projectionMatrix*mv; gl_PointSize=max(0.0,aSize*uK/max(0.1,-mv.z)); }`;

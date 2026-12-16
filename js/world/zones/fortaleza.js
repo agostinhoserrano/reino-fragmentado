@@ -2,13 +2,13 @@
 // pátio com rosa dos ventos, estandartes roxos com a bússola dourada (cenas 12 e 14 do Lucas), o Alto com o núcleo violeta e as três folhas do plano de
 // Selena, a fortaleza ao sul e, a oeste, a cabeceira da Ponte da Aurora selada por uma parede de luz violeta (some quando Selena entrega o núcleo).
 import * as THREE from 'three';
-import { GeoBatch, boxGeo, cylGeo, M4, hdr, buildHouse, addLanternPost } from '../../lib/builders.js?v=aed5dbba19';
-import { createSparkles } from '../../lib/fx.js?v=aed5dbba19';
-import * as TX from '../../lib/textures.js?v=aed5dbba19';
-import { mulberry32 } from '../../lib/noise.js?v=aed5dbba19';
-import { ISLANDS, islandHeight, nearPath, onPad } from '../island-shape.js?v=aed5dbba19';
-import { plaque, groundDecal, scribbleCanvas, createFlora } from './common.js?v=aed5dbba19';
-import { standard, roundTower, archway, violetWall, violetWallTime } from './props.js?v=aed5dbba19';
+import { GeoBatch, boxGeo, cylGeo, M4, hdr, buildHouse, addLanternPost } from '../../lib/builders.js?v=d39fd54fb3';
+import { createSparkles } from '../../lib/fx.js?v=d39fd54fb3';
+import * as TX from '../../lib/textures.js?v=d39fd54fb3';
+import { mulberry32 } from '../../lib/noise.js?v=d39fd54fb3';
+import { ISLANDS, islandHeight, nearPath, onPad } from '../island-shape.js?v=d39fd54fb3';
+import { plaque, groundDecal, scribbleCanvas, createFlora } from './common.js?v=d39fd54fb3';
+import { standard, roundTower, archway, violetWall, violetWallTime } from './props.js?v=d39fd54fb3';
 
 export const ECLIPSE_STATIONS = [
   { id: 'tres-registros', pos: [320, 35], reach: 4.5, zone: 'eclipse', label: 'Examinar os três registros do plano', sub: 'Alto da Fortaleza', kind: 'dialog', glyph: '▥', title: 'Os três registros do plano',

@@ -1,12 +1,12 @@
 // Peças comuns dos construtores de ilha (zonas): placas de uma só chamada, decalques no chão, cercas, vegetação instanciada
 // com LOD (mesmo pipeline da floresta) e NPCs/estações a partir dos dados.
 import * as THREE from 'three';
-import { boxGeo, cylGeo, M4 } from '../../lib/builders.js?v=aed5dbba19';
-import { InstanceSet, TreeLOD, makeUltraTreeGeometry, makeTreeGeometries, makeGrassGeometry, makeFernGeometry, makeFlowerGeometry } from '../../lib/vegetation.js?v=aed5dbba19';
-import * as TX from '../../lib/textures.js?v=aed5dbba19';
-import { mulberry32, fbm, smoothstep } from '../../lib/noise.js?v=aed5dbba19';
-import { stylize } from '../../lib/materials.js?v=aed5dbba19';
-import { qOf, islandHeight, pathWeightI, streamWeight } from '../island-shape.js?v=aed5dbba19';
+import { boxGeo, cylGeo, M4 } from '../../lib/builders.js?v=d39fd54fb3';
+import { InstanceSet, TreeLOD, makeUltraTreeGeometry, makeTreeGeometries, makeGrassGeometry, makeFernGeometry, makeFlowerGeometry } from '../../lib/vegetation.js?v=d39fd54fb3';
+import * as TX from '../../lib/textures.js?v=d39fd54fb3';
+import { mulberry32, fbm, smoothstep } from '../../lib/noise.js?v=d39fd54fb3';
+import { stylize } from '../../lib/materials.js?v=d39fd54fb3';
+import { qOf, islandHeight, pathWeightI, streamWeight } from '../island-shape.js?v=d39fd54fb3';
 
 /** Placa (1 chamada): painel com texto nos dois lados. */
 export function plaque(text, { w = 2.6, h = 0.8, color = '#6b4423', ink = '#ffe9b0', font = 'bold 46px Cinzel, Georgia, serif' } = {}) {

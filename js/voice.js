@@ -29,7 +29,7 @@ export class Voice {
     this.audio = audio; this.npcs = npcs; this.manifest = null; this.cache = new Map(); this.cur = null; this.volume = 1;
   }
   async loadManifest() {
-    try { const r = await fetch('audio/npc/manifest.json?v=aed5dbba19', { cache: 'no-cache' }); if (r.ok) this.manifest = await r.json(); } catch { /* sem vozes */ }
+    try { const r = await fetch('audio/npc/manifest.json?v=d39fd54fb3', { cache: 'no-cache' }); if (r.ok) this.manifest = await r.json(); } catch { /* sem vozes */ }
     return Boolean(this.manifest);
   }
   has(npcId, text) { return Boolean(this.manifest && this.manifest[npcId + '/' + lineKey(text)]); }

@@ -2,7 +2,7 @@
 // Para acrescentar uma região: adicione-a em ZONES (com `connects`), suas AREAS e COLLECTIBLES; o registro em
 // js/world/zones/index.js decide quando construir/ocultar cada zona conforme a distância.
 
-export { STOP_LINES } from './falas.js?v=aed5dbba19';
+export { STOP_LINES } from './falas.js?v=d39fd54fb3';
 
 export const MARKER_TEXT = [
   ['1/4', 'Um dos quatro trechos iguais foi percorrido desde o início.'],

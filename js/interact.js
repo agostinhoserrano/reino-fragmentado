@@ -1,18 +1,18 @@
 // Interações, diálogos de mundo, descoberta (áreas, tesouros, mirantes) e névoa de exploração do mapa.
 import * as THREE from 'three';
-import * as L from './world/layout.js?v=aed5dbba19';
-import { groundY } from './world/terrain.js?v=aed5dbba19';
-import { NPC_DEFS, renderPortrait } from './npc.js?v=aed5dbba19';
-import { createQuestDialogs } from './quest-dialog.js?v=aed5dbba19';
-import { bridgeGame, suppliesGame } from './ui/minigames.js?v=aed5dbba19';
-import { el } from './ui/encounter.js?v=aed5dbba19';
-import { retratoUrl } from './guardians.js?v=aed5dbba19';
-import { islandAt } from './world/island-shape.js?v=aed5dbba19';
-import { XP } from './quests.js?v=aed5dbba19';
-import { STOP_LINES, MARKER_TEXT, AREAS, COLLECTIBLES, ZONES } from './data/content.js?v=aed5dbba19';
-import { GREETING, greetingFor, QUEST_LINES, RESIDENT_LINES, IDLE_LINES } from './data/falas.js?v=aed5dbba19';
-import { createSparkles } from './lib/fx.js?v=aed5dbba19';
-import { MAP } from './ui/map.js?v=aed5dbba19';
+import * as L from './world/layout.js?v=d39fd54fb3';
+import { groundY } from './world/terrain.js?v=d39fd54fb3';
+import { NPC_DEFS, renderPortrait } from './npc.js?v=d39fd54fb3';
+import { createQuestDialogs } from './quest-dialog.js?v=d39fd54fb3';
+import { bridgeGame, suppliesGame } from './ui/minigames.js?v=d39fd54fb3';
+import { el } from './ui/encounter.js?v=d39fd54fb3';
+import { retratoUrl } from './guardians.js?v=d39fd54fb3';
+import { islandAt } from './world/island-shape.js?v=d39fd54fb3';
+import { XP } from './quests.js?v=d39fd54fb3';
+import { STOP_LINES, MARKER_TEXT, AREAS, COLLECTIBLES, ZONES } from './data/content.js?v=d39fd54fb3';
+import { GREETING, greetingFor, QUEST_LINES, RESIDENT_LINES, IDLE_LINES } from './data/falas.js?v=d39fd54fb3';
+import { createSparkles } from './lib/fx.js?v=d39fd54fb3';
+import { MAP } from './ui/map.js?v=d39fd54fb3';
 
 const FOG_CELL = 6, FOG_W = Math.ceil((MAP.x1 - MAP.x0) / FOG_CELL), FOG_H = Math.ceil((MAP.z1 - MAP.z0) / FOG_CELL);
 

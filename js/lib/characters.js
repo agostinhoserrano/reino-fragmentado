@@ -1,9 +1,9 @@
 // Personagens estilizados de baixo polígono (cabeça grande, proporções "WoW"), animados por código.
 import * as THREE from 'three';
-import * as TX from './textures.js?v=aed5dbba19';
-import { stylize } from './materials.js?v=aed5dbba19';
-import { clamp, lerp } from './noise.js?v=aed5dbba19';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js?v=aed5dbba19';
+import * as TX from './textures.js?v=d39fd54fb3';
+import { stylize } from './materials.js?v=d39fd54fb3';
+import { clamp, lerp } from './noise.js?v=d39fd54fb3';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js?v=d39fd54fb3';
 
 const mats = new Map();
 function mat(color, { map = null, rough = 0.85, metal = 0, rim = 0.55, side = THREE.FrontSide, emissive = null } = {}) {

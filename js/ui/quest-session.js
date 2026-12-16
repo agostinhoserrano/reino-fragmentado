@@ -1,10 +1,10 @@
 // Sessão de questões de um encontro (dados de encontros-lucas.js): escolha, digitar, aberta, reta, voto, doisVotos e oficina.
 // Dentro do diálogo do NPC; visual do tutor (classes tutor-*). Cada resposta vai para o registro de pesquisa (research.js).
-import { el, showTutorFigure } from './encounter.js?v=aed5dbba19';
-import { evaluateAnswer, parseValue } from '../quest-engine.js?v=aed5dbba19';
-import { Research } from '../research.js?v=aed5dbba19';
-import { CORRECT_POOL, RELEIA, pick, ELENCO } from '../data/falas.js?v=aed5dbba19';
-import { xpForAttempt, XP } from '../quests.js?v=aed5dbba19';
+import { el, showTutorFigure } from './encounter.js?v=d39fd54fb3';
+import { evaluateAnswer, parseValue } from '../quest-engine.js?v=d39fd54fb3';
+import { Research } from '../research.js?v=d39fd54fb3';
+import { CORRECT_POOL, RELEIA, pick, ELENCO } from '../data/falas.js?v=d39fd54fb3';
+import { xpForAttempt, XP } from '../quests.js?v=d39fd54fb3';
 
 const NEUTRAL = ['Anotado! Vamos ao próximo.', 'Guardei o seu raciocínio. Seguimos!', 'Obrigado por mostrar como você pensa.', 'Legal ver o seu jeito de pensar! Vamos em frente.', 'Registrado no Arquivo. Próximo desafio!'];
 const NEUTRAL_LAST = ['Anotado! Essa era a última pergunta.', 'Guardei o seu raciocínio. Acabaram as perguntas!', 'Obrigado por mostrar como você pensa. Chegamos ao fim.'];
@@ -167,8 +167,11 @@ export function runQuestions(opts) {
   const panel = el('div', '', 'tutor-panel');
   host.replaceChildren(status, bar, ...(note ? [note] : []), current, log, panel);
   const summary = { acertos: 0, total: items.length, semFeedback: 0 };
+  // altura baixa (celular deitado): o corpo inteiro rola num só contêiner; a classe .mais acende a sombra "há mais" acima das ações
+  const dlgEl = host.closest?.('#dialog');
+  if (dlgEl) { const upd = () => dlgEl.classList.toggle('mais', host.scrollHeight - host.scrollTop - host.clientHeight > 6); host.addEventListener('scroll', upd, { passive: true }); if (window.ResizeObserver) new ResizeObserver(upd).observe(host); new MutationObserver(upd).observe(host, { childList: true, subtree: true, characterData: true }); upd(); }
 
-  const bubble = (author, text, kind) => { const b = el('div', '', 'tutor-bubble ' + kind); b.append(el('strong', author), el('p', text)); log.append(b); const toEnd = () => { log.scrollTop = log.scrollHeight; if (kind.includes('from-tutor') && b.offsetHeight > log.clientHeight) log.scrollTop += b.getBoundingClientRect().top - log.getBoundingClientRect().top - 2; }; toEnd(); requestAnimationFrame(toEnd); return b; };
+  const bubble = (author, text, kind) => { const b = el('div', '', 'tutor-bubble ' + kind); b.append(el('strong', author), el('p', text)); log.append(b); const toEnd = () => { log.scrollTop = log.scrollHeight; if (kind.includes('from-tutor') && b.offsetHeight > log.clientHeight) log.scrollTop += b.getBoundingClientRect().top - log.getBoundingClientRect().top - 2; }; toEnd(); requestAnimationFrame(() => { toEnd(); if (matchMedia('(max-height:450px)').matches && b.isConnected) b.scrollIntoView({ block: 'center' }); }); return b; };
   async function wait() {
     session.waiting = true;
     const t = el('div', '', 'tutor-bubble from-tutor tutor-typing'); const dots = el('span', '', 'tutor-dots'); for (let d = 0; d < 3; d++) dots.append(document.createElement('i')); t.append(dots); log.append(t);

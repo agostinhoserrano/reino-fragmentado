@@ -1,8 +1,8 @@
 // As três ilhas do leste (Colinas das Travessias, Fortaleza do Eclipse, Castelo da Aurora) reunidas num módulo só para o main.js:
 // constrói as zonas, o sol eclipsado e a coluna de luz (na cena, visíveis de longe), o coração/raios do Castelo, e aplica o estado do jogo.
-import { buildColinas } from './colinas.js?v=aed5dbba19';
-import { buildFortaleza, createEclipseSky } from './fortaleza.js?v=aed5dbba19';
-import { buildCastelo } from './castelo.js?v=aed5dbba19';
+import { buildColinas } from './colinas.js?v=d39fd54fb3';
+import { buildFortaleza, createEclipseSky } from './fortaleza.js?v=d39fd54fb3';
+import { buildCastelo } from './castelo.js?v=d39fd54fb3';
 
 export function buildLeste({ collision, mats, scene }) {
   const colinas = buildColinas({ collision, mats }), eclipse = buildFortaleza({ collision, mats }), castelo = buildCastelo({ collision, mats });

@@ -1,9 +1,9 @@
 // Jogador em primeira pessoa: mouse look, WASD, corrida, pulo, colisão, balanço de câmera e mãos/antebraços.
 import * as THREE from 'three';
-import { groundY, streetWeight, slopeAt } from './world/terrain.js?v=aed5dbba19';
-import * as L from './world/layout.js?v=aed5dbba19';
-import { buildFPArm } from './lib/characters.js?v=aed5dbba19';
-import { clamp, lerp } from './lib/noise.js?v=aed5dbba19';
+import { groundY, streetWeight, slopeAt } from './world/terrain.js?v=d39fd54fb3';
+import * as L from './world/layout.js?v=d39fd54fb3';
+import { buildFPArm } from './lib/characters.js?v=d39fd54fb3';
+import { clamp, lerp } from './lib/noise.js?v=d39fd54fb3';
 
 export const CLOAK_COLORS = [
   { id: 'carmim', name: 'Carmim', color: '#b8372f' }, { id: 'azul', name: 'Azul-mar', color: '#2d6fb0' }, { id: 'verde', name: 'Verde-musgo', color: '#3f8a4a' },

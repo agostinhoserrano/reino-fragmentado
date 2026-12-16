@@ -1,9 +1,9 @@
 // Shared procedural builders used by several sets: houses, trees, rocks, towers, boats, props.
 import * as THREE from 'three';
-import { P } from '../palette.js?v=aed5dbba19';
-import { TEX, SPR } from '../textures.js?v=aed5dbba19';
-import { Kit, GEO, mat, track, rng, lerp, v3, clamp, canvasTex } from '../util.js?v=aed5dbba19';
-import { spriteOf } from '../vfx.js?v=aed5dbba19';
+import { P } from '../palette.js?v=d39fd54fb3';
+import { TEX, SPR } from '../textures.js?v=d39fd54fb3';
+import { Kit, GEO, mat, track, rng, lerp, v3, clamp, canvasTex } from '../util.js?v=d39fd54fb3';
+import { spriteOf } from '../vfx.js?v=d39fd54fb3';
 
 export function gableRoof(w, d, h, oh = 0.6, sag = 0.15, curl = 0.25, N = 6) {
   // ridge along z. returns BufferGeometry with uv

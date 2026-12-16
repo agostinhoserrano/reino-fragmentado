@@ -1,12 +1,12 @@
 // SET palco: vignette stage (ground disc + painted backdrop) with six kits.
 import * as THREE from 'three';
-import { P } from '../palette.js?v=aed5dbba19';
-import { TEX, SPR } from '../textures.js?v=aed5dbba19';
-import { Kit, GEO, mat, track, rng, lerp, clamp, v3, canvasTex } from '../util.js?v=aed5dbba19';
-import { spriteOf } from '../vfx.js?v=aed5dbba19';
-import { foamTex } from './builders.js?v=aed5dbba19';
-import { prop, scatter } from '../props3d.js?v=aed5dbba19';
-import { VM, GM, table, crate, sack, hut, post, signpost, cart, stoneBlock, tree, WOOD, WOOD_D, IRON } from './props.js?v=aed5dbba19';
+import { P } from '../palette.js?v=d39fd54fb3';
+import { TEX, SPR } from '../textures.js?v=d39fd54fb3';
+import { Kit, GEO, mat, track, rng, lerp, clamp, v3, canvasTex } from '../util.js?v=d39fd54fb3';
+import { spriteOf } from '../vfx.js?v=d39fd54fb3';
+import { foamTex } from './builders.js?v=d39fd54fb3';
+import { prop, scatter } from '../props3d.js?v=d39fd54fb3';
+import { VM, GM, table, crate, sack, hut, post, signpost, cart, stoneBlock, tree, WOOD, WOOD_D, IRON } from './props.js?v=d39fd54fb3';
 
 const BD = { travessia: 'day', padaria: 'golden', nascente: 'forest', curandeiros: 'day', forja: 'storm', colinas: 'hills' };
 const ENV_GROUND = { travessia: 'porto', padaria: 'quay', nascente: 'forest', curandeiros: 'porto', forja: 'quay', colinas: 'porto' };

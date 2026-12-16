@@ -1,5 +1,5 @@
 // DOM layer: letterbox, subtitles, chapter cards, title, lower-thirds, Heart counter, flash, fade.
-import { P } from './palette.js?v=aed5dbba19';
+import { P } from './palette.js?v=d39fd54fb3';
 
 const SERIF = "'Cormorant Garamond','Trajan Pro','Cinzel',Georgia,'Times New Roman',serif";
 const CSS = `

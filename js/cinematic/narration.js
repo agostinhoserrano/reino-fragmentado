@@ -1,5 +1,5 @@
 // Voice playback: pre-rendered MP3s (audio/voz/<id>.mp3) via WebAudio, speechSynthesis fallback, timed subtitles.
-import { splitSentences, estimateSeconds } from './util.js?v=aed5dbba19';
+import { splitSentences, estimateSeconds } from './util.js?v=d39fd54fb3';
 
 const BASE = new URL('../../audio/voz/', import.meta.url);
 
@@ -11,7 +11,7 @@ export class Voice {
     this.rate = opts.speechRate || 1; this.ptVoice = null; this.fast = !!opts.fast;
   }
   async init() {
-    try { const r = await fetch(new URL('manifest.json?v=aed5dbba19', BASE)); if (r.ok) this.manifest = await r.json(); } catch (e) { /* manifest optional */ }
+    try { const r = await fetch(new URL('manifest.json?v=d39fd54fb3', BASE)); if (r.ok) this.manifest = await r.json(); } catch (e) { /* manifest optional */ }
     try { if (window.speechSynthesis) { const pick = () => { const vs = speechSynthesis.getVoices(); this.ptVoice = vs.find(v => /pt-BR/i.test(v.lang) && /Luciana|Francisca|Google/i.test(v.name)) || vs.find(v => /pt-BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null; }; pick(); speechSynthesis.onvoiceschanged = pick; } } catch (e) { /* */ }
   }
   async load(id) {

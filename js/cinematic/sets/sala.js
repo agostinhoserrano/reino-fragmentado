@@ -1,11 +1,11 @@
 // SET sala: one interior, five dressings (conselho, estudo, eclipse, guardioes, arquivo).
 import * as THREE from 'three';
-import { P } from '../palette.js?v=aed5dbba19';
-import { TEX, SPR } from '../textures.js?v=aed5dbba19';
-import { Kit, GEO, mat, track, rng, lerp, clamp, v3 } from '../util.js?v=aed5dbba19';
-import { spriteOf } from '../vfx.js?v=aed5dbba19';
-import { prop } from '../props3d.js?v=aed5dbba19';
-import { VM, GM, table, chair, candle, scrollMesh, WOOD, WOOD_D, IRON, fractionTex } from './props.js?v=aed5dbba19';
+import { P } from '../palette.js?v=d39fd54fb3';
+import { TEX, SPR } from '../textures.js?v=d39fd54fb3';
+import { Kit, GEO, mat, track, rng, lerp, clamp, v3 } from '../util.js?v=d39fd54fb3';
+import { spriteOf } from '../vfx.js?v=d39fd54fb3';
+import { prop } from '../props3d.js?v=d39fd54fb3';
+import { VM, GM, table, chair, candle, scrollMesh, WOOD, WOOD_D, IRON, fractionTex } from './props.js?v=d39fd54fb3';
 
 export const SEATS = { lia: [-2.0, 1.35], nara: [-2.27, -1.35], borin: [-1.48, -1.35], cael: [1.48, -1.35], mira: [2.27, -1.35] };
 const DIM = { conselho: [12, 8, 5], estudo: [12, 8, 5], guardioes: [12, 8, 5], arquivo: [12, 8, 5], eclipse: [18, 12, 9] };

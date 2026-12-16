@@ -1,6 +1,6 @@
 // Nome de NPC para frases e rastreador: o mesmo da placa sobre a cabeça (NPC_POSITIONS[id].name, parte antes da vírgula).
 // Moradores sem nome próprio ganham artigo ("a responsável da cozinha"); o rei vira "o Rei".
-import * as L from './world/layout.js?v=aed5dbba19';
+import * as L from './world/layout.js?v=d39fd54fb3';
 const DESCR = /^(Responsável|Aprendiz|Representante|Curandeira|Patrulheiro|Trabalhador|Ferreiro|Ferreira|Delegado|Delegada)/;
 export function refName(id, mundo) {
   const raw = (L.NPC_POSITIONS[id]?.name || mundo?.npcs?.[id]?.name || id).split(',')[0].trim();

@@ -1,11 +1,11 @@
 // Set manager: lazy build, world origins, visibility, disposal when no longer needed.
 import * as THREE from 'three';
-import { disposeTree } from '../util.js?v=aed5dbba19';
-import * as torre from './torre.js?v=aed5dbba19';
-import * as reino from './reino.js?v=aed5dbba19';
-import * as sala from './sala.js?v=aed5dbba19';
-import * as palco from './palco.js?v=aed5dbba19';
-import * as porto from './porto.js?v=aed5dbba19';
+import { disposeTree } from '../util.js?v=d39fd54fb3';
+import * as torre from './torre.js?v=d39fd54fb3';
+import * as reino from './reino.js?v=d39fd54fb3';
+import * as sala from './sala.js?v=d39fd54fb3';
+import * as palco from './palco.js?v=d39fd54fb3';
+import * as porto from './porto.js?v=d39fd54fb3';
 
 export const ORIGINS = { reino: [0, 0, 0], torre: [0, 40, 0], palco: [2000, 0, 0], sala: [4000, 0, 0], porto: [6000, 0, 0] };
 const BUILDERS = { reino, torre, sala, palco, porto };

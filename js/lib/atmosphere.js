@@ -1,9 +1,9 @@
 // Céu (Sky) de hora dourada, luzes, névoa, nuvens pintadas, montanhas distantes e raios de sol.
 import * as THREE from 'three';
-import { Sky } from 'three/addons/objects/Sky.js?v=aed5dbba19';
-import * as TX from './textures.js?v=aed5dbba19';
-import { fbm, mulberry32, lerp } from './noise.js?v=aed5dbba19';
-import { rimColorUniform } from './materials.js?v=aed5dbba19';
+import { Sky } from 'three/addons/objects/Sky.js?v=d39fd54fb3';
+import * as TX from './textures.js?v=d39fd54fb3';
+import { fbm, mulberry32, lerp } from './noise.js?v=d39fd54fb3';
+import { rimColorUniform } from './materials.js?v=d39fd54fb3';
 
 /** Humor do ar em cada ilha (presets de luz do mundo aberto: auroraDia, forja...). fog = cor da névoa, dens = densidade, hemi = luz do céu, sun = intensidade do sol. */
 export const MOODS = {

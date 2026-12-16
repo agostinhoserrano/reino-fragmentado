@@ -1,8 +1,8 @@
 // Motor de missões orientado a dados: lê js/data/mundo-aberto.js (missões, requisitos, recompensas, posições) e
 // js/data/encontros-lucas.js (narrativa, questões, oficina). Nada de missão está escrito aqui: para acrescentar uma, edite os dados.
 // Usa os globais dos scripts clássicos: mundoAberto, encontrosLucas, insigniasLucas, coracaoLucas, reviewTutorAnswer.
-import * as L from './world/layout.js?v=aed5dbba19';
-import { refName, volteA } from './names.js?v=aed5dbba19';
+import * as L from './world/layout.js?v=d39fd54fb3';
+import { refName, volteA } from './names.js?v=d39fd54fb3';
 
 // const de script clássico não vira propriedade de globalThis: lê pelo escopo global (typeof não lança se faltar)
 const glob = () => ({

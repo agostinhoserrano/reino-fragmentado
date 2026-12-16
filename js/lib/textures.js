@@ -1,7 +1,7 @@
 // Texturas procedurais pintadas à mão (canvas). Nenhum arquivo de imagem externo.
 // Estilo "hand-painted": ruído + pinceladas, sombras de oclusão pintadas, tons quentes.
 import * as THREE from 'three';
-import { mulberry32, clamp } from './noise.js?v=aed5dbba19';
+import { mulberry32, clamp } from './noise.js?v=d39fd54fb3';
 
 const cache = new Map();
 

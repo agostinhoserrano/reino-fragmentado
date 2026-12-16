@@ -1,12 +1,12 @@
 // Porto dos Ventos: casas, praça com fonte, mercado, cais, barcos, farol, bandeiras, escadaria e portão da floresta.
 import * as THREE from 'three';
-import { GeoBatch, buildHouse, boxGeo, cylGeo, latheGeo, M4, hdr, addLanternPost, addBarrel, addCrate, addSack, addBasketOf, buildStall, buildBoat, signMesh } from '../lib/builders.js?v=aed5dbba19';
-import { worldMaterials, stylize } from '../lib/materials.js?v=aed5dbba19';
-import * as TX from '../lib/textures.js?v=aed5dbba19';
-import { mulberry32, smoothstep } from '../lib/noise.js?v=aed5dbba19';
-import * as L from './layout.js?v=aed5dbba19';
-import { terrainHeight, groundY, stairStepY } from './terrain.js?v=aed5dbba19';
-import { createFountainJets, createLighthouseBeam } from '../lib/fx.js?v=aed5dbba19';
+import { GeoBatch, buildHouse, boxGeo, cylGeo, latheGeo, M4, hdr, addLanternPost, addBarrel, addCrate, addSack, addBasketOf, buildStall, buildBoat, signMesh } from '../lib/builders.js?v=d39fd54fb3';
+import { worldMaterials, stylize } from '../lib/materials.js?v=d39fd54fb3';
+import * as TX from '../lib/textures.js?v=d39fd54fb3';
+import { mulberry32, smoothstep } from '../lib/noise.js?v=d39fd54fb3';
+import * as L from './layout.js?v=d39fd54fb3';
+import { terrainHeight, groundY, stairStepY } from './terrain.js?v=d39fd54fb3';
+import { createFountainJets, createLighthouseBeam } from '../lib/fx.js?v=d39fd54fb3';
 
 function ribbonGeometry(pts, width, heightFn, tile = 3.5) {
   // faixa de calçamento seguindo a polilinha (amostrada a cada ~2 m)

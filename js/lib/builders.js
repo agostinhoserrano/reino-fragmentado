@@ -1,10 +1,10 @@
 // Construtores de geometria estilizada: casas, torres, barracas, barcos, lanternas, pedras etc.
 // Tudo é montado em código; GeoBatch funde malhas por material (poucas draw calls) com cores nos vértices.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js?v=aed5dbba19';
-import { mulberry32, lerp, smoothstep } from './noise.js?v=aed5dbba19';
-import * as TX from './textures.js?v=aed5dbba19';
-import { worldMaterials, stylize } from './materials.js?v=aed5dbba19';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js?v=d39fd54fb3';
+import { mulberry32, lerp, smoothstep } from './noise.js?v=d39fd54fb3';
+import * as TX from './textures.js?v=d39fd54fb3';
+import { worldMaterials, stylize } from './materials.js?v=d39fd54fb3';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
 

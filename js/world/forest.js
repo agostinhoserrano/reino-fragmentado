@@ -1,13 +1,13 @@
 // Floresta dos Marcos: árvores instanciadas, trilhas, marcos de pedra, ponte, lagoa, posto e Portão dos Curandeiros.
 import * as THREE from 'three';
-import { GeoBatch, boxGeo, cylGeo, M4, hdr, addLanternPost, addBarrel, addCrate, addSack, buildStoneMarker, roofSlabs, signMesh } from '../lib/builders.js?v=aed5dbba19';
-import { worldMaterials, stylize } from '../lib/materials.js?v=aed5dbba19';
-import { InstanceSet, TreeLOD, makeUltraTreeGeometry, makeTreeGeometries, makeGrassGeometry, makeFernGeometry, makeFlowerGeometry, makeRockSet } from '../lib/vegetation.js?v=aed5dbba19';
-import { createFireflies, createLightShafts, createLagoonWater, createSparkles } from '../lib/fx.js?v=aed5dbba19';
-import * as TX from '../lib/textures.js?v=aed5dbba19';
-import { mulberry32, fbm, smoothstep, distToPolyline, lerp } from '../lib/noise.js?v=aed5dbba19';
-import * as L from './layout.js?v=aed5dbba19';
-import { terrainHeight, groundY, pathWeight, streetWeight, slopeAt } from './terrain.js?v=aed5dbba19';
+import { GeoBatch, boxGeo, cylGeo, M4, hdr, addLanternPost, addBarrel, addCrate, addSack, buildStoneMarker, roofSlabs, signMesh } from '../lib/builders.js?v=d39fd54fb3';
+import { worldMaterials, stylize } from '../lib/materials.js?v=d39fd54fb3';
+import { InstanceSet, TreeLOD, makeUltraTreeGeometry, makeTreeGeometries, makeGrassGeometry, makeFernGeometry, makeFlowerGeometry, makeRockSet } from '../lib/vegetation.js?v=d39fd54fb3';
+import { createFireflies, createLightShafts, createLagoonWater, createSparkles } from '../lib/fx.js?v=d39fd54fb3';
+import * as TX from '../lib/textures.js?v=d39fd54fb3';
+import { mulberry32, fbm, smoothstep, distToPolyline, lerp } from '../lib/noise.js?v=d39fd54fb3';
+import * as L from './layout.js?v=d39fd54fb3';
+import { terrainHeight, groundY, pathWeight, streetWeight, slopeAt } from './terrain.js?v=d39fd54fb3';
 
 export function buildForest({ collision, sunDir, atmosphere }) {
   const mats = worldMaterials();

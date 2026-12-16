@@ -6,12 +6,12 @@
 //  4) frase do NPC em termos do mundo (phrase/phraseNext) para o fim dos diálogos;  5) dicas de controle contextuais (uma por vez).
 // Custo no desenho: ≤ 3 chamadas e ~150 triângulos. Nada aqui mexe em texto canônico dos encontros.
 import * as THREE from 'three';
-import * as L from './world/layout.js?v=aed5dbba19';
-import { groundY } from './world/terrain.js?v=aed5dbba19';
-import { islandAt } from './world/island-shape.js?v=aed5dbba19';
-import { BRIDGES } from './world/bridges.js?v=aed5dbba19';
-import { ZONES } from './data/content.js?v=aed5dbba19';
-import { refName, cap } from './names.js?v=aed5dbba19';
+import * as L from './world/layout.js?v=d39fd54fb3';
+import { groundY } from './world/terrain.js?v=d39fd54fb3';
+import { islandAt } from './world/island-shape.js?v=d39fd54fb3';
+import { BRIDGES } from './world/bridges.js?v=d39fd54fb3';
+import { ZONES } from './data/content.js?v=d39fd54fb3';
+import { refName, cap } from './names.js?v=d39fd54fb3';
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -217,12 +217,12 @@ export function createGuide({ scene, camera, player, state, engine, ui, npcs, zo
   // ---------- marcador DOM ----------
   const mk = $('guide-mark'), mkIco = mk?.querySelector('.gm-ico'), mkArrow = mk?.querySelector('.gm-arrow'), mkD = mk?.querySelector('.gm-d');
   const v3 = new THREE.Vector3(); let avoidRects = [], avoidAt = -9;
-  /** No toque o losango e a pílula de distância não ficam sobre minimapa/rótulo da zona nem sobre os botões: empurra para fora. */
+  /** O losango/seta e a pílula de distância não ficam sobre o minimapa, o rótulo da zona sob ele nem os botões de toque: empurra para fora (desktop e toque). */
   function avoidHud(px, py) {
     if (now - avoidAt > 0.5) {
-      avoidAt = now; avoidRects = ['mm', 'tbtns'].map($).filter(e => e && !e.hidden).map(e => e.getBoundingClientRect()).filter(r => r.width > 0);
+      avoidAt = now; avoidRects = ['mm', 'zone-label', 'nextstep', 'tbtns'].map($).filter(e => e && !e.hidden).map(e => e.getBoundingClientRect()).filter(r => r.width > 0);
     }
-    const mx = 36, mt = 48, mb = 32, inside = r => px > r.left - mx && px < r.right + mx && py > r.top - mt && py < r.bottom + mb;
+    const mx = touchMode ? 36 : 44, mt = 56, mb = 42, inside = r => px > r.left - mx && px < r.right + mx && py > r.top - mt && py < r.bottom + mb;
     for (let pass = 0; pass < 4; pass++) {
       const r = avoidRects.find(inside); if (!r) break;
       const L = r.left - mx, R = r.right + mx, T = r.top - mt, B = r.bottom + mb;
@@ -254,7 +254,7 @@ export function createGuide({ scene, camera, player, state, engine, ui, npcs, zo
       const tx = dx > 0 ? (W - mx - cx) / dx : dx < 0 ? (mx - cx) / dx : 1e9, ty = dy > 0 ? (H - mb - cy) / dy : dy < 0 ? (mt - cy) / dy : 1e9, t = Math.min(tx, ty);
       px = cx + dx * t; py = cy + dy * t; ang = Math.atan2(dy, dx);
     }
-    if (touchMode) [px, py] = avoidHud(px, py);
+    [px, py] = avoidHud(px, py);
     const m = edge ? 'edge' : 'mark';
     if (m !== markerMode) { mk.hidden = false; mk.classList.toggle('edge', edge); markerMode = m; }
     mk.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`;

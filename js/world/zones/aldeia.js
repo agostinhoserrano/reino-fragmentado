@@ -2,12 +2,12 @@
 // canteiros de flores lilases e ervas, riacho que vira cascata, a cozinha comunitária com os três sacos padrão, o depósito com a mesa
 // de peças de 1/4 e a reta de 0 a 2 pintada no chão. Pistas: sacos-etiquetados (E07), livro-de-entregas (E08), caldeirao-verde.
 import * as THREE from 'three';
-import { GeoBatch, boxGeo, cylGeo, M4, hdr, buildHouse, addLanternPost, addBarrel, addCrate, addSack } from '../../lib/builders.js?v=aed5dbba19';
-import { createSmoke, createGlowPoints, createSparkles } from '../../lib/fx.js?v=aed5dbba19';
-import * as TX from '../../lib/textures.js?v=aed5dbba19';
-import { mulberry32, lerp } from '../../lib/noise.js?v=aed5dbba19';
-import { ISLANDS, islandHeight, nearPath, onPad, qOf, streamWeight } from '../island-shape.js?v=aed5dbba19';
-import { plaque, groundDecal, scribbleCanvas, fence, createFlora } from './common.js?v=aed5dbba19';
+import { GeoBatch, boxGeo, cylGeo, M4, hdr, buildHouse, addLanternPost, addBarrel, addCrate, addSack } from '../../lib/builders.js?v=d39fd54fb3';
+import { createSmoke, createGlowPoints, createSparkles } from '../../lib/fx.js?v=d39fd54fb3';
+import * as TX from '../../lib/textures.js?v=d39fd54fb3';
+import { mulberry32, lerp } from '../../lib/noise.js?v=d39fd54fb3';
+import { ISLANDS, islandHeight, nearPath, onPad, qOf, streamWeight } from '../island-shape.js?v=d39fd54fb3';
+import { plaque, groundDecal, scribbleCanvas, fence, createFlora } from './common.js?v=d39fd54fb3';
 
 export const ALDEIA_STATIONS = [
   { id: 'tres-sacos-padrao', pos: [38, -352], reach: 4.2, label: 'Examinar os três sacos padrão', sub: 'Cozinha comunitária', kind: 'supplies', quest: 'E07' },

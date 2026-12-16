@@ -1,7 +1,7 @@
 // Gerenciador de zonas: cada zona tem um grupo de cena e um centro/raio; zonas distantes são ocultadas (streaming por distância).
 // Para acrescentar uma região: crie js/world/zones/<nome>.js exportando build(ctx) -> { group, update?, quests? },
 // registre o grupo com `zones.register(id, group)` e descreva a zona em js/data/content.js (ZONES/AREAS/ROADS).
-import { islandAt } from '../island-shape.js?v=aed5dbba19';
+import { islandAt } from '../island-shape.js?v=d39fd54fb3';
 
 export class ZoneManager {
   constructor(defs) { this.defs = defs; this.byId = {}; for (const d of defs) this.byId[d.id] = { ...d, group: null }; this.margin = 15; }
